@@ -7,9 +7,12 @@ const TODOS_MODULOS = [
   { id: 'costos',        label: 'Costos' },
   { id: 'ventas',        label: 'Ventas / Granos' },
   { id: 'viajes',        label: 'Viajes al campo' },
-  { id: 'lluvias',       label: 'Precipitaciones' },
+  { id: 'trabajos',      label: 'Trabajos' },
   { id: 'almacen',       label: 'Almacén' },
   { id: 'aplicaciones',  label: 'Aplicaciones' },
+  { id: 'lluvias',       label: 'Precipitaciones' },
+  { id: 'documentos',    label: 'Documentos' },
+  { id: 'maquinaria',    label: 'Maquinaria' },
   { id: 'admin',         label: 'Administración' },
   { id: 'maestros',      label: 'Datos maestros' },
 ]
