@@ -2,6 +2,18 @@ import { useState, useRef, useCallback, forwardRef, useImperativeHandle } from '
 import lotesData from '../data/lotes.json'
 
 // ── Proyección ──────────────────────────────────────────────────────────────
+// Texto libre del lote ("Lote 3", "Lote2", "casco grande", "1 (parte sur)"...) -> IDs del mapa
+export function lotesDeTexto(txt) {
+  const t = (txt || '').toLowerCase()
+  const ids = new Set()
+  for (const m of t.matchAll(/lote\s*([123])\b/g)) ids.add(parseInt(m[1]))
+  const inicio = t.match(/^\s*([123])\b(?!\s*esquinas)/)
+  if (inicio) ids.add(parseInt(inicio[1]))
+  if (t.includes('grande')) ids.add(3)
+  if (t.includes('esquinas') || t.includes('casco chico')) { ids.add(1); ids.add(2) }
+  return ids.size ? [...ids].sort() : [1, 2, 3]
+}
+
 function calcBbox(features) {
   let minLng=Infinity, maxLng=-Infinity, minLat=Infinity, maxLat=-Infinity
   features.forEach(f => {

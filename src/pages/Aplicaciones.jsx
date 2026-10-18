@@ -1,6 +1,6 @@
 ﻿import { useState, useEffect, useRef } from 'react'
 import { supabase } from '../lib/supabase'
-import MapaLote from '../components/MapaLote'
+import MapaLote, { lotesDeTexto } from '../components/MapaLote'
 import { useAuth } from '../hooks/useAuth'
 import { cargarMaestro } from '../lib/maestros'
 
@@ -1537,7 +1537,7 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
               <div style={{fontSize:11,fontWeight:600,color:'var(--tierra)',marginBottom:6,textTransform:'uppercase',letterSpacing:'0.05em'}}>Mapa del lote</div>
               <MapaLote
                 ref={mapaRef}
-                lotesResaltados={a.lote?.toLowerCase().includes('3')||(a.lote?.toLowerCase().includes('casco')&&!a.lote?.toLowerCase().includes('grande'))?[1,2]:a.lote?.toLowerCase().includes('grande')||a.lote?.toLowerCase().includes('lote 3')?[3]:[1,2,3]}
+                lotesResaltados={lotesDeTexto(a.lote)}
                 editable={true}
                 width={Math.min(660, typeof window!=='undefined'?window.innerWidth-80:660)}
                 height={300}
