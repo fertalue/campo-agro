@@ -811,10 +811,10 @@ export default function Ventas() {
         supabase.from('granos_viajes').select('*').order('fecha', { ascending: false }),
         supabase.from('contratos').select('*').order('fecha_cierre', { ascending: false }),
         supabase.from('granos_cosecha').select('*').order('fecha', { ascending: false }),
-        supabase.from('granos_pesajes').select('viaje_id, transporte, chofer').not('viaje_id', 'is', null),
+        supabase.from('granos_pesajes').select('viaje_id, transporte, chofer, ticket_numero').not('viaje_id', 'is', null),
       ])
       setViajes(v.data || [])
-      if (pz.data) setViajesBalanza(new Map(pz.data.map(p => [p.viaje_id, { transporte: p.transporte, chofer: p.chofer }])))
+      if (pz.data) setViajesBalanza(new Map(pz.data.map(p => [p.viaje_id, { transporte: p.transporte, chofer: p.chofer, ticket_numero: p.ticket_numero }])))
       setContratos(ct.data || [])
       setCosecha(c.data || [])
     } catch (e) {
@@ -860,6 +860,15 @@ export default function Ventas() {
       contrato_aplicado: clean(form.contrato_aplicado),
     }).eq('id', id)
     setEditando(null)
+    await fetchAll()
+  }
+
+  async function desvincularBalanza(v) {
+    const pzB = viajesBalanza.get(v.id)
+    if (!window.confirm(`¿Desvincular la CP ${v.ncp || ''} del pesaje de Balanza${pzB?.ticket_numero ? ' N° ' + pzB.ticket_numero : ''}?\nLa CP queda sin kilos de balanza (bruto/tara/neto vacíos) y el pesaje vuelve a "Pendiente CP" para vincularlo con la correcta.`)) return
+    const { error } = await supabase.from('granos_pesajes')
+      .update({ viaje_id: null, estado: 'pendiente_cp', ncp: null }).eq('viaje_id', v.id)
+    if (error) { alert('Error al desvincular: ' + error.message); return }
     await fetchAll()
   }
 
@@ -1332,10 +1341,19 @@ export default function Ventas() {
                           <td style={{ fontSize:11, color:'var(--text-muted)' }}>{v.contrato_aplicado || '—'}</td>
                           {puedeEditar_ && (
                             <td>
+                              <div style={{ display:'flex', gap:4 }}>
                               <button onClick={() => setEditando(v.id)}
                                 style={{ background:'transparent', border:'1px solid var(--border)', borderRadius:5, padding:'3px 8px', fontSize:11, cursor:'pointer', color:'var(--arcilla)', whiteSpace:'nowrap' }}>
                                 Editar
                               </button>
+                              {viajesBalanza.has(v.id) && (
+                                <button onClick={() => desvincularBalanza(v)}
+                                  title={`Vinculada al pesaje de Balanza${viajesBalanza.get(v.id)?.ticket_numero ? ' N° ' + viajesBalanza.get(v.id).ticket_numero : ''}`}
+                                  style={{ background:'transparent', border:'1px solid #7A9EAD', borderRadius:5, padding:'3px 8px', fontSize:11, cursor:'pointer', color:'#2C5A6A', whiteSpace:'nowrap' }}>
+                                  Desvincular ⚖
+                                </button>
+                              )}
+                              </div>
                             </td>
                           )}
                         </tr>

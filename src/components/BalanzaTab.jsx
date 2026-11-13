@@ -182,6 +182,14 @@ export default function BalanzaTab({ canEdit, GRANOS = [], TITULARES = [], COMPR
     setLinking(false); setLinkP(null)
     fetchServer()
   }
+  async function desvincular(p) {
+    if (!navigator.onLine) { alert('Necesitás conexión para desvincular la CP.'); return }
+    if (!p.id) return
+    if (!window.confirm(`¿Desvincular el pesaje N° ${p.ticket_numero} de la CP ${p.ncp || ''}?\nLa CP queda sin kilos de balanza y el pesaje vuelve a "Pendiente CP".`)) return
+    const { error } = await supabase.from('granos_pesajes').update({ viaje_id: null, estado: 'pendiente_cp', ncp: null }).eq('id', p.id)
+    if (error) { alert('Error al desvincular: ' + error.message); return }
+    fetchServer()
+  }
 
   function pedirEliminar(p) { setDelPwd(''); setDelErr(''); setDelP(p) }
   async function confirmarEliminar() {
@@ -388,6 +396,12 @@ export default function BalanzaTab({ canEdit, GRANOS = [], TITULARES = [], COMPR
                               <button onClick={() => abrirVincular(r)}
                                 style={{ background: '#E4F0F4', border: '1px solid #7A9EAD', borderRadius: 5, padding: '3px 8px', fontSize: 11, cursor: 'pointer', color: '#2C5A6A', whiteSpace: 'nowrap' }}>
                                 Vincular CP
+                              </button>
+                            )}
+                            {r._sync !== 'pending' && r.estado === 'con_cp' && r.id && (
+                              <button onClick={() => desvincular(r)} title={r.ncp ? `Vinculado a CP ${r.ncp}` : 'Desvincular CP'}
+                                style={{ background: 'transparent', border: '1px solid #7A9EAD', borderRadius: 5, padding: '3px 8px', fontSize: 11, cursor: 'pointer', color: '#2C5A6A', whiteSpace: 'nowrap' }}>
+                                Desvincular
                               </button>
                             )}
                             <button onClick={() => pedirEliminar(r)} title="Eliminar"
