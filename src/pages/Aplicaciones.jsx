@@ -1,6 +1,7 @@
 ﻿import { useState, useEffect, useRef } from 'react'
 import { supabase } from '../lib/supabase'
 import MapaLote, { lotesDeTexto } from '../components/MapaLote'
+import { CATALOGO_ACTUAL, listaLotes, idsEnTexto } from '../data/lotes'
 import { useAuth } from '../hooks/useAuth'
 import { cargarMaestro } from '../lib/maestros'
 
@@ -63,11 +64,22 @@ function FormAplicacion({ aplic, productosAlmacen, movimientosAlm, stockActual, 
     tipo_aplicacion: aplic.tipo_aplicacion, cultivo_anterior: aplic.cultivo_anterior||'',
     cultivo_actual: aplic.cultivo_actual||'', costo_ha_usd: aplic.costo_ha_usd||'',
     observaciones: aplic.observaciones||'',
+    catalogo_lotes: aplic.catalogo_lotes||CATALOGO_ACTUAL,
   } : {
     fecha: new Date().toISOString().split('T')[0], lote:'', superficie_ha:'',
     tipo_aplicacion:'barbecho', cultivo_anterior:'', cultivo_actual:'',
-    costo_ha_usd:'', observaciones:'',
+    costo_ha_usd:'', observaciones:'', catalogo_lotes: CATALOGO_ACTUAL,
   })
+  const lotesCat = listaLotes(form.catalogo_lotes)
+  const lotesSel = idsEnTexto(form.lote, form.catalogo_lotes)
+  function toggleLote(id) {
+    const ids = lotesSel.includes(id) ? lotesSel.filter(x => x !== id) : [...lotesSel, id].sort((a,b)=>a-b)
+    const sel = lotesCat.filter(l => ids.includes(l.id))
+    setForm(p => ({ ...p,
+      lote: sel.map(l => l.nombre).join(' + '),
+      superficie_ha: sel.length ? String(sel.reduce((s,l) => s + (parseFloat(l.area_ha)||0), 0)) : '',
+    }))
+  }
 
   // Productos: incluyen orden_carga editable manualmente
   const [prods, setProds] = useState([
@@ -200,7 +212,21 @@ function FormAplicacion({ aplic, productosAlmacen, movimientosAlm, stockActual, 
             <input style={si} type="date" value={form.fecha} onChange={e=>f('fecha',e.target.value)} required/>
           </div>
           <div className="field"><label className="label">Lote</label>
-            <input style={si} value={form.lote} onChange={e=>f('lote',e.target.value)} placeholder="Ej: Lote 1, Norte..."/>
+            <div style={{display:'flex',gap:4,flexWrap:'wrap',marginBottom:6}}>
+              {lotesCat.map(l => {
+                const on = lotesSel.includes(l.id)
+                return (
+                  <button type="button" key={l.id} onClick={()=>toggleLote(l.id)}
+                    style={{padding:'3px 10px',borderRadius:20,fontSize:11,cursor:'pointer',border:'1px solid',fontFamily:'inherit',
+                      background:on?'#EBF4E8':'white',borderColor:on?'var(--pasto)':'#D8C9A8',
+                      color:on?'#2E4F26':'var(--arcilla)',fontWeight:on?600:400}}>
+                    {l.nombre} · {l.area_ha} ha
+                  </button>
+                )
+              })}
+            </div>
+            <input style={si} value={form.lote} onChange={e=>f('lote',e.target.value)} placeholder="Elegí lotes arriba o escribí (ej: Lote 2 (parte sur))"/>
+            <div style={{fontSize:10,color:'var(--text-muted)',marginTop:3}}>Catálogo: Lotes campaña {form.catalogo_lotes}</div>
           </div>
         </div>
         <div className="grid-2">
@@ -1537,7 +1563,8 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
               <div style={{fontSize:11,fontWeight:600,color:'var(--tierra)',marginBottom:6,textTransform:'uppercase',letterSpacing:'0.05em'}}>Mapa del lote</div>
               <MapaLote
                 ref={mapaRef}
-                lotesResaltados={lotesDeTexto(a.lote)}
+                lotesResaltados={lotesDeTexto(a.lote, a.catalogo_lotes||CATALOGO_ACTUAL)}
+                catalogo={a.catalogo_lotes||CATALOGO_ACTUAL}
                 editable={true}
                 width={Math.min(660, typeof window!=='undefined'?window.innerWidth-80:660)}
                 height={300}

@@ -1,17 +1,12 @@
 import { useState, useRef, useCallback, forwardRef, useImperativeHandle } from 'react'
-import lotesData from '../data/lotes.json'
+import { catalogoLotes, idsEnTexto, CATALOGO_ACTUAL } from '../data/lotes'
 
 // ── Proyección ──────────────────────────────────────────────────────────────
 // Texto libre del lote ("Lote 3", "Lote2", "casco grande", "1 (parte sur)"...) -> IDs del mapa
-export function lotesDeTexto(txt) {
-  const t = (txt || '').toLowerCase()
-  const ids = new Set()
-  for (const m of t.matchAll(/lote\s*([123])\b/g)) ids.add(parseInt(m[1]))
-  const inicio = t.match(/^\s*([123])\b(?!\s*esquinas)/)
-  if (inicio) ids.add(parseInt(inicio[1]))
-  if (t.includes('grande')) ids.add(3)
-  if (t.includes('esquinas') || t.includes('casco chico')) { ids.add(1); ids.add(2) }
-  return ids.size ? [...ids].sort() : [1, 2, 3]
+// Sin coincidencias -> todos los lotes del catálogo
+export function lotesDeTexto(txt, cat = CATALOGO_ACTUAL) {
+  const ids = idsEnTexto(txt, cat)
+  return ids.length ? ids : catalogoLotes(cat).features.map(f => f.properties.id)
 }
 
 function calcBbox(features) {
@@ -92,6 +87,7 @@ function svgAreaHa(pts, bbox, W, H, pad=20) {
 // ── Componente principal ─────────────────────────────────────────────────────
 const MapaLote = forwardRef(function MapaLote({
   lotesResaltados = [],   // IDs a resaltar (ej: [1,2])
+  catalogo = CATALOGO_ACTUAL, // campaña del catálogo de lotes ('25-26', '26-27')
   editable = false,       // Activar herramienta de dibujo
   zonaInicial = null,     // [[x,y], ...] puntos SVG de zona pre-dibujada
   onZonaChange = null,    // Callback cuando cambia la zona dibujada
@@ -104,7 +100,7 @@ const MapaLote = forwardRef(function MapaLote({
   const [modo, setModo]         = useState('ver')        // 'ver' | 'dibujar'
   const [dragging, setDragging] = useState(null)  // índice de vértice arrastrado
 
-  const features = lotesData.features
+  const features = catalogoLotes(catalogo).features
   // BBox: si hay resaltados, zoom a ellos con padding; sino, todos
   const target = lotesResaltados.length
     ? features.filter(f => lotesResaltados.includes(f.properties.id))
