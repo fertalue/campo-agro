@@ -1,6 +1,6 @@
 ﻿import { useState, useEffect, useRef } from 'react'
 import { supabase } from '../lib/supabase'
-import MapaLote, { lotesDeTexto } from '../components/MapaLote'
+import MapaLote, { lotesDeTexto, areaHaLngLat } from '../components/MapaLote'
 import { CATALOGO_ACTUAL, listaLotes, idsEnTexto } from '../data/lotes'
 import { useAuth } from '../hooks/useAuth'
 import { cargarMaestro } from '../lib/maestros'
@@ -65,11 +65,16 @@ function FormAplicacion({ aplic, productosAlmacen, movimientosAlm, stockActual, 
     cultivo_actual: aplic.cultivo_actual||'', costo_ha_usd: aplic.costo_ha_usd||'',
     observaciones: aplic.observaciones||'',
     catalogo_lotes: aplic.catalogo_lotes||CATALOGO_ACTUAL,
+    indicaciones: aplic.indicaciones||'',
+    zona_trabajo: aplic.zona_trabajo||null,
+    anotaciones_mapa: aplic.anotaciones_mapa||[],
   } : {
     fecha: new Date().toISOString().split('T')[0], lote:'', superficie_ha:'',
     tipo_aplicacion:'barbecho', cultivo_anterior:'', cultivo_actual:'',
     costo_ha_usd:'', observaciones:'', catalogo_lotes: CATALOGO_ACTUAL,
+    indicaciones:'', zona_trabajo:null, anotaciones_mapa:[],
   })
+  const zonaHaForm = form.zona_trabajo ? areaHaLngLat(form.zona_trabajo) : 0
   const lotesCat = listaLotes(form.catalogo_lotes)
   const lotesSel = idsEnTexto(form.lote, form.catalogo_lotes)
   function toggleLote(id) {
@@ -421,7 +426,31 @@ function FormAplicacion({ aplic, productosAlmacen, movimientosAlm, stockActual, 
           )}
         </div>
 
-        <div className="field"><label className="label">Observaciones</label>
+        {/* Mapa: zona a trabajar + precauciones, e indicaciones para el maquinista */}
+        <div style={{background:'#FFF8F6',border:'1px solid #F3C4BF',borderRadius:10,padding:'12px 14px'}}>
+          <div style={{fontSize:12,fontWeight:600,color:'#A32820',textTransform:'uppercase',letterSpacing:'0.05em',marginBottom:8}}>Zona a trabajar, precauciones e indicaciones</div>
+          {lotesSel.length > 0 ? (
+            <MapaLote key={form.lote+'|'+form.catalogo_lotes}
+              lotesResaltados={lotesSel} catalogo={form.catalogo_lotes} editable
+              zonaInicial={form.zona_trabajo} anotacionesIniciales={form.anotaciones_mapa}
+              onChange={({zona, anotaciones})=>setForm(p=>({...p, zona_trabajo:zona, anotaciones_mapa:anotaciones}))}
+              width={Math.min(640, typeof window!=='undefined'?window.innerWidth-80:640)} height={280}/>
+          ) : (
+            <div style={{fontSize:11,color:'var(--text-muted)',padding:'8px 0'}}>Elegí un lote arriba para dibujar la zona a trabajar y marcar precauciones en el mapa.</div>
+          )}
+          {zonaHaForm > 0 && Math.abs(zonaHaForm - (parseFloat(form.superficie_ha)||0)) >= 1 && (
+            <button type="button" onClick={()=>f('superficie_ha', String(Math.round(zonaHaForm)))}
+              style={{marginTop:6,padding:'4px 10px',border:'1px solid #7FA9CC',borderRadius:5,fontSize:11,background:'#E3EEF7',color:'#1F5A87',cursor:'pointer',fontFamily:'inherit'}}>
+              Usar ~{Math.round(zonaHaForm)} ha de la zona como superficie
+            </button>
+          )}
+          <div className="field" style={{marginTop:10}}><label className="label">Indicaciones para el maquinista <span style={{fontWeight:400,color:'var(--text-muted)'}}>— salen destacadas en ambos PDF</span></label>
+            <textarea style={{...si,minHeight:70,lineHeight:1.4}} value={form.indicaciones} onChange={e=>f('indicaciones',e.target.value)}
+              placeholder={'Ej:\n- Trabajar solo las 50 ha del sur\n- OJO: en la zona norte hay soja nacida, no entrar con el equipo'}/>
+          </div>
+        </div>
+
+        <div className="field"><label className="label">Observaciones <span style={{fontWeight:400,color:'var(--text-muted)'}}>— internas</span></label>
           <textarea style={{...si,minHeight:52}} value={form.observaciones} onChange={e=>f('observaciones',e.target.value)} placeholder="Condiciones climáticas, notas..."/>
         </div>
 
@@ -435,6 +464,21 @@ function FormAplicacion({ aplic, productosAlmacen, movimientosAlm, stockActual, 
 }
 
 // ── PDF ───────────────────────────────────────────────────────────────────────
+function escHtml(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }
+
+// Recuadro destacado: zona a trabajar + anotaciones numeradas del mapa + indicaciones
+function bloqueIndicacionesHTML(aplic) {
+  const anots  = Array.isArray(aplic.anotaciones_mapa) ? aplic.anotaciones_mapa : []
+  const zonaHa = Array.isArray(aplic.zona_trabajo) && aplic.zona_trabajo.length >= 3 ? areaHaLngLat(aplic.zona_trabajo) : 0
+  if (!aplic.indicaciones && !anots.length && !zonaHa) return ''
+  return `<div style="margin-bottom:14px;padding:10px 12px;background:#FFF4E5;border:2px solid #D0342C;border-radius:6px">
+  <div style="font-size:12px;font-weight:800;color:#A32820;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em">⚠ Indicaciones y precauciones</div>
+  ${zonaHa ? `<div style="font-size:12px;margin-bottom:4px"><strong style="color:#1F5A87">■ Zona a trabajar:</strong> ~${zonaHa.toFixed(0)} ha (en azul en el mapa)</div>` : ''}
+  ${anots.map((x,i)=>`<div style="font-size:12px;margin-bottom:3px"><span style="display:inline-block;width:18px;height:18px;line-height:18px;border-radius:9px;background:#D0342C;color:white;text-align:center;font-weight:700;font-size:10px;margin-right:6px">${i+1}</span>${x.tipo==='zona'?'Zona':'Punto'}: <strong>${escHtml(x.texto)}</strong></div>`).join('')}
+  ${aplic.indicaciones ? `<div style="font-size:12px;margin-top:6px;white-space:pre-wrap;line-height:1.45">${escHtml(aplic.indicaciones)}</div>` : ''}
+</div>`
+}
+
 function generarPDF(aplic, prods, movimientosAlm, mapImg) {
   const sup = parseFloat(aplic.superficie_ha)||0
   const costoLabor = parseFloat(aplic.costo_ha_usd)||0
@@ -478,6 +522,7 @@ function generarPDF(aplic, prods, movimientosAlm, mapImg) {
   </div>
 </div>
 ${mapImg?`<div style="text-align:center;margin-bottom:14px"><img src="${mapImg}" style="max-width:100%;max-height:220px;border:1px solid #D8C9A8;border-radius:6px"/></div>`:''}
+${bloqueIndicacionesHTML(aplic)}
 <div class="grid">
   <div class="card"><div class="lbl">Tipo</div><div class="val">${aplic.tipo_aplicacion==='barbecho'?'Barbecho':aplic.tipo_aplicacion==='presiembra'?'Presiembra':'Cultivo en pie'}</div></div>
   <div class="card"><div class="lbl">${aplic.tipo_aplicacion==='cultivo'?'Cultivo':'A sembrar'}</div><div class="val">${aplic.cultivo_actual||'—'}</div></div>
@@ -676,6 +721,7 @@ function generarPDFMaquinista(aplic, prods, tancadas, mapImg, gruposPlan) {
   </div>
 </div>
 ${mapImg?`<div style="text-align:center;margin-bottom:14px"><img src="${mapImg}" style="max-width:100%;max-height:200px;border:1px solid #D8C9A8;border-radius:6px"/></div>`:''}
+${bloqueIndicacionesHTML(aplic)}
 <div class="grid">
   <div class="card"><div class="lbl">Tipo de aplicación</div><div class="val">${aplic.tipo_aplicacion==='barbecho'?'Barbecho':aplic.tipo_aplicacion==='presiembra'?'Presiembra':'Cultivo en pie'}</div></div>
   <div class="card"><div class="lbl">Cultivo</div><div class="val">${aplic.cultivo_actual||'—'}</div></div>
@@ -868,6 +914,18 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
   const [descSaving, setDescSaving] = useState(false)
   const [tipoPDF, setTipoPDF]   = useState('completo')  // 'completo' | 'maquinista'
   const mapaRef = useRef()
+  const [indic, setIndic]       = useState(a.indicaciones||'')
+  const [zonaHaMapa, setZonaHaMapa] = useState(Array.isArray(a.zona_trabajo) ? areaHaLngLat(a.zona_trabajo) : 0)
+  async function guardarMapa({ zona, anotaciones, zonaHa }) {
+    setZonaHaMapa(zonaHa||0)
+    await supabase.from('ordenes_agroquimicos').update({ zona_trabajo: zona||null, anotaciones_mapa: anotaciones||[] }).eq('id', a.id)
+    onRefresh()
+  }
+  async function guardarIndicaciones() {
+    if ((indic||'') === (a.indicaciones||'')) return
+    await supabase.from('ordenes_agroquimicos').update({ indicaciones: indic||null }).eq('id', a.id)
+    onRefresh()
+  }
   const [nuevoProd, setNuevoProd] = useState({ producto_id:'', producto:'', marca:'', cantidad_ha:'', unidad:'L', eiq:'', orden_carga:'' })
 
   function setNP(k,v) {
@@ -1488,6 +1546,13 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
         {costoTotalHa>0&&sup>0&&<div style={{background:'#F5EDD8',borderRadius:7,padding:'4px 9px',fontSize:11}}><span style={{color:'#6B3E22'}}>Total: <strong>U$S {costoTotalHa.toFixed(2)}/ha</strong>{sup>0&&<span style={{fontWeight:400}}> · U$S {(costoTotalHa*sup).toFixed(0)}</span>}</span></div>}
         {eiqTotal>0&&<div style={{background:'#E4F0F4',borderRadius:7,padding:'4px 9px',fontSize:11}}><span style={{color:'#2C5A6A'}}>EIQ: <strong>{eiqTotal.toFixed(0)}</strong>{sup>0&&<span style={{fontWeight:400}}> ({(eiqTotal/sup).toFixed(1)}/ha)</span>}</span></div>}
         {a.observaciones&&editando===null&&<div style={{fontSize:11,color:'var(--text-muted)',alignSelf:'center'}}>{a.observaciones}</div>}
+        {(a.indicaciones || (a.anotaciones_mapa||[]).length>0 || a.zona_trabajo) && (
+          <div title={[a.indicaciones, ...(a.anotaciones_mapa||[]).map((x,i)=>`${i+1}. ${x.texto}`)].filter(Boolean).join('\n')}
+            style={{background:'#FBE9E7',border:'1px solid #F3C4BF',borderRadius:7,padding:'4px 9px',fontSize:11,color:'#A32820',cursor:'pointer'}}
+            onClick={()=>setPdfModal(true)}>
+            ⚠ {a.zona_trabajo?`Zona ~${Math.round(areaHaLngLat(a.zona_trabajo))} ha`:''}{a.zona_trabajo&&((a.anotaciones_mapa||[]).length||a.indicaciones)?' · ':''}{(a.anotaciones_mapa||[]).length?`${(a.anotaciones_mapa||[]).length} precaución(es)`:''}{a.indicaciones&&!(a.anotaciones_mapa||[]).length?'Indicaciones':''}
+          </div>
+        )}
       </div>
 
       {/* ── MODAL DESCONTAR (cantidades reales) ── */}
@@ -1565,11 +1630,26 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
                 ref={mapaRef}
                 lotesResaltados={lotesDeTexto(a.lote, a.catalogo_lotes||CATALOGO_ACTUAL)}
                 catalogo={a.catalogo_lotes||CATALOGO_ACTUAL}
-                editable={true}
+                editable={canEdit}
+                zonaInicial={a.zona_trabajo}
+                anotacionesIniciales={a.anotaciones_mapa}
+                onChange={guardarMapa}
                 width={Math.min(660, typeof window!=='undefined'?window.innerWidth-80:660)}
                 height={300}
               />
-              <div style={{fontSize:10,color:'var(--text-muted)',marginTop:4}}>Tip: usá "✏ Dibujar zona parcial" para marcar solo parte del lote en el PDF.</div>
+              <div style={{fontSize:10,color:'var(--text-muted)',marginTop:4}}>Se guarda solo. Azul = zona a trabajar · Rojo = precauciones (numeradas en el PDF).</div>
+              {canEdit && zonaHaMapa > 0 && Math.abs(zonaHaMapa - (parseFloat(a.superficie_ha)||0)) >= 1 && (
+                <button onClick={()=>guardarCampo('superficie_ha', String(Math.round(zonaHaMapa)))}
+                  style={{marginTop:6,padding:'4px 10px',border:'1px solid #7FA9CC',borderRadius:5,fontSize:11,background:'#E3EEF7',color:'#1F5A87',cursor:'pointer',fontFamily:'inherit'}}>
+                  Usar ~{Math.round(zonaHaMapa)} ha de la zona como superficie (hoy {a.superficie_ha||0} ha)
+                </button>
+              )}
+              <div style={{marginTop:10}}>
+                <div style={{fontSize:11,fontWeight:600,color:'#A32820',marginBottom:4,textTransform:'uppercase',letterSpacing:'0.05em'}}>Indicaciones para el maquinista</div>
+                <textarea value={indic} onChange={e=>setIndic(e.target.value)} onBlur={guardarIndicaciones} disabled={!canEdit}
+                  placeholder={'Ej:\n- Trabajar solo las 50 ha del sur\n- OJO: en la zona norte hay soja nacida, no entrar con el equipo'}
+                  style={{width:'100%',minHeight:70,padding:'7px 10px',border:'1px solid #E8968F',borderRadius:7,fontSize:12,fontFamily:'inherit',lineHeight:1.4,background:'#FFFBFA'}}/>
+              </div>
             </div>
 
             {/* Calculadora tancadas (solo modo maquinista) */}
@@ -1640,10 +1720,14 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
             <div style={{display:'flex',gap:8,justifyContent:'flex-end'}}>
               <button onClick={async()=>{
                 const mapImg = await mapaRef.current?.capturar()
+                guardarIndicaciones()
+                const aPDF = { ...a, indicaciones: indic,
+                  zona_trabajo: mapaRef.current?.getZona() || null,
+                  anotaciones_mapa: mapaRef.current?.getAnotaciones() || [] }
                 if (tipoPDF==='maquinista') {
-                  generarPDFMaquinista(a, prods, tanValid, mapImg, gruposEff)
+                  generarPDFMaquinista(aPDF, prods, tanValid, mapImg, gruposEff)
                 } else {
-                  onPDF(a, prods, mapImg)
+                  onPDF(aPDF, prods, mapImg)
                 }
                 setPdfModal(false)
               }} style={{padding:'8px 20px',background:'var(--pasto)',color:'white',border:'none',borderRadius:8,fontSize:13,cursor:'pointer',fontFamily:'inherit',fontWeight:600}}>
