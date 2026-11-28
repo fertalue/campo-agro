@@ -916,16 +916,20 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
   const mapaRef = useRef()
   const [indic, setIndic]       = useState(a.indicaciones||'')
   const [zonaHaMapa, setZonaHaMapa] = useState(Array.isArray(a.zona_trabajo) ? areaHaLngLat(a.zona_trabajo) : 0)
+  // Estado local del mapa: se guarda en la base SIN onRefresh (recargar desmonta la lista y cierra el modal)
+  const [mapaLocal, setMapaLocal] = useState({ zona: a.zona_trabajo||null, anotaciones: a.anotaciones_mapa||[] })
+  const [indicGuardada, setIndicGuardada] = useState(a.indicaciones||'')
   async function guardarMapa({ zona, anotaciones, zonaHa }) {
     setZonaHaMapa(zonaHa||0)
+    setMapaLocal({ zona: zona||null, anotaciones: anotaciones||[] })
     await supabase.from('ordenes_agroquimicos').update({ zona_trabajo: zona||null, anotaciones_mapa: anotaciones||[] }).eq('id', a.id)
-    onRefresh()
   }
   async function guardarIndicaciones() {
-    if ((indic||'') === (a.indicaciones||'')) return
+    if ((indic||'') === indicGuardada) return
+    setIndicGuardada(indic||'')
     await supabase.from('ordenes_agroquimicos').update({ indicaciones: indic||null }).eq('id', a.id)
-    onRefresh()
   }
+  const anotsCard = mapaLocal.anotaciones || []
   const [nuevoProd, setNuevoProd] = useState({ producto_id:'', producto:'', marca:'', cantidad_ha:'', unidad:'L', eiq:'', orden_carga:'' })
 
   function setNP(k,v) {
@@ -1546,11 +1550,11 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
         {costoTotalHa>0&&sup>0&&<div style={{background:'#F5EDD8',borderRadius:7,padding:'4px 9px',fontSize:11}}><span style={{color:'#6B3E22'}}>Total: <strong>U$S {costoTotalHa.toFixed(2)}/ha</strong>{sup>0&&<span style={{fontWeight:400}}> · U$S {(costoTotalHa*sup).toFixed(0)}</span>}</span></div>}
         {eiqTotal>0&&<div style={{background:'#E4F0F4',borderRadius:7,padding:'4px 9px',fontSize:11}}><span style={{color:'#2C5A6A'}}>EIQ: <strong>{eiqTotal.toFixed(0)}</strong>{sup>0&&<span style={{fontWeight:400}}> ({(eiqTotal/sup).toFixed(1)}/ha)</span>}</span></div>}
         {a.observaciones&&editando===null&&<div style={{fontSize:11,color:'var(--text-muted)',alignSelf:'center'}}>{a.observaciones}</div>}
-        {(a.indicaciones || (a.anotaciones_mapa||[]).length>0 || a.zona_trabajo) && (
-          <div title={[a.indicaciones, ...(a.anotaciones_mapa||[]).map((x,i)=>`${i+1}. ${x.texto}`)].filter(Boolean).join('\n')}
+        {(indicGuardada || anotsCard.length>0 || mapaLocal.zona) && (
+          <div title={[indicGuardada, ...anotsCard.map((x,i)=>`${i+1}. ${x.texto}`)].filter(Boolean).join('\n')}
             style={{background:'#FBE9E7',border:'1px solid #F3C4BF',borderRadius:7,padding:'4px 9px',fontSize:11,color:'#A32820',cursor:'pointer'}}
             onClick={()=>setPdfModal(true)}>
-            ⚠ {a.zona_trabajo?`Zona ~${Math.round(areaHaLngLat(a.zona_trabajo))} ha`:''}{a.zona_trabajo&&((a.anotaciones_mapa||[]).length||a.indicaciones)?' · ':''}{(a.anotaciones_mapa||[]).length?`${(a.anotaciones_mapa||[]).length} precaución(es)`:''}{a.indicaciones&&!(a.anotaciones_mapa||[]).length?'Indicaciones':''}
+            ⚠ {mapaLocal.zona?`Zona ~${Math.round(areaHaLngLat(mapaLocal.zona))} ha`:''}{mapaLocal.zona&&(anotsCard.length||indicGuardada)?' · ':''}{anotsCard.length?`${anotsCard.length} precaución(es)`:''}{indicGuardada&&!anotsCard.length?'Indicaciones':''}
           </div>
         )}
       </div>
@@ -1631,8 +1635,8 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
                 lotesResaltados={lotesDeTexto(a.lote, a.catalogo_lotes||CATALOGO_ACTUAL)}
                 catalogo={a.catalogo_lotes||CATALOGO_ACTUAL}
                 editable={canEdit}
-                zonaInicial={a.zona_trabajo}
-                anotacionesIniciales={a.anotaciones_mapa}
+                zonaInicial={mapaLocal.zona}
+                anotacionesIniciales={mapaLocal.anotaciones}
                 onChange={guardarMapa}
                 width={Math.min(660, typeof window!=='undefined'?window.innerWidth-80:660)}
                 height={300}
