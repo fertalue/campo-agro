@@ -20,8 +20,8 @@ export default async (req) => {
         'anthropic-version': '2023-06-01',
       },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-6',
-        max_tokens: 1000,
+        model: 'claude-sonnet-5-5',
+        max_tokens: 4000,
         messages: [{
           role: 'user',
           content: [
@@ -61,7 +61,8 @@ REGLAS CRÍTICAS:
       return new Response(JSON.stringify({ error: data }), { status: resp.status, headers: { 'Content-Type': 'application/json' } })
     }
 
-    return new Response(JSON.stringify(data), {
+    const soloTexto = { ...data, content: (data.content || []).filter(b => b.type === 'text') }
+    return new Response(JSON.stringify(soloTexto), {
       status: 200,
       headers: { 'Content-Type': 'application/json' }
     })
