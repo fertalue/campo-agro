@@ -420,15 +420,24 @@ function FormCosto({ onSave, onCancel, dolar, campanhas = CAMPANHAS_DEFAULT }) {
   const ivaTotalFact      = parseFloat(form.iva_total_factura) || 0
   const otrosImpTotalFact = parseFloat(form.otros_imp_total_factura) || 0
   const montoRelacionado  = esARS ? totFact.sinARS : totFact.sinUSD
-  const proporcion        = montoTotalFact !== 0 ? montoRelacionado / montoTotalFact : 0
+  // Neto contra neto: el total de la factura ya incluye IVA y otros impuestos (ITC, CO2, percepciones)
+  const netoFact          = montoTotalFact - ivaTotalFact - otrosImpTotalFact
+  const propCruda         = montoTotalFact !== 0 && netoFact !== 0 ? montoRelacionado / netoFact : 0
+  const proporcion        = propCruda > 0.999 ? 1 : Math.max(propCruda, 0)
   const otrosImpUSD       = toUSD(otrosImpTotalFact * proporcion)
   const otrosImpARS       = toARS(otrosImpTotalFact * proporcion)
+  const totalCalculado    = (esARS ? totFact.conARS : totFact.conUSD) + (form.carga_especial ? otrosImpTotalFact * proporcion : 0)
+  const difTotal          = Math.abs(totalCalculado) - Math.abs(montoTotalFact)
+  const excedeTotal       = montoTotalFact !== 0 && difTotal > Math.abs(montoTotalFact) * 0.005
+  const fmtMonto          = v => (esARS ? 'ARS ' : 'USD ') + v.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
   async function submit(e) {
     e.preventDefault()
     if (esARS && (!form.cotizacion_usd || parseFloat(form.cotizacion_usd) <= 0)) { alert('Falta la cotizacion USD.'); return }
     const itemsValidos = items.filter(it => parseFloat(it.precio_unitario) !== 0 && it.precio_unitario !== '' && it.precio_unitario != null)
     if (itemsValidos.length === 0) { alert('Agrega al menos un item con precio.'); return }
+    if (form.carga_especial && otrosImpTotalFact !== 0 && montoTotalFact === 0) { alert('Falta el total de la factura: sin ese dato no se pueden sumar los otros impuestos.'); return }
+    if (excedeTotal && !window.confirm(`Lo cargado suma ${fmtMonto(totalCalculado)} y la factura es de ${fmtMonto(montoTotalFact)}. Revisa que ITC, CO2 o percepciones no esten cargados como items. ¿Guardar igual?`)) return
     setSaving(true)
     try {
       const clean = v => (v === '' || v === undefined) ? null : v
@@ -448,6 +457,9 @@ function FormCosto({ onSave, onCancel, dolar, campanhas = CAMPANHAS_DEFAULT }) {
           dia_pago: clean(form.dia_pago), check_pago: form.check_pago || false,
           comentarios: clean(form.comentarios),
           carga_especial: isFirst ? form.carga_especial : false,
+          monto_total_factura: isFirst ? (montoTotalFact || null) : null,
+          iva_total_factura: isFirst ? (ivaTotalFact || null) : null,
+          otros_imp_total_factura: isFirst ? (otrosImpTotalFact || null) : null,
           producto_servicio: clean(item.producto_servicio),
           precio_unitario: parseFloat(item.precio_unitario) || null,
           cantidad: parseFloat(item.cantidad) || null,
@@ -500,7 +512,7 @@ function FormCosto({ onSave, onCancel, dolar, campanhas = CAMPANHAS_DEFAULT }) {
       if (parsed.monto_total_factura) f('monto_total_factura', String(parsed.monto_total_factura))
       if (parsed.iva_total) f('iva_total_factura', String(parsed.iva_total))
       if (parsed.otros_impuestos_total) f('otros_imp_total_factura', String(parsed.otros_impuestos_total))
-      if (parsed.tiene_items_no_campo) f('carga_especial', true)
+      if (parsed.tiene_items_no_campo || parseFloat(parsed.otros_impuestos_total)) f('carga_especial', true)
       if (parsed.producto_servicio) updateItem(0, 'producto_servicio', parsed.producto_servicio)
       if (parsed.precio_unitario != null) updateItem(0, 'precio_unitario', String(parsed.precio_unitario))
       if (parsed.cantidad != null) updateItem(0, 'cantidad', String(parsed.cantidad))
@@ -652,9 +664,15 @@ function FormCosto({ onSave, onCancel, dolar, campanhas = CAMPANHAS_DEFAULT }) {
         <div>
           <button type="button" onClick={() => f('carga_especial', !form.carga_especial)}
             style={{ padding: '7px 14px', borderRadius: 6, fontSize: 12, cursor: 'pointer', border: '1px solid', fontFamily: 'inherit', background: form.carga_especial ? '#E4F0F4' : 'transparent', color: form.carga_especial ? '#2C5A6A' : 'var(--arcilla)', borderColor: form.carga_especial ? '#7A9EAD' : 'var(--border)', fontWeight: form.carga_especial ? 500 : 400 }}>
-            {form.carga_especial ? 'Factura con items mixtos' : '+ Factura con items mixtos (combustible, etc.)'}
+            {form.carga_especial ? 'Factura con otros impuestos / items mixtos' : '+ Factura con otros impuestos o items mixtos (combustible, etc.)'}
           </button>
         </div>
+
+        {excedeTotal && (
+          <div style={{ background: '#FAECE7', border: '1px solid #F0997B', borderRadius: 8, padding: '10px 14px', fontSize: 12, color: '#993C1D' }}>
+            <strong>No cierra con la factura:</strong> lo cargado suma {fmtMonto(totalCalculado)} y la factura es de {fmtMonto(montoTotalFact)} (sobran {fmtMonto(difTotal)}). ITC, CO2 y percepciones van solo en "Otros imp.", no como items.
+          </div>
+        )}
 
         {form.carga_especial && (
           <div style={{ background: '#EAF2F8', border: '1px solid #7A9EAD', borderRadius: 10, padding: '14px 16px' }}>
@@ -667,7 +685,7 @@ function FormCosto({ onSave, onCancel, dolar, campanhas = CAMPANHAS_DEFAULT }) {
                 <th style={{ padding: '6px 10px', textAlign: 'right', fontSize: 10, color: '#3B2E1E', fontWeight: 600, textTransform: 'uppercase', borderBottom: '1px solid #B8D0D8' }}>Total factura</th>
               </tr></thead>
               <tbody>
-                {[['Monto', montoRelacionado, montoTotalFact - montoRelacionado, 'monto_total_factura'],
+                {[['Total c/imp.', montoTotalFact * proporcion, montoTotalFact * (1 - proporcion), 'monto_total_factura'],
                   ['IVA', ivaTotalFact * proporcion, ivaTotalFact * (1 - proporcion), 'iva_total_factura'],
                   ['Otros imp.', otrosImpTotalFact * proporcion, otrosImpTotalFact * (1 - proporcion), 'otros_imp_total_factura']].map(([lbl, campo, noCampo, k]) => (
                   <tr key={lbl}>

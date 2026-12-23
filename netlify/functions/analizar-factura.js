@@ -50,7 +50,10 @@ REGLAS CRÍTICAS:
 - Si ves "09/04/26" o "09/04/2026", la fecha es 2026-04-09, NO 2020-04-09.
 - Los números en Argentina usan punto como separador de miles y coma para decimales. Ejemplo: "315.866,18" → 315866.18.
 - Si hay múltiples productos (ej: combustible), en producto_servicio escribí el primero o el más importante.
-- monto_total_factura es el TOTAL final de la factura (lo que se paga).` }
+- monto_total_factura es el TOTAL final de la factura (lo que se paga).
+- otros_impuestos_total es la SUMA de todo lo que no es neto ni IVA: ITC / impuesto a los combustibles, impuesto al dióxido de carbono, impuestos internos, tasas y percepciones. Usá los importes totales en pesos, no los valores por litro. Nunca los pongas como producto.
+- Si la factura discrimina IVA, precio_unitario es el precio NETO por unidad (sin IVA, ITC ni otros impuestos) e iva_incluido es false. En tickets de surtidor el precio por litro suele incluir todo: en ese caso calculá precio_unitario = neto gravado / cantidad.
+- Verificá que neto + iva_total + otros_impuestos_total = monto_total_factura. Si no cierra, aclaralo en comentarios.` }
           ]
         }]
       })
