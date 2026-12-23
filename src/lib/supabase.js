@@ -75,12 +75,19 @@ export const db = {
 
   // Costos
   costos: {
-    list: (filters = {}) => {
-      let q = supabase.from('costos').select('*').order('fecha', { ascending: false }).order('created_at', { ascending: false })
-      if (filters.campanha)     q = q.eq('campanha', filters.campanha)
-      if (filters.centro)       q = q.eq('centro_costos', filters.centro)
-      if (filters.quien_carga)  q = q.eq('quien_carga', filters.quien_carga)
-      return q
+    // Supabase devuelve hasta 1000 filas por consulta: se pide por páginas hasta traer todas
+    list: async (filters = {}) => {
+      const filas = []
+      for (let desde = 0; ; desde += 1000) {
+        let q = supabase.from('costos').select('*').order('fecha', { ascending: false }).order('created_at', { ascending: false }).order('id')
+        if (filters.campanha)     q = q.eq('campanha', filters.campanha)
+        if (filters.centro)       q = q.eq('centro_costos', filters.centro)
+        if (filters.quien_carga)  q = q.eq('quien_carga', filters.quien_carga)
+        const { data, error } = await q.range(desde, desde + 999)
+        if (error) return { data: null, error }
+        filas.push(...data)
+        if (data.length < 1000) return { data: filas, error: null }
+      }
     },
     insert: (data) => supabase.from('costos').insert(data).select(),
     update: (id, data) => supabase.from('costos').update(data).eq('id', id),
