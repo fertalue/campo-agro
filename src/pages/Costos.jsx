@@ -3,6 +3,7 @@ import { db, exportCSV, getMaestros, clearMaestrosCache } from '../lib/supabase'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../hooks/useAuth'
 import SearchableSelect from '../components/SearchableSelect'
+import CostosPorCultivo from '../components/CostosPorCultivo'
 
 const CENTROS = ['Producción','Costos únicos','Comercialización','Alquiler','Administrativo','Mantenimiento de infraestructura','Inversiones / infraestructura','Servicios']
 const CONCEPTOS = ['Compra','NC','ND','Otro']
@@ -940,12 +941,14 @@ export default function Costos({ dolares }) {
       {showForm && <FormCosto dolar={dolar} campanhas={campanhas} onCancel={() => setShowForm(false)} onSave={async () => { setShowForm(false); await fetchAll() }} />}
 
       <div className="c-tabs">
-        {[['resumen', 'Resumen'], ['detalle', 'Detalle'], ['precios', 'Precios unitarios'], ['canjes', 'Canjes'], ['ctacte', 'Cta Cte'], ['chequeos', 'Chequeos']].map(([id, lbl]) => (
+        {[['resumen', 'Resumen'], ['detalle', 'Detalle'], ['cultivo', 'Por cultivo'], ['precios', 'Precios unitarios'], ['canjes', 'Canjes'], ['ctacte', 'Cta Cte'], ['chequeos', 'Chequeos']].map(([id, lbl]) => (
           <button key={id} className={`c-tab${tab === id ? ' on' : ''}`} onClick={() => setTab(id)}>{lbl}</button>
         ))}
       </div>
 
-      <div className="c-filters">
+      {tab === 'cultivo' && <CostosPorCultivo canEdit={puedeEliminar} />}
+
+      <div className="c-filters" style={{ display: tab === 'cultivo' ? 'none' : undefined }}>
         <MultiSelect label="Campaña" options={campanhas} selected={fCampanha} onChange={setFCampanha} />
         <MultiSelect label="Año / Mes" options={mesesU.map(m => ({ value: m, label: monthLabel(m) })).map(o => o.value)} selected={fMes} onChange={setFMes} placeholder="Todos los meses" />
         <MultiSelect label="Factura a nombre de" options={nombresU} selected={fNombre} onChange={setFNombre} />
@@ -962,7 +965,7 @@ export default function Costos({ dolares }) {
         </div>
       </div>
 
-      <div className="c-stats">
+      <div className="c-stats" style={{ display: tab === 'cultivo' ? 'none' : undefined }}>
         {[
           ['Total costos', fmtk(total), `${filtered.length} facturas`, 100, '#A0714F'],
           ['A nombre Fer', fmtk(totFer), `${total ? Math.round(totFer / total * 100) : 0}% del total`, total ? totFer / total * 100 : 0, '#6A9E58'],

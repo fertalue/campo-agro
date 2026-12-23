@@ -29,8 +29,10 @@ export function idsEnTexto(txt, cat = CATALOGO_ACTUAL) {
   if (inicio) ids.add(parseInt(inicio[1]))
   if (cat === '25-26') {
     // Alias usados en la campaña 25-26
-    if (t.includes('grande')) ids.add(3)
-    if (t.includes('esquinas') || t.includes('casco chico')) { ids.add(1); ids.add(2) }
+    // Casco grande = lote 1 + parte del 2; Casco chico = resto del 2; 3 Esquinas = lote 3
+    if (t.includes('casco grande')) { ids.add(1); ids.add(2) }
+    if (t.includes('casco chico')) ids.add(2)
+    if (t.includes('esquinas')) ids.add(3)
   }
   return [...ids].filter(id => validos.has(id)).sort((a, b) => a - b)
 }
