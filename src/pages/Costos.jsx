@@ -4,6 +4,7 @@ import { supabase, llamarFuncion } from '../lib/supabase'
 import { useAuth } from '../hooks/useAuth'
 import SearchableSelect from '../components/SearchableSelect'
 import CostosPorCultivo from '../components/CostosPorCultivo'
+import { campanhaDeFecha } from '../lib/campanha'
 
 const CENTROS = ['Producción','Costos únicos','Comercialización','Alquiler','Administrativo','Mantenimiento de infraestructura','Inversiones / infraestructura','Servicios']
 const CONCEPTOS = ['Compra','NC','ND','Otro']
@@ -356,7 +357,7 @@ function FormCosto({ onSave, onCancel, dolar, campanhas = CAMPANHAS_DEFAULT }) {
 
   const [form, setForm] = useState({
     fecha: new Date().toISOString().split('T')[0],
-    quien_carga: 'Gise', concepto: 'Compra', campanha: '25-26',
+    quien_carga: 'Gise', concepto: 'Compra', campanha: campanhaDeFecha(new Date().toISOString().split('T')[0]),
     centro_costos: 'Producción', proveedor: '', factura_numero: '',
     moneda: 'ARS', cotizacion_usd: dolar || '',
     factura_nombre: 'ambos', tipo_pago: 'Canje', mes_canje: '', dia_pago: '',
@@ -364,6 +365,9 @@ function FormCosto({ onSave, onCancel, dolar, campanhas = CAMPANHAS_DEFAULT }) {
     carga_especial: false, monto_total_factura: '', iva_total_factura: '', otros_imp_total_factura: '',
   })
   const f = (k, v) => setForm(p => ({ ...p, [k]: v }))
+  // La campaña sigue a la fecha de la factura hasta que se elige una a mano
+  const [campanhaManual, setCampanhaManual] = useState(false)
+  const cambiarFecha = (fecha) => setForm(p => ({ ...p, fecha, campanha: campanhaManual ? p.campanha : (campanhaDeFecha(fecha) || p.campanha) }))
 
   const emptyItem = (prev) => ({
     producto_servicio: '', precio_unitario: '', cantidad: '1',
@@ -507,7 +511,7 @@ function FormCosto({ onSave, onCancel, dolar, campanhas = CAMPANHAS_DEFAULT }) {
       const parsed = JSON.parse((data.content?.[0]?.text || '').replace(/```json|```/g, '').trim())
       setIaMsg('Datos cargados')
       if (parsed.proveedor) f('proveedor', parsed.proveedor)
-      if (parsed.fecha) { const yr = parseInt(parsed.fecha.slice(0, 4)); if (yr >= 2024 && yr <= 2030) { f('fecha', parsed.fecha); fetchCotizFecha(parsed.fecha) } }
+      if (parsed.fecha) { const yr = parseInt(parsed.fecha.slice(0, 4)); if (yr >= 2024 && yr <= 2030) { cambiarFecha(parsed.fecha); fetchCotizFecha(parsed.fecha) } }
       if (parsed.factura_numero) f('factura_numero', parsed.factura_numero)
       if (parsed.moneda) f('moneda', parsed.moneda)
       if (parsed.monto_total_factura) f('monto_total_factura', String(parsed.monto_total_factura))
@@ -551,11 +555,11 @@ function FormCosto({ onSave, onCancel, dolar, campanhas = CAMPANHAS_DEFAULT }) {
         )}
 
         <div className="grid-2">
-          <div className="field"><label className="label">Fecha</label><input className="input" type="date" value={form.fecha} onChange={e => { f('fecha', e.target.value); fetchCotizFecha(e.target.value) }} style={{ width: '100%' }} /></div>
+          <div className="field"><label className="label">Fecha</label><input className="input" type="date" value={form.fecha} onChange={e => { cambiarFecha(e.target.value); fetchCotizFecha(e.target.value) }} style={{ width: '100%' }} /></div>
           <div className="field"><label className="label">Quien carga</label>{sel('quien_carga', ['Fer','Leo','Gise'])}</div>
         </div>
         <div className="grid-2">
-          <div className="field"><label className="label">Campana</label><SearchableSelect value={form.campanha} onChange={v => f('campanha', v)} options={campanhas} /></div>
+          <div className="field"><label className="label">Campana</label><SearchableSelect value={form.campanha} onChange={v => { setCampanhaManual(true); f('campanha', v) }} options={[...new Set([form.campanha, ...campanhas])].filter(Boolean).sort().reverse()} /></div>
           <div className="field"><label className="label">Centro de costo</label>{sel('centro_costos', CENTROS)}</div>
         </div>
         <div className="grid-2">
@@ -798,7 +802,7 @@ export default function Costos({ dolares }) {
 
   useEffect(() => { fetchAll() }, [])
   async function fetchAll() {
-    supabase.from('maestros').select('valor').eq('tipo','campanha').eq('activo',true).order('orden').then(({data}) => { if(data?.length) setCampanhas(data.map(d=>d.valor)) })
+    supabase.from('maestros').select('valor').eq('tipo','campanha').eq('activo',true).order('orden').then(({data}) => { if(data?.length) setCampanhas([...new Set([campanhaDeFecha(new Date().toISOString().split('T')[0]), ...data.map(d=>d.valor)])]) })
     supabase.from('maestros').select('id,tipo,valor').in('tipo',['gasto_rec_producto','gasto_rec_proveedor']).eq('activo',true).order('orden').then(({data}) => setGastosRec(data||[]))
     setLoading(true)
     const { data } = await db.costos.list()
