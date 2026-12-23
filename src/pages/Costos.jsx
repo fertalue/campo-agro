@@ -1,6 +1,6 @@
-﻿import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { db, exportCSV, getMaestros, clearMaestrosCache } from '../lib/supabase'
-import { supabase } from '../lib/supabase'
+import { supabase, llamarFuncion } from '../lib/supabase'
 import { useAuth } from '../hooks/useAuth'
 import SearchableSelect from '../components/SearchableSelect'
 import CostosPorCultivo from '../components/CostosPorCultivo'
@@ -501,7 +501,7 @@ function FormCosto({ onSave, onCancel, dolar, campanhas = CAMPANHAS_DEFAULT }) {
     try {
       const base64 = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result.split(',')[1]); r.onerror = rej; r.readAsDataURL(foto) })
       setIaMsg('Analizando con IA...')
-      const resp = await fetch('/api/analizar-factura', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ base64, mediaType: foto.type || 'image/jpeg' }) })
+      const resp = await llamarFuncion('/api/analizar-factura', { base64, mediaType: foto.type || 'image/jpeg' })
       const data = await resp.json()
       if (!resp.ok) throw new Error('API ' + resp.status)
       const parsed = JSON.parse((data.content?.[0]?.text || '').replace(/```json|```/g, '').trim())

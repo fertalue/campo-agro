@@ -1,13 +1,27 @@
-export default async (req) => {
-  if (req.method === 'OPTIONS') {
-    return new Response(null, {
-      headers: {
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Methods': 'POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type',
-      }
-    })
+// Solo usuarios con sesión de la app: valida el token contra Supabase (la clave anon es pública)
+const SUPABASE_URL = 'https://bfzngmxlucgdqhjzatqr.supabase.co'
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJmem5nbXhsdWNnZHFoanphdHFyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQwMTA4MDksImV4cCI6MjA4OTU4NjgwOX0.g9XZxhoBQFDxreOCnGyxTgxCZKgi8hcn6yH1ZWDaCYA'
+
+async function tieneSesion(req) {
+  const auth = req.headers.get('authorization') ?? ''
+  if (!/^Bearer \S+$/i.test(auth)) return false
+  try {
+    const r = await fetch(`${SUPABASE_URL}/auth/v1/user`, { headers: { apikey: SUPABASE_ANON, Authorization: auth } })
+    if (!r.ok) return false
+    const usuario = await r.json()
+    return Boolean(usuario?.id)
+  } catch {
+    return false
   }
+}
+
+const sinSesion = () => new Response(
+  JSON.stringify({ error: 'Iniciá sesión para usar esta función', eiq: null, fuente: 'Sin sesión' }),
+  { status: 401, headers: { 'Content-Type': 'application/json' } }
+)
+export default async (req) => {
+  if (req.method !== 'POST') return new Response('Method not allowed', { status: 405 })
+  if (!(await tieneSesion(req))) return sinSesion()
 
   try {
     const { producto, marca } = await req.json()
@@ -40,13 +54,12 @@ export default async (req) => {
     return new Response(JSON.stringify(result), {
       headers: {
         'Content-Type': 'application/json',
-        'Access-Control-Allow-Origin': '*',
       }
     })
   } catch (err) {
     return new Response(JSON.stringify({ eiq: null, fuente: 'Error: ' + err.message }), {
       status: 500,
-      headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' }
+      headers: { 'Content-Type': 'application/json' }
     })
   }
 }

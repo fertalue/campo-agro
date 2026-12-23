@@ -7,6 +7,18 @@ const SUPABASE_ANON = import.meta.env.VITE_SUPABASE_ANON || 'eyJhbGciOiJIUzI1NiI
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON)
 
+// Llama a una función de Netlify con el token de la sesión (sin sesión responden 401)
+export async function llamarFuncion(ruta, datos) {
+  const { data } = await supabase.auth.getSession()
+  const token = data?.session?.access_token
+  if (!token) throw new Error('La sesión venció. Volvé a iniciar sesión.')
+  return fetch(ruta, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+    body: JSON.stringify(datos),
+  })
+}
+
 // ─── Cotizaciones dólar (dolarapi.com) ───────────────────────
 export async function getDolares() {
   try {

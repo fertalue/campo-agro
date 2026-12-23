@@ -1,5 +1,5 @@
-﻿import React, { useState, useEffect, useRef } from 'react'
-import { supabase } from '../lib/supabase'
+import React, { useState, useEffect, useRef } from 'react'
+import { supabase, llamarFuncion } from '../lib/supabase'
 import { useAuth } from '../hooks/useAuth'
 import BalanzaTab from '../components/BalanzaTab'
 import { cargarMaestro, asegurarMaestro } from '../lib/maestros'
@@ -251,10 +251,7 @@ function FormViaje({ onSave, onCancel }) {
       })
       const mediaType = archivo.type || (archivo.name.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'image/jpeg')
       setIaMsg('Analizando con IA...')
-      const resp = await fetch('/api/analizar-carta-porte', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ base64, mediaType })
-      })
+      const resp = await llamarFuncion('/api/analizar-carta-porte', { base64, mediaType })
       const data = await resp.json()
       if (!resp.ok) throw new Error(`API ${resp.status}: ${JSON.stringify(data?.error)}`)
       const text   = data.content?.[0]?.text || ''

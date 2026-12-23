@@ -1,5 +1,5 @@
-﻿import { useState, useEffect, useRef } from 'react'
-import { supabase } from '../lib/supabase'
+import { useState, useEffect, useRef } from 'react'
+import { supabase, llamarFuncion } from '../lib/supabase'
 import { useAuth } from '../hooks/useAuth'
 import { cargarMaestro } from '../lib/maestros'
 
@@ -161,10 +161,7 @@ function calcularFIFO(movs) {
 
 async function buscarEiqIA(producto, marca) {
   try {
-    const res = await fetch('/api/buscar-eiq', {
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({producto, marca})
-    })
+    const res = await llamarFuncion('/api/buscar-eiq', { producto, marca })
     return await res.json()
   } catch(e) {}
   return null
