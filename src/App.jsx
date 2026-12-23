@@ -80,8 +80,8 @@ function AppShell() {
   const [dolares, setDolares] = useState(null)
 
   useEffect(() => {
-    getDolares().then(setDolares)
-  }, [])
+    if (user?.id) getDolares().then(setDolares)   // la tabla de cotizaciones pide sesión iniciada
+  }, [user?.id])
 
   // Si la página actual ya no está permitida, ir a inicio
   useEffect(() => {
