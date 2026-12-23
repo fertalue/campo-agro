@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, Fragment } from 'react'
 import { supabase } from '../lib/supabase'
 import { idsEnTexto } from '../data/lotes'
+import MargenPorHa from './MargenPorHa'
 
 // Categoría -> destino por defecto
 const CATEGORIAS = {
@@ -103,7 +104,7 @@ export default function CostosPorCultivo({ canEdit }) {
   const [d, setD] = useState(null)
   const [error, setError] = useState('')
   const [camp, setCamp] = useState('25-26')
-  const [vista, setVista] = useState('resumen')
+  const [vista, setVista] = useState('margen')
   const [porHa, setPorHa] = useState(true)
   const [filtro, setFiltro] = useState('pendientes')
   const [busca, setBusca] = useState('')
@@ -276,13 +277,15 @@ export default function CostosPorCultivo({ canEdit }) {
           {campanhas.map(c => <option key={c} value={c}>Campaña {c}</option>)}
         </select>
         <div className="iva-tog">
-          {[['resumen', 'Costo por cultivo'], ['costos', `Revisar facturas (${costosCamp.filter(c => c.estado !== 'confirmada').length})`], ['aplicaciones', `Aplicaciones (${ordenesCamp.length})`]].map(([id, l]) =>
+          {[['margen', 'Margen por ha'], ['resumen', 'Costo por cultivo'], ['costos', `Revisar facturas (${costosCamp.filter(c => c.estado !== 'confirmada').length})`], ['aplicaciones', `Aplicaciones (${ordenesCamp.length})`]].map(([id, l]) =>
             <button key={id} className={`iva-b${vista === id ? ' on' : ''}`} onClick={() => { setVista(id); setEdit(null) }}>{l}</button>)}
         </div>
       </div>
       {error && <div className="c-panel" style={{ color: '#A32D2D' }}>{error}</div>}
 
-      {vista === 'resumen' && <>
+      {vista === 'margen' && <MargenPorHa camp={camp} ciclos={ciclos} matriz={matriz} categorias={[...directos.filter(k => k !== 'Cosecha'), ...agro, ...directos.filter(k => k === 'Cosecha')]} generales={generales} canEdit={canEdit} />}
+
+      {(vista === 'resumen' || vista === 'margen') && <>
         {(movsSinPrecio > 0 || ordSinCiclo > 0 || cuenta('sin') > 0 || cuenta('revisar') > 0) && (
           <div className="c-panel" style={{ background: '#F5EDD8', borderColor: '#C8A96E', fontSize: 12, color: '#6B3E22' }}>
             <b>Costo todavía incompleto:</b>
@@ -294,6 +297,9 @@ export default function CostosPorCultivo({ canEdit }) {
             </ul>
           </div>
         )}
+      </>}
+
+      {vista === 'resumen' && <>
         <div className="c-panel" style={{ overflowX: 'auto' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, gap: 8, flexWrap: 'wrap' }}>
             <div className="c-pt" style={{ marginBottom: 0 }}>Costo de producción {camp} · USD {porHa ? 'por ha' : 'totales'}, sin IVA</div>
