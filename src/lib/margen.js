@@ -7,7 +7,7 @@ const usdDe = c => c.concepto === 'NC' ? -Math.abs(num(c.precio_total_sin_iva)) 
 export const cultivoDe = grano => /^soja/i.test(grano || '') ? 'Soja' : grano
 
 // Rinde y precio son de cada campaña; el resto se toma de la última campaña que lo tenga
-const HEREDA = ['flete_usd_t', 'secado_usd_t', 'secado_extra_usd_t', 'comision_pct', 'alquiler_pct', 'contador_ars', 'dolar']
+const HEREDA = ['flete_usd_t', 'secado_usd_t', 'secado_extra_usd_t', 'comision_pct', 'alquiler_pct', 'contador_ars', 'dolar', 'viajes_semana', 'km_viaje', 'usd_km', 'amort_anios', 'ganancias_pct']
 export function supuestoDe(supuestos, camp, grano, campo) {
   const s = supuestos
     .filter(x => x.grano === grano && x[campo] != null && (x.campanha === camp || (HEREDA.includes(campo) && x.campanha < camp)))
@@ -67,7 +67,21 @@ export function calcularMargen({ camp, ciclos, matriz, categorias, generales, co
     if (k) est[k] += usdDe(c)
   })
   const dolar = supuestoDe(supuestos, camp, '*', 'dolar')
-  est.contador = dolar ? num(supuestoDe(supuestos, camp, '*', 'contador_ars')) / dolar : 0
+  const gral = c => num(supuestoDe(supuestos, camp, '*', c))
+  est.contador = dolar ? gral('contador_ars') / dolar : 0
+  est.movilidad = gral('viajes_semana') * 52 * gral('km_viaje') * gral('usd_km')
+
+  // Inversiones: la compra entera va a caja; al resultado, una cuota por campaña desde la de la compra
+  const anios = gral('amort_anios') || 10
+  const inicio = parseInt(camp)
+  est.inversion = 0
+  est.amortizacion = 0
+  estructura.forEach(c => {
+    if (!/^Inversiones/.test(c.centro_costos || '') && cat[c.id] !== 'Inversión') return
+    const desde = parseInt(campanhaDeFecha(c.fecha))
+    if (desde === inicio) est.inversion += usdDe(c)
+    if (inicio >= desde && inicio < desde + anios) est.amortizacion += usdDe(c) / anios
+  })
 
   const genPorCat = {}
   generales.forEach(c => { const k = c.a?.categoria || 'Otros generales'; genPorCat[k] = (genPorCat[k] || 0) + c.usd })
@@ -105,7 +119,11 @@ export function calcularMargen({ camp, ciclos, matriz, categorias, generales, co
     const detalle = [...unir('directos'), { nombre: 'Generales', usd: suma(gen, x => x.usd), hijos: gen }]
     const con = l.length > 0 && l.every(b => b.ingreso != null)
     const t = suma(l, b => b.t)
+    const antes = suma(l, b => num(b.ingreso) - b.alquiler - b.flete - b.secado - b.secadoExtra - b.comision
+      - b.admin - b.mantenimiento - b.financiero - b.contador - b.movilidad - b.amortizacion) / (ha || 1) - suma(detalle, x => x.usd)
     return {
+      gananciasPct: gral('ganancias_pct'), ganancias: con ? Math.max(0, antes) * gral('ganancias_pct') / 100 : 0,
+      movilidad: s(b => b.movilidad), amortizacion: s(b => b.amortizacion), inversion: s(b => b.inversion),
       ha, detalle, produccion: suma(detalle, x => x.usd),
       ingreso: con ? s(b => b.ingreso) : null,
       rinde: con && l.length === 1 ? t / ha : null,

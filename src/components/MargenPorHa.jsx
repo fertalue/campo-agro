@@ -14,7 +14,11 @@ const CAMPOS_GRANO = [
   ['comision_pct', 'Comisión (%)', true],
   ['alquiler_pct', 'Alquiler (%)', true],
 ]
-const CAMPOS_CAMP = [['contador_ars', 'Contador y Ganancias (ARS por año)'], ['dolar', 'Dólar para pasarlo a USD']]
+const CAMPOS_CAMP = [
+  ['contador_ars', 'Contador y liquidaciones (ARS por año)'], ['dolar', 'Dólar para pasarlo a USD'],
+  ['viajes_semana', 'Viajes al campo por semana'], ['km_viaje', 'Km por viaje, ida y vuelta'], ['usd_km', 'Costo de la camioneta (USD/km)'],
+  ['amort_anios', 'Años de amortización'], ['ganancias_pct', 'Ganancias, tasa efectiva (%)'],
+]
 
 async function traerTodo(armar) {
   const out = []
@@ -58,7 +62,14 @@ function renglones(r, abiertos) {
   costo('man', 'Gastos de mantenimiento', r.mantenimiento)
   costo('fin', 'Gastos financieros', r.financiero)
   costo('cont', 'Contador (estimado)', r.contador)
+  costo('mov', 'Movilidad (estimada)', r.movilidad)
   subtotal('neto', con ? 'Margen neto' : 'Costo total cargado')
+  if (con) {
+    costo('amo', 'Amortización de inversiones', r.amortizacion)
+    subtotal('antes', 'Resultado antes de Ganancias')
+    costo('gan', `Ganancias (estimado ${fmt(r.gananciasPct)}%)`, r.ganancias)
+    subtotal('final', 'Resultado final')
+  }
   return out
 }
 
@@ -78,7 +89,7 @@ export default function MargenPorHa({ camp, ciclos, matriz, categorias, generale
         traerTodo(() => supabase.from('contratos').select('id,campanha,producto,volumen,unidad,precio,moneda,tipo_cambio').order('id')),
         traerTodo(() => supabase.from('granos_cosecha').select('id,campanha,grano,neto_romaneo,kg_alquiler,kg_fer,kg_leo').order('id')),
         traerTodo(() => supabase.from('granos_viajes').select('id,campanha,grano,tipo,neto_romaneo,kg_descargados,neto').eq('tipo', 'Venta').order('id')),
-        traerTodo(() => supabase.from('costos').select('id,fecha,centro_costos,concepto,precio_total_sin_iva').in('centro_costos', ['Administrativo', 'Mantenimiento de infraestructura', 'Producción']).order('id')),
+        traerTodo(() => supabase.from('costos').select('id,fecha,centro_costos,concepto,precio_total_sin_iva').in('centro_costos', ['Administrativo', 'Mantenimiento de infraestructura', 'Producción', 'Inversiones / infraestructura']).order('id')),
         traerTodo(() => supabase.from('costos_asignacion').select('costo_id,categoria,destino').eq('destino', 'fuera').order('costo_id')),
         traerTodo(() => supabase.from('margen_supuestos').select('*').order('campanha').order('grano')),
       ])
@@ -210,6 +221,25 @@ export default function MargenPorHa({ camp, ciclos, matriz, categorias, generale
         </table>
       </div>
 
+      {r.porCultivo.Total.ingreso != null && (() => {
+        const t = r.porCultivo.Total
+        const final = renglones(t, {}).find(f => f.id === 'final').valor
+        const caja = [['Resultado final', final], ['+ Amortización (no es un pago)', t.amortizacion], ['− Inversiones compradas en la campaña', -t.inversion], ['Lo que queda después de invertir', final + t.amortizacion - t.inversion]]
+        return (
+          <div className="c-panel" style={{ overflowX: 'auto' }}>
+            <div className="c-pt">Caja {camp} · todo el campo</div>
+            <table className="c-tbl">
+              <thead><tr><th></th><th style={{ textAlign: 'right' }}>USD/ha</th><th style={{ textAlign: 'right' }}>USD</th></tr></thead>
+              <tbody>{caja.map(([l, v], i) => (
+                <tr key={l} style={i === 3 ? { background: '#EDE0C8', fontWeight: 600 } : undefined}>
+                  <td>{l}</td><td style={{ textAlign: 'right' }}>{fmt(v)}</td><td style={{ textAlign: 'right' }}>{fmt(v * t.ha)}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+        )
+      })()}
+
       <div className="c-panel">
         <button className="btn btn-secondary btn-sm" aria-expanded={verSup} onClick={() => setVerSup(v => !v)}>{verSup ? 'Ocultar supuestos' : 'Ver supuestos'}</button>
         {verSup && <>
@@ -230,7 +260,8 @@ export default function MargenPorHa({ camp, ciclos, matriz, categorias, generale
         El ingreso es la cosecha por el precio promedio de los contratos; lo que queda sin entregar va al precio de Supuestos.<br />
         Los gastos comerciales son teóricos: valores generales por tonelada propia (Supuestos), sin importar en qué campaña se vendió o se facturó.<br />
         Administración, mantenimiento y financieros salen de Costos por fecha de factura (1 de julio a 30 de junio) y se reparten por hectárea.<br />
-        Las inversiones no están incluidas. El margen neto es antes del impuesto a las ganancias.
+        La movilidad es viajes por semana × 52 × km × USD/km. Las inversiones entran al resultado en cuotas iguales (amortización) y enteras en la caja.<br />
+        Ganancias es una estimación con una tasa única: la liquidación real es por persona y por año calendario.
       </div>
     </>
   )
