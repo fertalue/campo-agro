@@ -8,7 +8,9 @@ const fmt = (n, d = 0) => n == null || !isFinite(n) ? '—' : (Math.abs(n) < 0.5
 const CAMPOS_GRANO = [
   ['rinde_estimado', 'Rinde esperado (t/ha)', false],
   ['precio_pendiente', 'Precio de lo no vendido (USD/t)', false],
-  ['comercial_usd_t', 'Flete y secado (USD/t)', true],
+  ['flete_usd_t', 'Flete (USD/t)', true],
+  ['secado_usd_t', 'Secado (USD/t)', true],
+  ['secado_extra_usd_t', 'Secado extraordinario (USD/t)', true],
   ['comision_pct', 'Comisión (%)', true],
   ['alquiler_pct', 'Alquiler (%)', true],
 ]
@@ -49,7 +51,7 @@ function renglones(r, abiertos) {
   if (con) {
     subtotal('mb', 'Margen bruto')
     costo('alq', 'Alquiler', r.alquiler)
-    costo('com', 'Gastos comerciales', r.comercial + r.comision, [{ nombre: 'Flete, secado y sellados', usd: r.comercial }, { nombre: 'Comisión', usd: r.comision }])
+    costo('com', 'Gastos comerciales (teóricos)', r.flete + r.secado + r.secadoExtra + r.comision, [{ nombre: 'Flete', usd: r.flete }, { nombre: 'Secado', usd: r.secado }, { nombre: 'Secado extraordinario', usd: r.secadoExtra }, { nombre: 'Comisión', usd: r.comision }])
     subtotal('rae', 'Resultado antes de estructura')
   }
   costo('adm', 'Gastos de administración', r.admin)
@@ -226,7 +228,7 @@ export default function MargenPorHa({ camp, ciclos, matriz, categorias, generale
       </div>
       <div style={{ fontSize: 11, color: '#7A5C3E', lineHeight: 1.7 }}>
         El ingreso es la cosecha por el precio promedio de los contratos; lo que queda sin entregar va al precio de Supuestos.<br />
-        Los gastos comerciales son una estimación por tonelada propia, no la suma de las facturas.<br />
+        Los gastos comerciales son teóricos: valores generales por tonelada propia (Supuestos), sin importar en qué campaña se vendió o se facturó.<br />
         Administración, mantenimiento y financieros salen de Costos por fecha de factura (1 de julio a 30 de junio) y se reparten por hectárea.<br />
         Las inversiones no están incluidas. El margen neto es antes del impuesto a las ganancias.
       </div>

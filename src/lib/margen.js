@@ -7,7 +7,7 @@ const usdDe = c => c.concepto === 'NC' ? -Math.abs(num(c.precio_total_sin_iva)) 
 export const cultivoDe = grano => /^soja/i.test(grano || '') ? 'Soja' : grano
 
 // Rinde y precio son de cada campaña; el resto se toma de la última campaña que lo tenga
-const HEREDA = ['comercial_usd_t', 'comision_pct', 'alquiler_pct', 'contador_ars', 'dolar']
+const HEREDA = ['flete_usd_t', 'secado_usd_t', 'secado_extra_usd_t', 'comision_pct', 'alquiler_pct', 'contador_ars', 'dolar']
 export function supuestoDe(supuestos, camp, grano, campo) {
   const s = supuestos
     .filter(x => x.grano === grano && x[campo] != null && (x.campanha === camp || (HEREDA.includes(campo) && x.campanha < camp)))
@@ -43,7 +43,9 @@ function ingresoDeGrano({ grano, ha, camp, contratos, cosechas, viajes, supuesto
     t, precio, alqCargado, alqPct,
     ingreso: t * precio,
     tAlquiler: alqCargado ? suma(cos, c => num(c.kg_alquiler)) / 1000 : null,
-    comercial: propias * num(sup('comercial_usd_t')),
+    flete: propias * num(sup('flete_usd_t')),
+    secado: propias * num(sup('secado_usd_t')),
+    secadoExtra: propias * num(sup('secado_extra_usd_t')),
     comision: propias * precio * num(sup('comision_pct')) / 100,
   }
 }
@@ -86,7 +88,7 @@ export function calcularMargen({ camp, ciclos, matriz, categorias, generales, co
       cultivo, ha, haPond: suma(cs, c => num(c.ha) * num(c.factor_general)),
       ingreso: ing.length ? suma(ing, i => i.ingreso) : null, t: suma(ing, i => i.t),
       alquiler: suma(ing, i => (cargado ? num(i.tAlquiler) : i.t * i.alqPct) * i.precio),
-      comercial: suma(ing, i => i.comercial), comision: suma(ing, i => i.comision),
+      flete: suma(ing, i => i.flete), secado: suma(ing, i => i.secado), secadoExtra: suma(ing, i => i.secadoExtra), comision: suma(ing, i => i.comision),
       directos, gen,
       ...Object.fromEntries(Object.entries(est).map(([k, v]) => [k, v * parte])),
     }
@@ -108,7 +110,7 @@ export function calcularMargen({ camp, ciclos, matriz, categorias, generales, co
       ingreso: con ? s(b => b.ingreso) : null,
       rinde: con && l.length === 1 ? t / ha : null,
       precio: con && l.length === 1 ? l[0].ingreso / t : null,
-      alquiler: s(b => b.alquiler), comercial: s(b => b.comercial), comision: s(b => b.comision),
+      alquiler: s(b => b.alquiler), flete: s(b => b.flete), secado: s(b => b.secado), secadoExtra: s(b => b.secadoExtra), comision: s(b => b.comision),
       admin: s(b => b.admin), mantenimiento: s(b => b.mantenimiento), financiero: s(b => b.financiero), contador: s(b => b.contador),
     }
   }
