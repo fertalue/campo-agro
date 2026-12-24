@@ -264,7 +264,7 @@ export default function Contratos() {
       </div>
 
       {/* Stats */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,minmax(0,1fr))', gap: 10, marginBottom: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(max(150px,22%),1fr))', gap: 10, marginBottom: 16 }}>
         {[
           ['Volumen total', `${fmtNum(totalVol)} tn`, `${filtered.length} contratos`, '#2F6B2A'],
           ['Precio medio', fmtUSD(precioMedio), 'por tonelada', '#3F86A5'],

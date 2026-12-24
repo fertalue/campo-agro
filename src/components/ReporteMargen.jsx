@@ -44,7 +44,7 @@ export default function ReporteMargen({ camp, ciclos, r, onCerrar }) {
 
   const T = r.grupo.Total, ha = T.ha
   const terminada = ciclos.every(c => c.cosecha_terminada)
-  const deja = terminada ? 'dejó' : 'deja'
+  const deja = terminada ? 'dejó' : 'dejaría'
   const cultivos = r.cultivos.map(c => ({ c, x: r.grupo[c], neto: neto(r.grupo[c]) })).sort((a, b) => b.neto - a.neto)
   const mejor = cultivos[0], peor = cultivos[cultivos.length - 1]
   const lotes = lotesDe(ciclos, camp).flatMap(l => l.ciclos.map(c => ({ lote: l.lote, cultivo: c.cultivo, x: r.grupo[`${l.lote} · ${c.cultivo}`] })))
@@ -66,7 +66,7 @@ export default function ReporteMargen({ camp, ciclos, r, onCerrar }) {
     ? `Con precio y rinde 20% más bajos, ${pierden.length > 1 ? 'perderían' : 'perdería'} ${lista(pierden)} y todavía ${ganan.length > 1 ? 'ganarían' : 'ganaría'} ${lista(ganan)}.`
     : `Con precio y rinde 20% más bajos, el margen sería: ${lista(caidas)}.`
 
-  const Seg = ({ v, fondo, fuerte }) => <div style={{ width: `${Math.max(0, v)}%`, background: fondo, display: 'flex', alignItems: 'center', justifyContent: fuerte ? 'flex-end' : 'flex-start', padding: fuerte ? '0 12px 0 0' : '0 0 0 9px', overflow: 'hidden', borderRight: '2px solid #fff', ...(fuerte ? { ...H, fontSize: 28 } : { fontWeight: 600 }) }}>{v >= 4 ? fmtNum(v) : ''}</div>
+  const Seg = ({ v, fondo, fuerte }) => v < 0.05 ? null : <div style={{ width: `${Math.max(0, v)}%`, background: fondo, display: 'flex', alignItems: 'center', justifyContent: fuerte ? 'flex-end' : 'flex-start', padding: fuerte ? '0 12px 0 0' : '0 0 0 9px', overflow: 'hidden', borderRight: '2px solid #fff', ...(fuerte ? { ...H, fontSize: 28 } : { fontWeight: 600 }) }}>{v >= 4 ? fmtNum(v) : ''}</div>
 
   return createPortal(
     <div className="rep-fondo" role="dialog" aria-label="Reporte de margen">
@@ -85,7 +85,7 @@ export default function ReporteMargen({ camp, ciclos, r, onCerrar }) {
         <div style={{ padding: '34px 72px 0', flex: 1, display: 'flex', flexDirection: 'column', gap: 26 }}>
           <div style={{ display: 'grid', gridTemplateColumns: '250px 1fr', gap: 32, alignItems: 'center' }}>
             <div><div style={{ ...H, fontSize: 144, lineHeight: 0.82, color: neto(T) < 0 ? '#A32D2D' : '#1F3A1B' }}>{fmtNum(neto(T))}</div><div style={{ marginTop: 14, fontWeight: 600 }}>USD/ha de margen neto{terminada ? '' : ' proyectado'}</div></div>
-            <p style={{ fontSize: 19 }}>La campaña {deja} USD {fmtNum(neto(T) * ha)} en las {fmtNum(ha)} hectáreas. Después de Ganancias, {terminada ? 'estimado' : 'estimadas'} en {fmtNum(T.gananciasPct)}%, quedan {fmtNum(final(T))} USD/ha.</p>
+            <p style={{ fontSize: 19 }}>La campaña {deja} USD {fmtNum(neto(T) * ha)} en las {fmtNum(ha)} hectáreas. Después de Ganancias, estimado en {fmtNum(T.gananciasPct)}%, quedan {fmtNum(final(T))} USD/ha.</p>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: `repeat(${ideas.length}, minmax(0, 1fr))`, gap: 24 }}>
             {ideas.map(i => <div key={i.t} style={{ borderTop: `3px solid ${i.color}`, paddingTop: 12 }}><h2 style={{ ...H, fontSize: 24, marginBottom: 5 }}>{i.t}</h2><p style={{ lineHeight: 1.4 }}>{i.p}</p></div>)}
@@ -97,7 +97,7 @@ export default function ReporteMargen({ camp, ciclos, r, onCerrar }) {
       <div className="rep-hoja" style={{ padding: '50px 72px 42px', gap: lotes.length > 3 ? 28 : 36 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14, fontWeight: 600, borderBottom: '3px solid #F2C230', paddingBottom: 10 }}><span>Margen por hectárea</span><span>Campaña {camp}</span></div>
         <section>
-          <h2 style={{ ...H, fontSize: 31, marginBottom: 12 }}>De cada 100 dólares, {cultivos.map((k, i) => `${cultivoInfo(k.c).en} ${i ? '' : deja + ' '}${fmtNum(cien(k.neto, k.x))}`).join(cultivos.length > 2 ? ', ' : ' y ')}</h2>
+          <h2 style={{ ...H, fontSize: 31, marginBottom: 12 }}>De cada 100 dólares, {cultivos.map((k, i) => `${cultivoInfo(k.c).en} ${i ? '' : deja + ' '}${fmtNum(cien(k.neto, k.x))}`).join(', ').replace(/, (?=[^,]*$)/, ' y ')}</h2>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 18px', fontSize: 13, color: '#5E5A48', margin: '0 0 8px 62px' }}>
             {[['#D3CBB2', 'Producción'], ['#DFD9C6', 'Alquiler'], ['#EBE7DA', 'Venta y estructura'], ['#F2C230', 'Margen neto']].map(([c, t]) => <span key={t}><span style={{ display: 'inline-block', width: 12, height: 12, borderRadius: 3, background: c, marginRight: 6 }} />{t}</span>)}
           </div>
@@ -121,11 +121,11 @@ export default function ReporteMargen({ camp, ciclos, r, onCerrar }) {
         <section>
           <h2 style={{ ...H, fontSize: 31, marginBottom: 12 }}>Cuánto {terminada ? 'podía' : 'puede'} caer el rinde</h2>
           {cultivos.filter(k => k.x.indiferencia && k.x.rinde).map(({ c, x }) => {
-            const a = Math.min(x.indiferencia, x.rinde) / maxRinde * 58, b = Math.max(0, x.rinde - x.indiferencia) / maxRinde * 58
+            const a = Math.min(x.indiferencia, x.rinde) / maxRinde * 52, b = Math.max(0, x.rinde - x.indiferencia) / maxRinde * 52
             return (
               <div key={c} style={{ display: 'grid', gridTemplateColumns: '50px 1fr', gap: 12, alignItems: 'center', marginBottom: 8 }}>
                 <strong style={{ fontWeight: 600 }}>{c}</strong>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 2 }}><div style={{ width: `${a}%`, height: 30, background: '#D3CBB2' }} /><div style={{ width: `${b}%`, height: 30, background: cultivoInfo(c).color }} /><span style={{ paddingLeft: 10, fontSize: 15 }}>cubre costos con <strong style={{ fontWeight: 600 }}>{fmtNum(x.indiferencia, 1)}</strong> y {terminada ? 'rindió' : 'da'} <strong style={{ fontWeight: 600 }}>{fmtNum(x.rinde, 1)} t/ha</strong></span></div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 2 }}><div style={{ width: `${a}%`, height: 30, background: '#D3CBB2' }} /><div style={{ width: `${b}%`, height: 30, background: cultivoInfo(c).color }} /><span style={{ paddingLeft: 10, fontSize: 15, whiteSpace: 'nowrap' }}>cubre costos con <strong style={{ fontWeight: 600 }}>{fmtNum(x.indiferencia, 1)}</strong> y {terminada ? 'rindió' : 'da'} <strong style={{ fontWeight: 600 }}>{fmtNum(x.rinde, 1)} t/ha</strong></span></div>
               </div>
             )
           })}

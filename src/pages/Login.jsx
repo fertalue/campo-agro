@@ -24,7 +24,7 @@ export default function Login() {
       <div style={{ width: '100%', maxWidth: 360 }}>
         {/* Logo */}
         <div style={{ textAlign: 'center', marginBottom: 32 }}>
-          <img src="/favicon.svg" alt="" width="84" height="84" style={{ display: 'block', margin: '0 auto 14px' }} />
+          <img src="/favicon.svg" alt="" width="84" height="84" style={{ display: 'block', margin: '0 auto 14px', borderRadius: 18 }} />
           <h1 style={{ fontSize: 38, color: 'var(--tierra)', marginBottom: 2 }}>
             Campo
           </h1>

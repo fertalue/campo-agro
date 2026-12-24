@@ -176,6 +176,7 @@ h3 { font-size: 21px; }
 input[type="number"] { text-align: right; }
 
 /* Columnas numéricas en tablas: cualquier td/th con font monospace alinea a la derecha */
+[style*="monospace"] { font-family: var(--letra) !important; font-variant-numeric: tabular-nums; }
 td[style*="monospace"],
 th[style*="monospace"] { text-align: right !important; }
 
@@ -188,6 +189,7 @@ td[style*="right"] { text-align: right; }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
   .hide-mobile { display: none !important; }
   .btn, .btn-sm { min-height: 44px; }
+  .dos-paneles, .c-grid2 { grid-template-columns: minmax(0,1fr) !important; }
   .input, .select, .textarea { font-size: 16px; }
 }
 @media (min-width: 769px) {

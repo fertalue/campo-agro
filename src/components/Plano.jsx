@@ -63,7 +63,7 @@ export default function Plano({ camp, ciclos, sel, onSel, claro, soloNumero, sty
         const apagado = sel && sel !== l.lote
         const tinta = claro ? cultivoInfo(l.cultivo).tinta : '#1B2E17'
         return (
-          <g key={l.lote} opacity={apagado ? 0.35 : 1} onClick={onSel ? () => onSel(sel === l.lote ? null : l.lote) : undefined} style={{ cursor: onSel ? 'pointer' : 'default' }}>
+          <g key={l.lote} opacity={apagado ? 0.45 : 1} onClick={onSel ? () => onSel(sel === l.lote ? null : l.lote) : undefined} style={{ cursor: onSel ? 'pointer' : 'default' }}>
             {visibles.map(id => <path key={id} d={formas[id].d} fill={color(l.cultivo)} stroke={fondo} strokeWidth="4" />)}
             {mayor && (soloNumero
               ? <text x={formas[mayor].c[0]} y={formas[mayor].c[1] + 16} textAnchor="middle" fontFamily="Barlow Condensed, sans-serif" fontWeight="600" fontSize="46" fill={tinta}>{(/\d+$/.exec(l.lote) || [l.lote])[0]}</text>

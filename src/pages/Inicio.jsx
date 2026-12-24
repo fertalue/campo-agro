@@ -115,20 +115,20 @@ export default function Inicio({ ir, isMobile }) {
                 )}
                 <Plano camp={camp} ciclos={act.ciclos} sel={sel} onSel={setSel} soloNumero={isMobile} style={{ maxWidth: 640 }} />
               </div>
-              <div style={{ flex: '1 1 260px', minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 16 }}>
+              <div style={{ flex: '1 1 260px', minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: isMobile ? 8 : 16 }}>
                 <div>
                   <div style={{ color: '#DDE3CF', fontSize: 16 }}>{lote ? `${lote.lote}, ${lote.ciclos.map(c => c.cultivo.toLowerCase()).join(' y ')}` : `Todo el campo, ${fmtNum(r.grupo.Total.ha)} ha`}</div>
                   <div style={{ ...titulo, fontSize: isMobile ? 76 : 92, lineHeight: 0.95, color: g.neto < 0 ? '#F0997B' : '#F2CF63' }}>{falta ? '—' : fmtNum(g.neto)}</div>
                   <div style={{ fontSize: 16 }}>{falta ? 'Falta cargar rinde o precio esperados' : `USD/ha de margen neto${terminada ? '' : ' proyectado'}`}</div>
                 </div>
-                {filasDato.length > 0 && (
+                {filasDato.length > 0 && (!isMobile || lote) && (
                   <dl style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', columnGap: 20 }}>
                     {filasDato.map(([k, v]) => (
                       <div key={k} style={{ borderTop: '1px solid #56734F', padding: '9px 0' }}><dt style={{ color: '#DDE3CF', fontSize: 14 }}>{k}</dt><dd style={{ ...titulo, fontSize: 25, lineHeight: 1.15 }}>{v}</dd></div>
                     ))}
                   </dl>
                 )}
-                <button onClick={() => ir('costos', `margen:${camp}`)} style={{ alignSelf: 'flex-start', minHeight: 44, background: 'none', border: 'none', padding: 0, color: '#F2CF63', fontFamily: 'inherit', fontSize: 15, fontWeight: 600, cursor: 'pointer' }}>Ver el margen completo →</button>
+                <button onClick={() => ir('costos', `margen:${camp}`)} style={{ alignSelf: 'flex-start', minHeight: isMobile ? 36 : 44, background: 'none', border: 'none', padding: 0, color: '#F2CF63', fontFamily: 'inherit', fontSize: 15, fontWeight: 600, cursor: 'pointer' }}>Ver el margen completo →</button>
               </div>
             </div>
           )}
@@ -162,7 +162,7 @@ export default function Inicio({ ir, isMobile }) {
             <section>
               <h2 style={{ fontSize: 24, marginBottom: 12 }}>Para resolver</h2>
               {resolver.map(x => (
-                <button key={x.n + x.txt} onClick={() => ir(...x.ir)} style={{ ...linea, display: 'flex', gap: 14, alignItems: 'baseline', width: '100%', textAlign: 'left', background: 'none', border: 'none', borderTop: linea.borderTop, fontFamily: 'inherit', fontSize: 15, color: 'inherit', cursor: 'pointer' }}>
+                <button key={x.n + x.txt} onClick={() => ir(...x.ir)} style={{ display: 'flex', gap: 14, alignItems: 'baseline', width: '100%', textAlign: 'left', background: 'none', padding: '12px 0', borderWidth: '1px 0 0', borderStyle: 'solid', borderColor: 'var(--border)', fontFamily: 'inherit', fontSize: 15, color: 'inherit', cursor: 'pointer' }}>
                   <strong style={{ ...titulo, fontSize: 27, minWidth: 46, color: x.verde ? 'var(--pasto)' : '#A4471B' }}>{x.n}</strong><span>{x.txt}</span>
                 </button>
               ))}
@@ -177,7 +177,7 @@ export default function Inicio({ ir, isMobile }) {
               {(d.aplic || []).map(o => (
                 <div key={o.id} style={{ ...linea, display: 'grid', gridTemplateColumns: '58px minmax(0, 1fr) auto', gap: 10 }}>
                   <span style={{ color: 'var(--text-muted)' }}>{corta(o.fecha)}</span>
-                  <span><strong style={{ fontWeight: 600 }}>{mayuscula(o.lote)}</strong>{[o.cultivo_actual, o.tipo_aplicacion].filter(Boolean).map(t => ', ' + t.toLowerCase())}</span>
+                  <span><strong style={{ fontWeight: 600 }}>{mayuscula(o.lote)}</strong>{[o.cultivo_actual, o.tipo_aplicacion === 'cultivo' ? 'en cultivo' : o.tipo_aplicacion].filter(Boolean).map(t => ', ' + t.toLowerCase())}</span>
                   <span>{fmtNum(num(o.superficie_ha))} ha</span>
                 </div>
               ))}

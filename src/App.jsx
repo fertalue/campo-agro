@@ -130,12 +130,12 @@ function AppShell() {
                 </svg>
               </button>
             )}
-            {isMobile && <img src="/favicon.svg" alt="" width="32" height="32" />}
+            {isMobile && <img src="/favicon.svg" alt="" width="32" height="32" style={{ borderRadius: 8 }} />}
             <span style={{ fontFamily: 'var(--titulo)', fontSize: 24, fontWeight: 600, lineHeight: 1 }}>{PAGE_TITLES[page] || page}</span>
           </div>
           <div style={{ display: 'flex', gap: '2px 20px', alignItems: 'center', justifyContent: 'flex-end', flexWrap: 'wrap', fontSize: 14, color: 'var(--text-muted)' }}>
-            {!isMobile && dolares && [['Oficial', dolares.oficial], ['MEP', dolares.mep], ['Blue', dolares.blue]].map(([tipo, d]) => d ? (
-              <span key={tipo} title={`Compra $${Math.round(d.compra).toLocaleString('es-AR')}`}>{tipo} <strong style={{ fontWeight: 600, color: 'var(--tierra)' }}>${Math.round(d.venta).toLocaleString('es-AR')}</strong></span>
+            {!isMobile && dolares && [['Oficial', dolares.oficial], ['MEP', dolares.mep], ['Blue', dolares.blue]].map(([tipo, d]) => d?.venta ? (
+              <span key={tipo} title={`Compra $${Math.round(d.compra || 0).toLocaleString('es-AR')}`}>{tipo} <strong style={{ fontWeight: 600, color: 'var(--tierra)' }}>${Math.round(d.venta).toLocaleString('es-AR')}</strong></span>
             ) : null)}
             <span style={{ fontWeight: 600, color: 'var(--tierra)' }}>Campaña {camp}</span>
           </div>

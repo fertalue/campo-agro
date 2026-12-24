@@ -339,7 +339,7 @@ export default function Lluvias({ accion }) {
           </div>
 
           {/* Stats */}
-          <div style={{display:'grid',gridTemplateColumns:'repeat(4,minmax(0,1fr))',gap:10,marginBottom:16}}>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(max(150px,22%),1fr))',gap:10,marginBottom:16}}>
             {[
               ['Acumulado',`${totalPeriodo.toFixed(0)} mm`,`${eventosCount} eventos`,'#3F86A5',Math.min(totalPeriodo/1200*100,100)],
               ['Prom. mensual',`${acumConSuma.length?(totalPeriodo/acumConSuma.length).toFixed(0):0} mm`,'por mes','#2C6A86',60],
@@ -420,7 +420,7 @@ export default function Lluvias({ accion }) {
       {tab === 'campanhas' && (
         <div>
           {/* Resumen por campaña */}
-          <div style={{display:'grid',gridTemplateColumns:'repeat(4,minmax(0,1fr))',gap:10,marginBottom:20}}>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(max(150px,22%),1fr))',gap:10,marginBottom:20}}>
             {campanhasData.map(({campanha,total,eventos})=>(
               <div key={campanha} className="stat-card">
                 <div className="stat-label">Campaña {campanha}</div>

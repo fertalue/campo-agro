@@ -44,7 +44,7 @@ export default function Sidebar({ current, onChange, collapsed }) {
     <aside style={{ width: collapsed ? 62 : 212, background: 'var(--musgo)', display: 'flex', flexDirection: 'column', flexShrink: 0, transition: 'width 0.2s', height: '100%' }}>
       {/* Logo */}
       <div style={{ padding: collapsed ? '18px 0' : '18px 16px 14px', borderBottom: '1px solid rgba(255,255,255,0.08)', display: 'flex', alignItems: 'center', justifyContent: collapsed ? 'center' : 'flex-start', gap: 10 }}>
-        <img src="/favicon.svg" alt="" width="38" height="38" style={{ flexShrink: 0 }} />
+        <img src="/favicon.svg" alt="" width="38" height="38" style={{ flexShrink: 0, borderRadius: 9 }} />
         {!collapsed && <div style={{ fontFamily: 'var(--titulo)', fontSize: 28, fontWeight: 600, lineHeight: 1, color: '#FFFFFF' }}>Campo</div>}
       </div>
 

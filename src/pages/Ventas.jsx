@@ -1041,7 +1041,7 @@ export default function Ventas({ accion }) {
 
       {/* Stats */}
       {tab !== 'balanza' && (
-      <div style={{ display:'grid', gridTemplateColumns:'repeat(4,minmax(0,1fr))', gap:10, marginBottom:16 }}>
+      <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(max(150px,22%),1fr))', gap:10, marginBottom:16 }}>
         <StatCard label="Neto Romaneo"      value={fmtTn(totalRomaneo)} sub={`${totalViajes} viajes`} color="#2F6B2A" pct={80} />
         <StatCard label="Pesada campo"      value={fmtTn(totalNeto)}    sub="neto campo"              color="#3F86A5" pct={85} />
         <StatCard label="Dif. campo/puerto" value={fmtKg(Math.abs(totalDif))} sub={totalDif > 0 ? 'a favor' : 'en contra'} color={totalDif >= 0 ? '#2F6B2A' : '#5E5A48'} pct={40} />
@@ -1051,7 +1051,7 @@ export default function Ventas({ accion }) {
 
       {/* ─────────── RESUMEN ─────────── */}
       {tab === 'resumen' && (
-        <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:14 }}>
+        <div className="dos-paneles" style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:14 }}>
           <div className="card">
             <h3 style={{ fontSize:14, marginBottom:14 }}>Por grano — % cosecha vendida</h3>
             {granos.length === 0
@@ -1171,7 +1171,7 @@ export default function Ventas({ accion }) {
                     <span style={{ fontSize:13, color:'var(--text-muted)' }}>Cosecha total: {fmtTn(d.cosechaTotal)}</span>
                   </div>
                   {/* Dos columnas Fer | Leo */}
-                  <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:14 }}>
+                  <div className="dos-paneles" style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:14 }}>
                     {[
                       { nombre:'Fer', cuota:d.cuotaFer, ct:d.ctFerKg, nCt:d.nCtFer, disp:d.dispFer, entreg:d.entregFer, rest:d.restFer },
                       { nombre:'Leo', cuota:d.cuotaLeo, ct:d.ctLeoKg, nCt:d.nCtLeo, disp:d.dispLeo, entreg:d.entregLeo, rest:d.restLeo },
