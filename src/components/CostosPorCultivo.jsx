@@ -21,6 +21,7 @@ const DESTINOS = {
 // 'Semilla propia' no sale de una factura: son toneladas guardadas de la cosecha anterior, a precio de grano (Supuestos)
 const DIRECTOS = Object.keys(CATEGORIAS).filter(k => CATEGORIAS[k] === 'ciclo').flatMap(k => k === 'Semilla' ? [k, 'Semilla propia'] : [k])
 const AGRO = ['Herbicida', 'Insecticida', 'Fungicida', 'Coadyuvante', 'Biológico', 'Otros agroquímicos']
+const CATEGORIAS_MARGEN = [...DIRECTOS.filter(k => k !== 'Cosecha'), ...AGRO, 'Cosecha', 'Sin categoría']
 const ESTADO = {
   revisar: { txt: 'A revisar', cls: 'chip-amber' },
   propuesta: { txt: 'Propuesta', cls: 'chip-sky' },
@@ -291,7 +292,7 @@ export default function CostosPorCultivo({ canEdit }) {
       </div>
       {error && <div className="c-panel" style={{ color: '#A32D2D' }}>{error}</div>}
 
-      {vista === 'margen' && <MargenPorHa camp={camp} ciclos={ciclos} matriz={matriz} categorias={[...directos.filter(k => k !== 'Cosecha'), ...agro, ...directos.filter(k => k === 'Cosecha')]} generales={generales} canEdit={canEdit} onGuardado={cargar} />}
+      {vista === 'margen' && <MargenPorHa camp={camp} ciclos={ciclos} matriz={matriz} categorias={CATEGORIAS_MARGEN} generales={generales} canEdit={canEdit} onGuardado={cargar} />}
 
       {(vista === 'resumen' || vista === 'margen') && <>
         {(movsSinPrecio > 0 || ordSinCiclo > 0 || cuenta('sin') > 0 || cuenta('revisar') > 0) && (

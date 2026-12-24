@@ -3,6 +3,8 @@ import { supabase, llamarFuncion } from '../lib/supabase'
 import { useAuth } from '../hooks/useAuth'
 import BalanzaTab from '../components/BalanzaTab'
 import { cargarMaestro, asegurarMaestro } from '../lib/maestros'
+import { campanhaDeFecha } from '../lib/campanha'
+import { cultivoDe } from '../lib/margen'
 
 // Listas sincronizadas con datos maestros (mutación in-place: los componentes
 // ven la lista actualizada al siguiente render; offline queda el fallback local)
@@ -458,7 +460,12 @@ function FormCosecha({ onSave, onCancel, cosechaEdit }) {
     kg_alquiler:  cosechaEdit.kg_alquiler || '',
     kg_fer:       cosechaEdit.kg_fer || '',
     kg_leo:       cosechaEdit.kg_leo || '',
-  } : { fecha: new Date().toISOString().split('T')[0], campanha:'25-26', grano:'Maíz', neto_romaneo:'', kg_alquiler:'', kg_fer:'', kg_leo:'' })
+    ciclo_id:     cosechaEdit.ciclo_id || '',
+  } : { fecha: new Date().toISOString().split('T')[0], campanha: campanhaDeFecha(new Date().toISOString()), grano:'Maíz', neto_romaneo:'', kg_alquiler:'', kg_fer:'', kg_leo:'', ciclo_id:'' })
+  const [ciclos, setCiclos] = useState([])
+  useEffect(() => { supabase.from('ciclos').select('id,campanha,lote,cultivo,ha,orden').order('orden').then(({ data }) => setCiclos(data || [])) }, [])
+  const ciclosGrano = ciclos.filter(c => c.campanha === form.campanha && c.cultivo === cultivoDe(form.grano))
+  const cicloElegido = ciclosGrano.some(c => c.id === form.ciclo_id) ? form.ciclo_id : ''
   const f = (k,v) => setForm(p => ({...p,[k]:v}))
   const [saving, setSaving] = useState(false)
 
@@ -477,6 +484,8 @@ function FormCosecha({ onSave, onCancel, cosechaEdit }) {
       kg_alquiler:  parseFloat(form.kg_alquiler)  || null,
       kg_fer:       parseFloat(form.kg_fer)        || null,
       kg_leo:       parseFloat(form.kg_leo)        || null,
+      // Hasta que cargue la lista de lotes se conserva el que tenía
+      ciclo_id:     (ciclos.length ? cicloElegido : form.ciclo_id) || null,
     }
     if (cosechaEdit) {
       await supabase.from('granos_cosecha').update(payload).eq('id', cosechaEdit.id)
@@ -513,6 +522,15 @@ function FormCosecha({ onSave, onCancel, cosechaEdit }) {
             <input className="input" type="number" value={form.neto_romaneo} onChange={e=>f('neto_romaneo',e.target.value)} style={{width:'100%'}} required/>
           </div>
         </div>
+
+        {ciclosGrano.length > 0 && (
+          <div className="field"><label className="label">Lote</label>
+            <select className="select" value={cicloElegido} onChange={e=>f('ciclo_id',e.target.value)} style={{width:'100%'}}>
+              <option value="">Sin lote: se reparte por hectárea</option>
+              {ciclosGrano.map(c=><option key={c.id} value={c.id}>{c.lote} · {c.cultivo} ({parseFloat(c.ha)} ha)</option>)}
+            </select>
+          </div>
+        )}
 
         {/* Distribución por kg */}
         <div style={{ background: campanha2526 ? '#EAF2F8' : '#F5F0E8', border:`1px solid ${campanha2526 ? '#7A9EAD' : '#D8C9A8'}`, borderRadius:8, padding:'12px 14px' }}>
