@@ -163,7 +163,7 @@ export default function Documentos() {
       <div className="flex-between mb-2">
         <div>
           <h2>Documentos</h2>
-          <p style={{fontSize:12,color:'var(--arcilla)',marginTop:2}}>
+          <p style={{fontSize:13,color:'var(--arcilla)',marginTop:2}}>
             {docs.length} archivos · {fmtBytes(docs.reduce((a,d)=>a+(d.tamano_bytes||0),0))} en total
           </p>
         </div>
@@ -185,30 +185,30 @@ export default function Documentos() {
               onDragLeave={()=>setDragOver(false)}
               onDrop={onDrop}
               onClick={()=>fileRef.current.click()}
-              style={{border:`2px dashed ${dragOver?'#4A7C3F':'#9DC87A'}`,borderRadius:10,padding:'24px',textAlign:'center',
+              style={{border:`2px dashed ${dragOver?'#2F6B2A':'#9DC87A'}`,borderRadius:10,padding:'24px',textAlign:'center',
                 background:dragOver?'#EBF4E8':'#F5F9F0',cursor:'pointer',transition:'all .15s'}}>
               <div style={{fontSize:28,marginBottom:6}}>📂</div>
               {fFile
-                ? <div style={{fontSize:13,fontWeight:600,color:'#2E4F26'}}>{fFile.name} <span style={{fontWeight:400,color:'var(--text-muted)'}}>({fmtBytes(fFile.size)})</span></div>
-                : <div style={{fontSize:13,color:'var(--arcilla)'}}>Arrastrá un archivo acá o <span style={{color:'#4A7C3F',textDecoration:'underline'}}>hacé clic para seleccionar</span></div>
+                ? <div style={{fontSize:14,fontWeight:600,color:'#1F3A1B'}}>{fFile.name} <span style={{fontWeight:400,color:'var(--text-muted)'}}>({fmtBytes(fFile.size)})</span></div>
+                : <div style={{fontSize:14,color:'var(--arcilla)'}}>Arrastrá un archivo acá o <span style={{color:'#2F6B2A',textDecoration:'underline'}}>hacé clic para seleccionar</span></div>
               }
               <input ref={fileRef} type="file" style={{display:'none'}}
                 onChange={e=>{ const f=e.target.files[0]; if(f){setFFile(f);setFNombre(n=>n||f.name)} }}/>
             </div>
             <div className="grid-2">
               <div className="field"><label className="label">Nombre del documento</label>
-                <input style={{padding:'7px 10px',border:'1px solid #D8C9A8',borderRadius:7,fontSize:13,fontFamily:'inherit',width:'100%',background:'#FDFAF4'}}
+                <input style={{padding:'7px 10px',border:'1px solid #DAD5C3',borderRadius:7,fontSize:14,fontFamily:'inherit',width:'100%',background:'#FFFFFF'}}
                   value={fNombre} onChange={e=>setFNombre(e.target.value)} placeholder="Ej: Contrato de arrendamiento 2025"/>
               </div>
               <div className="field"><label className="label">Categoría</label>
-                <select style={{padding:'7px 10px',border:'1px solid #D8C9A8',borderRadius:7,fontSize:13,fontFamily:'inherit',width:'100%',background:'#FDFAF4'}}
+                <select style={{padding:'7px 10px',border:'1px solid #DAD5C3',borderRadius:7,fontSize:14,fontFamily:'inherit',width:'100%',background:'#FFFFFF'}}
                   value={fCatForm} onChange={e=>setFCatForm(e.target.value)}>
                   {categorias.map(c=><option key={c}>{c}</option>)}
                 </select>
               </div>
             </div>
             <div className="field"><label className="label">Descripción (opcional)</label>
-              <input style={{padding:'7px 10px',border:'1px solid #D8C9A8',borderRadius:7,fontSize:13,fontFamily:'inherit',width:'100%',background:'#FDFAF4'}}
+              <input style={{padding:'7px 10px',border:'1px solid #DAD5C3',borderRadius:7,fontSize:14,fontFamily:'inherit',width:'100%',background:'#FFFFFF'}}
                 value={fDesc} onChange={e=>setFDesc(e.target.value)} placeholder="Descripción breve..."/>
             </div>
             <div style={{display:'flex',gap:8}}>
@@ -225,15 +225,15 @@ export default function Documentos() {
 
         {/* Sidebar categorías */}
         <div className="card" style={{padding:'10px 0'}}>
-          <div style={{padding:'6px 14px',fontSize:10,fontWeight:600,color:'#A08060',textTransform:'uppercase',letterSpacing:'0.05em',marginBottom:4}}>Categorías</div>
+          <div style={{padding:'6px 14px',fontSize:12,fontWeight:600,color:'#5E5A48',textTransform: 'none',letterSpacing: 0,marginBottom:4}}>Categorías</div>
           {[['todas','Todos',docs.length],...catsVisibles.map(c=>[c,c,conteoPorCat[c]||0])].map(([val,lbl,n])=>(
             n > 0 || val === 'todas' ? (
               <button key={val} onClick={()=>setFCat(val)}
                 style={{display:'flex',justifyContent:'space-between',alignItems:'center',width:'100%',padding:'6px 14px',
                   background:fCat===val?'#EBF4E8':'transparent',border:'none',cursor:'pointer',fontFamily:'inherit',
-                  borderLeft:fCat===val?'3px solid #4A7C3F':'3px solid transparent',textAlign:'left',transition:'all .1s'}}>
-                <span style={{fontSize:12,color:fCat===val?'#2E4F26':'var(--tierra)'}}>{lbl}</span>
-                <span style={{fontSize:11,color:'var(--text-muted)',background:'#EFECE4',borderRadius:20,padding:'1px 6px'}}>{n}</span>
+                  borderLeft:fCat===val?'3px solid #2F6B2A':'3px solid transparent',textAlign:'left',transition:'all .1s'}}>
+                <span style={{fontSize:13,color:fCat===val?'#1F3A1B':'var(--tierra)'}}>{lbl}</span>
+                <span style={{fontSize:13,color:'var(--text-muted)',background:'#EFECE4',borderRadius:20,padding:'1px 6px'}}>{n}</span>
               </button>
             ) : null
           ))}
@@ -248,14 +248,14 @@ export default function Documentos() {
               <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>
             </svg>
             <input value={busqueda} onChange={e=>setBusqueda(e.target.value)} placeholder="Buscar documentos..."
-              style={{width:'100%',padding:'8px 12px 8px 32px',border:'1px solid #D8C9A8',borderRadius:8,fontSize:13,background:'#FDFAF4',fontFamily:'inherit'}}/>
+              style={{width:'100%',padding:'8px 12px 8px 32px',border:'1px solid #DAD5C3',borderRadius:8,fontSize:14,background:'#FFFFFF',fontFamily:'inherit'}}/>
           </div>
 
           {/* Drop zone global (cuando no hay form) */}
           {!showForm && canEdit && (
             <div onDragOver={e=>{e.preventDefault();setDragOver(true)}} onDragLeave={()=>setDragOver(false)} onDrop={e=>{onDrop(e)}}
-              style={{border:`2px dashed ${dragOver?'#4A7C3F':'#D8C9A8'}`,borderRadius:8,padding:'10px',textAlign:'center',
-                fontSize:11,color:'var(--text-muted)',marginBottom:12,background:dragOver?'#EBF4E8':'transparent',transition:'all .15s'}}>
+              style={{border:`2px dashed ${dragOver?'#2F6B2A':'#DAD5C3'}`,borderRadius:8,padding:'10px',textAlign:'center',
+                fontSize:13,color:'var(--text-muted)',marginBottom:12,background:dragOver?'#EBF4E8':'transparent',transition:'all .15s'}}>
               Arrastrá archivos acá para subir rápido
             </div>
           )}
@@ -269,7 +269,7 @@ export default function Documentos() {
             <div style={{display:'flex',flexDirection:'column',gap:6}}>
               {docsFiltrados.map(d=>(
                 <div key={d.id} style={{display:'flex',alignItems:'center',gap:12,padding:'10px 14px',
-                  background: editDoc?.id===d.id ? '#FFF9EE' : '#FDFAF4',border:`1px solid ${editDoc?.id===d.id?'#C8A96E':'#D8C9A8'}`,borderRadius:10,transition:'box-shadow .1s'}}>
+                  background: editDoc?.id===d.id ? '#FDF8E6' : '#FFFFFF',border:`1px solid ${editDoc?.id===d.id?'#E3B23C':'#DAD5C3'}`,borderRadius:10,transition:'box-shadow .1s'}}>
                   <div style={{fontSize:22,flexShrink:0}}>{getIcono(d.tipo_archivo)}</div>
                   {editDoc?.id === d.id ? (
                     <div style={{flex:1,minWidth:0,display:'flex',flexDirection:'column',gap:6}}>
@@ -277,26 +277,26 @@ export default function Documentos() {
                         <input autoFocus value={editDoc.nombre} onChange={e=>setEditDoc(p=>({...p,nombre:e.target.value}))}
                           onKeyDown={e=>{ if(e.key==='Enter') handleSaveEdit(); if(e.key==='Escape') setEditDoc(null) }}
                           placeholder="Nombre del documento"
-                          style={{flex:'2 1 200px',padding:'6px 10px',border:'1px solid #C8A96E',borderRadius:7,fontSize:13,fontFamily:'inherit',background:'white',fontWeight:600}}/>
+                          style={{flex:'2 1 200px',padding:'6px 10px',border:'1px solid #E3B23C',borderRadius:7,fontSize:14,fontFamily:'inherit',background:'white',fontWeight:600}}/>
                         <select value={editDoc.categoria} onChange={e=>setEditDoc(p=>({...p,categoria:e.target.value}))}
-                          style={{flex:'1 1 140px',padding:'6px 10px',border:'1px solid #C8A96E',borderRadius:7,fontSize:12,fontFamily:'inherit',background:'white'}}>
+                          style={{flex:'1 1 140px',padding:'6px 10px',border:'1px solid #E3B23C',borderRadius:7,fontSize:13,fontFamily:'inherit',background:'white'}}>
                           {[...new Set([editDoc.categoria, ...categorias])].filter(Boolean).map(c=><option key={c}>{c}</option>)}
                         </select>
                       </div>
                       <input value={editDoc.descripcion} onChange={e=>setEditDoc(p=>({...p,descripcion:e.target.value}))}
                         onKeyDown={e=>{ if(e.key==='Enter') handleSaveEdit(); if(e.key==='Escape') setEditDoc(null) }}
                         placeholder="Descripción (opcional)"
-                        style={{padding:'5px 10px',border:'1px solid #D8C9A8',borderRadius:7,fontSize:12,fontFamily:'inherit',background:'white'}}/>
+                        style={{padding:'5px 10px',border:'1px solid #DAD5C3',borderRadius:7,fontSize:13,fontFamily:'inherit',background:'white'}}/>
                     </div>
                   ) : (
                   <div style={{flex:1,minWidth:0}}>
-                    <div style={{fontWeight:600,color:'var(--tierra)',fontSize:13,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{d.nombre}</div>
+                    <div style={{fontWeight:600,color:'var(--tierra)',fontSize:14,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{d.nombre}</div>
                     <div style={{display:'flex',gap:8,marginTop:2,flexWrap:'wrap'}}>
-                      {d.descripcion && <span style={{fontSize:11,color:'var(--text-muted)'}}>{d.descripcion}</span>}
-                      <span style={{fontSize:10,background:'#EFECE4',color:'#7A6040',borderRadius:20,padding:'1px 7px'}}>{d.categoria}</span>
-                      <span style={{fontSize:10,color:'var(--text-muted)'}}>{fmtBytes(d.tamano_bytes)}</span>
-                      <span style={{fontSize:10,color:'var(--text-muted)'}}>{fmtFecha(d.created_at)}</span>
-                      {d.quien_subio && <span style={{fontSize:10,color:'var(--text-muted)'}}>↑ {d.quien_subio}</span>}
+                      {d.descripcion && <span style={{fontSize:13,color:'var(--text-muted)'}}>{d.descripcion}</span>}
+                      <span style={{fontSize:12,background:'#EFECE4',color:'#5E5A48',borderRadius:20,padding:'1px 7px'}}>{d.categoria}</span>
+                      <span style={{fontSize:12,color:'var(--text-muted)'}}>{fmtBytes(d.tamano_bytes)}</span>
+                      <span style={{fontSize:12,color:'var(--text-muted)'}}>{fmtFecha(d.created_at)}</span>
+                      {d.quien_subio && <span style={{fontSize:12,color:'var(--text-muted)'}}>↑ {d.quien_subio}</span>}
                     </div>
                   </div>
                   )}
@@ -304,33 +304,33 @@ export default function Documentos() {
                     {editDoc?.id === d.id ? (
                       <>
                         <button onClick={handleSaveEdit} disabled={savingEdit}
-                          style={{padding:'5px 10px',background:'#4A7C3F',color:'white',border:'none',borderRadius:6,fontSize:11,cursor:'pointer',fontFamily:'inherit'}}>
+                          style={{padding:'5px 10px',background:'#2F6B2A',color:'white',border:'none',borderRadius:6,fontSize:13,cursor:'pointer',fontFamily:'inherit'}}>
                           {savingEdit ? '...' : '✓ Guardar'}
                         </button>
                         <button onClick={()=>setEditDoc(null)}
-                          style={{padding:'5px 10px',background:'transparent',border:'1px solid #D8C9A8',borderRadius:6,fontSize:11,cursor:'pointer',color:'var(--arcilla)',fontFamily:'inherit'}}>
+                          style={{padding:'5px 10px',background:'transparent',border:'1px solid #DAD5C3',borderRadius:6,fontSize:13,cursor:'pointer',color:'var(--arcilla)',fontFamily:'inherit'}}>
                           Cancelar
                         </button>
                       </>
                     ) : (
                       <>
                     <button onClick={()=>handlePreview(d)}
-                      style={{padding:'5px 10px',background:'#4A7C3F',color:'white',border:'none',borderRadius:6,fontSize:11,cursor:'pointer',fontFamily:'inherit'}}>
+                      style={{padding:'5px 10px',background:'#2F6B2A',color:'white',border:'none',borderRadius:6,fontSize:13,cursor:'pointer',fontFamily:'inherit'}}>
                       {tipoPreview(d) ? '👁 Ver' : '↓ Abrir'}
                     </button>
                     <button onClick={()=>handleDownload(d)} title="Descargar / abrir en pestaña nueva"
-                      style={{padding:'5px 8px',background:'#F5F0E4',border:'1px solid #D8C9A8',borderRadius:6,fontSize:11,cursor:'pointer',color:'var(--tierra)'}}>
+                      style={{padding:'5px 8px',background:'#F6F4EC',border:'1px solid #DAD5C3',borderRadius:6,fontSize:13,cursor:'pointer',color:'var(--tierra)'}}>
                       ↓
                     </button>
                     {canEdit && (
                       <button onClick={()=>setEditDoc({ id:d.id, nombre:d.nombre||'', categoria:d.categoria||'General', descripcion:d.descripcion||'' })} title="Editar nombre / categoría"
-                        style={{padding:'5px 8px',background:'#F5F0E4',border:'1px solid #D8C9A8',borderRadius:6,fontSize:11,cursor:'pointer',color:'var(--tierra)'}}>
+                        style={{padding:'5px 8px',background:'#F6F4EC',border:'1px solid #DAD5C3',borderRadius:6,fontSize:13,cursor:'pointer',color:'var(--tierra)'}}>
                         ✎
                       </button>
                     )}
                     {canEdit && (
                       <button onClick={()=>handleDelete(d)}
-                        style={{padding:'5px 8px',background:'#FAECE7',border:'1px solid #F0997B',borderRadius:6,fontSize:11,cursor:'pointer',color:'#993C1D'}}>
+                        style={{padding:'5px 8px',background:'#FAECE7',border:'1px solid #F0997B',borderRadius:6,fontSize:13,cursor:'pointer',color:'#A4471B'}}>
                         🗑
                       </button>
                     )}
@@ -349,19 +349,19 @@ export default function Documentos() {
         <div onClick={()=>setPreview(null)}
           style={{position:'fixed',inset:0,background:'rgba(30,25,15,0.75)',zIndex:1000,display:'flex',alignItems:'center',justifyContent:'center',padding:16}}>
           <div onClick={e=>e.stopPropagation()}
-            style={{background:'#FDFAF4',borderRadius:12,width:'min(960px,96vw)',maxHeight:'92vh',display:'flex',flexDirection:'column',overflow:'hidden',boxShadow:'0 12px 40px rgba(0,0,0,0.35)'}}>
-            <div style={{display:'flex',alignItems:'center',gap:10,padding:'10px 14px',borderBottom:'1px solid #D8C9A8'}}>
+            style={{background:'#FFFFFF',borderRadius:12,width:'min(960px,96vw)',maxHeight:'92vh',display:'flex',flexDirection:'column',overflow:'hidden',boxShadow:'0 12px 40px rgba(0,0,0,0.35)'}}>
+            <div style={{display:'flex',alignItems:'center',gap:10,padding:'10px 14px',borderBottom:'1px solid #DAD5C3'}}>
               <span style={{fontSize:18}}>{getIcono(preview.doc.tipo_archivo)}</span>
               <div style={{flex:1,minWidth:0}}>
-                <div style={{fontWeight:600,fontSize:13,color:'var(--tierra)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{preview.doc.nombre}</div>
-                <div style={{fontSize:10,color:'var(--text-muted)'}}>{preview.doc.categoria} · {fmtBytes(preview.doc.tamano_bytes)}</div>
+                <div style={{fontWeight:600,fontSize:14,color:'var(--tierra)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{preview.doc.nombre}</div>
+                <div style={{fontSize:12,color:'var(--text-muted)'}}>{preview.doc.categoria} · {fmtBytes(preview.doc.tamano_bytes)}</div>
               </div>
               <button onClick={()=>handleDownload(preview.doc)}
-                style={{padding:'5px 10px',background:'#F5F0E4',border:'1px solid #D8C9A8',borderRadius:6,fontSize:11,cursor:'pointer',color:'var(--tierra)',fontFamily:'inherit',whiteSpace:'nowrap'}}>
+                style={{padding:'5px 10px',background:'#F6F4EC',border:'1px solid #DAD5C3',borderRadius:6,fontSize:13,cursor:'pointer',color:'var(--tierra)',fontFamily:'inherit',whiteSpace:'nowrap'}}>
                 ↓ Descargar
               </button>
               <button onClick={()=>setPreview(null)}
-                style={{padding:'5px 10px',background:'transparent',border:'1px solid #D8C9A8',borderRadius:6,fontSize:13,cursor:'pointer',color:'var(--arcilla)',fontFamily:'inherit'}}>
+                style={{padding:'5px 10px',background:'transparent',border:'1px solid #DAD5C3',borderRadius:6,fontSize:14,cursor:'pointer',color:'var(--arcilla)',fontFamily:'inherit'}}>
                 ✕
               </button>
             </div>

@@ -24,20 +24,11 @@ export default function Login() {
       <div style={{ width: '100%', maxWidth: 360 }}>
         {/* Logo */}
         <div style={{ textAlign: 'center', marginBottom: 32 }}>
-          <div style={{
-            width: 52, height: 52, background: 'var(--musgo)', borderRadius: 14,
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            margin: '0 auto 14px'
-          }}>
-            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-              <path d="M14 4C14 4 8 9 8 15C8 18.3 10.7 21 14 21C17.3 21 20 18.3 20 15C20 9 14 4 14 4Z" fill="#9DC87A"/>
-              <path d="M14 21V25M11 25H17" stroke="#9DC87A" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h1 style={{ fontSize: 20, fontWeight: 600, color: 'var(--tierra)', marginBottom: 4 }}>
+          <img src="/favicon.svg" alt="" width="84" height="84" style={{ display: 'block', margin: '0 auto 14px' }} />
+          <h1 style={{ fontSize: 38, color: 'var(--tierra)', marginBottom: 2 }}>
             Campo
           </h1>
-          <p style={{ fontSize: 13, color: 'var(--arcilla)' }}>gestión agropecuaria</p>
+          <p style={{ fontSize: 14, color: 'var(--arcilla)' }}>gestión agropecuaria</p>
         </div>
 
         {/* Form */}
@@ -71,7 +62,7 @@ export default function Login() {
               <div style={{
                 background: '#FCEBEB', border: '1px solid #F09595',
                 borderRadius: 8, padding: '8px 12px',
-                fontSize: 13, color: '#791F1F'
+                fontSize: 14, color: '#791F1F'
               }}>{error}</div>
             )}
             <button

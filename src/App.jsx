@@ -1,8 +1,10 @@
 ﻿import { useState, useEffect } from 'react'
 import { AuthProvider, useAuth } from './hooks/useAuth'
 import { getDolares } from './lib/supabase'
+import { campanhaDeFecha } from './lib/campanha'
 import Sidebar from './components/Sidebar'
 import Login from './pages/Login'
+import Inicio from './pages/Inicio'
 import Viajes from './pages/Viajes'
 import Costos from './pages/Costos'
 import Lluvias from './pages/Lluvias'
@@ -16,15 +18,8 @@ import Documentos from './pages/Documentos'
 import Maquinaria from './pages/Maquinaria'
 import './styles/theme.css'
 
-const Placeholder = ({ title }) => (
-  <div>
-    <h2 style={{ marginBottom: 8 }}>{title}</h2>
-    <p style={{ color: 'var(--arcilla)', fontSize: 13 }}>Módulo en construcción.</p>
-  </div>
-)
-
 const PAGES = {
-  inicio:       () => <Placeholder title="Panel general" />,
+  inicio:       Inicio,
   costos:       Costos,
   ventas:       Ventas,
   trabajos:     Trabajos,
@@ -39,8 +34,8 @@ const PAGES = {
 }
 
 const PAGE_TITLES = {
-  inicio: 'Panel general', costos: 'Costos', ventas: 'Ventas / Granos',
-  viajes: 'Viajes al campo', trabajos: 'Trabajos', lluvias: 'Precipitaciones',
+  inicio: 'Inicio', costos: 'Costos y margen', ventas: 'Ventas',
+  viajes: 'Viajes', trabajos: 'Trabajos', lluvias: 'Lluvias',
   almacen: 'Almacén', aplicaciones: 'Aplicaciones', documentos: 'Documentos', maquinaria: 'Maquinaria', admin: 'Administración', maestros: 'Datos maestros'
 }
 
@@ -51,12 +46,12 @@ const ALL_NAV = [
   { id: 'viajes',       label: 'Viajes' },
   { id: 'trabajos',     label: 'Trabajos' },
   { id: 'almacen',      label: 'Almacén' },
-  { id: 'aplicaciones', label: 'Aplicac.' },
+  { id: 'aplicaciones', label: 'Aplicaciones' },
   { id: 'lluvias',      label: 'Lluvias' },
   { id: 'documentos',   label: 'Documentos' },
   { id: 'maquinaria',   label: 'Maquinaria' },
-  { id: 'admin',        label: 'Admin' },
-  { id: 'maestros',     label: 'Maestros' },
+  { id: 'admin',        label: 'Administración' },
+  { id: 'maestros',     label: 'Datos maestros' },
 ]
 
 const MOBILE_ICONS = {
@@ -69,14 +64,33 @@ const MOBILE_ICONS = {
   almacen:      <><path d="M2 8L9 3L16 8V17H2V8Z"/><path d="M6 17V11H12V17"/></>,
   aplicaciones: <><path d="M9 3C9 3 6 6 6 8.5C6 10.4 7.3 12 9 12C10.7 12 12 10.4 12 8.5C12 6 9 3 9 3Z"/><path d="M5 14H13"/></>,
   admin:        <><circle cx="9" cy="9" r="2"/><path d="M9 2v2M9 15v2M2 9h2M15 9h2M4.1 4.1l1.4 1.4M13.5 13.5l1.4 1.4M4.1 13.9l1.4-1.4M13.5 4.5l1.4-1.4"/></>,
+  documentos:   <><path d="M4 2h7l3 3v11H4z"/><path d="M11 2v4h3M7 10h4M7 13h4"/></>,
+  maquinaria:   <><circle cx="5" cy="13" r="2.2"/><circle cx="13" cy="13" r="2.2"/><path d="M2.8 13H2V9l3-4h8l2 4v4M7.2 13h3.6M5 5v4M13 5v4"/></>,
+  mas:          <path d="M3 5h12M3 9h12M3 13h12"/>,
   maestros:     <><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="10" y="2" width="6" height="6" rx="1"/><rect x="2" y="10" width="6" height="6" rx="1"/><rect x="10" y="10" width="6" height="6" rx="1"/></>,
 }
 
+// En el teléfono: cuatro accesos fijos y el resto en "Más"
+const FIJOS = ['inicio', 'costos', 'ventas', 'almacen']
+
+const Icono = ({ id, size = 21 }) => (
+  <svg width={size} height={size} viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{MOBILE_ICONS[id]}</svg>
+)
+
 function AppShell() {
-  const { user, loading, puedeVer, displayName } = useAuth()
-  const [page, setPage] = useState('inicio')
+  const { user, loading, puedeVer, displayName, logout } = useAuth()
+  // accion: qué abrir al entrar (por ejemplo, el formulario de carga); n obliga a abrir la página de nuevo
+  const [{ page, accion, n }, setNav] = useState({ page: 'inicio', accion: null, n: 0 })
+  const setPage = (id, a = null) => { setMas(false); setNav(v => ({ page: id, accion: a, n: v.page === id && !a ? v.n : v.n + 1 })) }
+  const [mas, setMas] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
-  const isMobile = window.innerWidth <= 768
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768)
+  useEffect(() => {
+    const medir = () => setIsMobile(window.innerWidth <= 768)
+    window.addEventListener('resize', medir)
+    return () => window.removeEventListener('resize', medir)
+  }, [])
+  const camp = campanhaDeFecha(new Date().toLocaleDateString('sv-SE'))
   const [dolares, setDolares] = useState(null)
 
   useEffect(() => {
@@ -90,7 +104,7 @@ function AppShell() {
 
   if (loading) return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: 'var(--papel)' }}>
-      <div style={{ fontSize: 13, color: 'var(--arcilla)' }}>Cargando...</div>
+      <div style={{ fontSize: 14, color: 'var(--arcilla)' }}>Cargando...</div>
     </div>
   )
 
@@ -98,13 +112,16 @@ function AppShell() {
 
   const PageComponent = puedeVer(page) ? (PAGES[page] || PAGES.inicio) : PAGES.inicio
 
+  const modulos = ALL_NAV.filter(item => puedeVer(item.id))
+  const fijos = modulos.filter(i => FIJOS.includes(i.id)), resto = modulos.filter(i => !FIJOS.includes(i.id))
+
   return (
-    <div style={{ display: 'flex', height: '100vh', overflow: 'hidden' }}>
+    <div style={{ display: 'flex', height: '100dvh', overflow: 'hidden' }}>
       {!isMobile && (
         <Sidebar current={page} onChange={setPage} collapsed={sidebarCollapsed} />
       )}
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', minWidth: 0 }}>
-        <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 20px', height: 52, background: 'var(--blanco)', borderBottom: '1px solid var(--border)', flexShrink: 0, gap: 12 }}>
+        <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: isMobile ? '0 16px' : '0 24px', minHeight: 56, background: 'var(--blanco)', borderBottom: '1px solid var(--border)', flexShrink: 0, gap: 12 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             {!isMobile && (
               <button onClick={() => setSidebarCollapsed(c => !c)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--arcilla)', padding: 4 }}>
@@ -113,40 +130,39 @@ function AppShell() {
                 </svg>
               </button>
             )}
-            <span style={{ fontSize: 14, fontWeight: 500, color: 'var(--tierra)' }}>{PAGE_TITLES[page] || page}</span>
+            {isMobile && <img src="/favicon.svg" alt="" width="32" height="32" />}
+            <span style={{ fontFamily: 'var(--titulo)', fontSize: 24, fontWeight: 600, lineHeight: 1 }}>{PAGE_TITLES[page] || page}</span>
           </div>
-          <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
-            {dolares && [
-              { tipo: 'Oficial', data: dolares.oficial, color: '#2E4F26', bg: '#EBF4E8', bd: '#9DC87A' },
-              { tipo: 'MEP',     data: dolares.mep,     color: '#2C5A6A', bg: '#E4F0F4', bd: '#7A9EAD' },
-              { tipo: 'Blue',    data: dolares.blue,    color: '#6B3E22', bg: '#F5EDD8', bd: '#C8A96E' },
-            ].map(({ tipo, data, color, bg, bd }) => data ? (
-              <div key={tipo} style={{ background: bg, border: `1px solid ${bd}`, borderRadius: 8, padding: '3px 8px', fontSize: 10, color, display: 'flex', alignItems: 'center', gap: 5 }}>
-                <span style={{ fontWeight: 600 }}>{tipo}</span>
-                <span style={{ opacity: 0.7 }}>c: \${Math.round(data.compra).toLocaleString('es-AR')}</span>
-                <span style={{ fontWeight: 600 }}>v: \${Math.round(data.venta).toLocaleString('es-AR')}</span>
-              </div>
+          <div style={{ display: 'flex', gap: '2px 20px', alignItems: 'center', justifyContent: 'flex-end', flexWrap: 'wrap', fontSize: 14, color: 'var(--text-muted)' }}>
+            {!isMobile && dolares && [['Oficial', dolares.oficial], ['MEP', dolares.mep], ['Blue', dolares.blue]].map(([tipo, d]) => d ? (
+              <span key={tipo} title={`Compra $${Math.round(d.compra).toLocaleString('es-AR')}`}>{tipo} <strong style={{ fontWeight: 600, color: 'var(--tierra)' }}>${Math.round(d.venta).toLocaleString('es-AR')}</strong></span>
             ) : null)}
-            <div style={{ background: 'var(--verde-light)', border: '1px solid var(--brote)', borderRadius: 20, padding: '3px 10px', fontSize: 11, color: 'var(--musgo)', fontWeight: 500 }}>
-              Campaña 25/26
-            </div>
+            <span style={{ fontWeight: 600, color: 'var(--tierra)' }}>Campaña {camp}</span>
           </div>
         </header>
         <main style={{ flex: 1, overflowY: 'auto', padding: isMobile ? '16px' : '20px 24px' }}>
-          <PageComponent dolares={dolares} />
+          <PageComponent key={`${page}-${n}`} dolares={dolares} accion={accion} ir={setPage} isMobile={isMobile} />
         </main>
+        {isMobile && mas && (
+          <div onClick={() => setMas(false)} style={{ position: 'fixed', inset: 0, zIndex: 500, background: 'rgba(31,58,27,0.45)', display: 'flex', alignItems: 'flex-end' }}>
+            <div role="dialog" aria-label="Más módulos" onClick={e => e.stopPropagation()} style={{ width: '100%', background: 'var(--blanco)', borderRadius: '14px 14px 0 0', padding: '18px 16px calc(18px + env(safe-area-inset-bottom))' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 8 }}>
+                {resto.map(item => (
+                  <button key={item.id} onClick={() => setPage(item.id)} style={{ display: 'flex', alignItems: 'center', gap: 12, minHeight: 52, padding: '0 12px', borderRadius: 8, border: '1px solid var(--border)', background: page === item.id ? 'var(--espiga)' : 'var(--blanco)', color: 'var(--tierra)', fontFamily: 'inherit', fontSize: 15, fontWeight: 500, textAlign: 'left' }}><Icono id={item.id} />{item.label}</button>
+                ))}
+              </div>
+              <div className="flex-between" style={{ marginTop: 14, fontSize: 15 }}><span style={{ color: 'var(--text-muted)' }}>{displayName}</span><button className="btn btn-secondary" onClick={logout}>Salir</button></div>
+            </div>
+          </div>
+        )}
         {isMobile && (
-          <nav style={{ borderTop: '1px solid var(--border)', background: 'var(--blanco)', overflowX: 'auto', display: 'flex', padding: '6px 0 10px' }}>
-            {ALL_NAV.filter(item => puedeVer(item.id)).map(item => (
-              <button key={item.id} onClick={() => setPage(item.id)} style={{ flexShrink: 0, minWidth: 60, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 3, background: 'none', border: 'none', cursor: 'pointer', fontSize: 10, fontWeight: page === item.id ? 600 : 400, color: page === item.id ? 'var(--pasto)' : 'var(--arcilla)', padding: '4px 8px' }}>
-                <div style={{ width: 30, height: 30, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', background: page === item.id ? 'var(--verde-light)' : 'transparent' }}>
-                  <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke={page === item.id ? 'var(--pasto)' : 'var(--arcilla)'} strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-                    {MOBILE_ICONS[item.id]}
-                  </svg>
-                </div>
-                {item.label}
-              </button>
-            ))}
+          <nav aria-label="Menú" style={{ borderTop: '1px solid var(--border)', background: 'var(--blanco)', display: 'flex', padding: '6px 6px calc(8px + env(safe-area-inset-bottom))' }}>
+            {[...fijos, { id: 'mas', label: 'Más' }].map(item => {
+              const on = item.id === 'mas' ? resto.some(i => i.id === page) : page === item.id
+              return (
+                <button key={item.id} aria-current={on ? 'page' : undefined} onClick={() => item.id === 'mas' ? setMas(v => !v) : setPage(item.id)} style={{ flex: 1, minWidth: 0, minHeight: 50, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 3, background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: 13, fontWeight: on ? 600 : 500, color: on ? 'var(--musgo)' : 'var(--text-muted)' }}><Icono id={item.id} />{item.label}</button>
+              )
+            })}
           </nav>
         )}
       </div>

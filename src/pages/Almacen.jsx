@@ -6,7 +6,7 @@ import { cargarMaestro } from '../lib/maestros'
 const UNIDADES = ['L','cc','kg','g','unidad']
 cargarMaestro('unidad_fisica', UNIDADES)
 const TIPO_MOV = { stock_inicial:'Stock inicial', compra:'Compra', salida_aplicacion:'Salida aplicación', ajuste:'Ajuste' }
-const COL_MOV  = { stock_inicial:'#7A9EAD', compra:'#4A7C3F', salida_aplicacion:'#C8A96E', ajuste:'#A08060' }
+const COL_MOV  = { stock_inicial:'#3F86A5', compra:'#2F6B2A', salida_aplicacion:'#E3B23C', ajuste:'#5E5A48' }
 
 // ── Conversión de unidades ───────────────────────────────────────────────────────────────
 // Cada entrada: [unidadBase, factorParaConvertirABase]
@@ -210,61 +210,61 @@ function BuscadorFactura({ onSelect, onClose }) {
   return (
     <div style={{
       position:'absolute', zIndex:200, top:'calc(100% + 4px)', left:0, right:0,
-      background:'white', border:'1px solid #D8C9A8', borderRadius:10,
+      background:'white', border:'1px solid #DAD5C3', borderRadius:10,
       boxShadow:'0 6px 24px rgba(59,46,30,0.15)', padding:10, minWidth:360
     }}>
       <div style={{display:'flex',gap:6,marginBottom:8}}>
         <input ref={inputRef} value={busq} onChange={e=>setBusq(e.target.value)}
           placeholder='Buscar por producto, proveedor o fecha...'
-          style={{flex:1,padding:'6px 10px',border:'1px solid #D8C9A8',borderRadius:6,fontSize:12,fontFamily:'inherit'}}/>
+          style={{flex:1,padding:'6px 10px',border:'1px solid #DAD5C3',borderRadius:6,fontSize:13,fontFamily:'inherit'}}/>
         <button onClick={onClose}
-          style={{padding:'4px 8px',background:'#FAECE7',border:'1px solid #F0997B',borderRadius:6,fontSize:11,cursor:'pointer',color:'#993C1D',fontFamily:'inherit'}}>
+          style={{padding:'4px 8px',background:'#FAECE7',border:'1px solid #F0997B',borderRadius:6,fontSize:13,cursor:'pointer',color:'#A4471B',fontFamily:'inherit'}}>
           &#x2715;
         </button>
       </div>
-      {buscando && <div style={{padding:12,textAlign:'center',fontSize:12,color:'var(--text-muted)'}}>Buscando...</div>}
+      {buscando && <div style={{padding:12,textAlign:'center',fontSize:13,color:'var(--text-muted)'}}>Buscando...</div>}
       {!buscando && busq && resultados.length === 0 && (
-        <div style={{padding:12,textAlign:'center',fontSize:12,color:'var(--text-muted)'}}>Sin resultados para &quot;{busq}&quot;</div>
+        <div style={{padding:12,textAlign:'center',fontSize:13,color:'var(--text-muted)'}}>Sin resultados para &quot;{busq}&quot;</div>
       )}
       {!buscando && !busq && (
-        <div style={{padding:12,textAlign:'center',fontSize:12,color:'var(--text-muted)'}}>Escrib&#237; producto, proveedor o fecha para buscar</div>
+        <div style={{padding:12,textAlign:'center',fontSize:13,color:'var(--text-muted)'}}>Escrib&#237; producto, proveedor o fecha para buscar</div>
       )}
       <div style={{maxHeight:260,overflowY:'auto',display:'flex',flexDirection:'column',gap:3}}>
         {resultados.map(c=>{
           const pd = getPrecioDisplay(c)
           return (
             <button key={c.id} onClick={()=>onSelect(c)}
-              style={{display:'flex',alignItems:'center',gap:8,padding:'7px 8px',background:'#FDFAF4',
-                border:'1px solid #E8D5A3',borderRadius:7,cursor:'pointer',textAlign:'left',fontFamily:'inherit'}}
+              style={{display:'flex',alignItems:'center',gap:8,padding:'7px 8px',background:'#FFFFFF',
+                border:'1px solid #EAE5D5',borderRadius:7,cursor:'pointer',textAlign:'left',fontFamily:'inherit'}}
               onMouseEnter={e=>e.currentTarget.style.background='#F0F7EE'}
-              onMouseLeave={e=>e.currentTarget.style.background='#FDFAF4'}>
+              onMouseLeave={e=>e.currentTarget.style.background='#FFFFFF'}>
               <div style={{flex:1,minWidth:0}}>
-                <div style={{fontSize:12,fontWeight:500,color:'var(--tierra)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>
+                <div style={{fontSize:13,fontWeight:500,color:'var(--tierra)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>
                   {c.producto_servicio}
                 </div>
-                <div style={{fontSize:10,color:'var(--text-muted)'}}>
+                <div style={{fontSize:12,color:'var(--text-muted)'}}>
                   {c.fecha} &middot; {c.proveedor||'&#8212;'}
                   {c.cantidad && <> &middot; {fmtNum(c.cantidad,2)} {c.unidad}</>}
                 </div>
               </div>
               <div style={{textAlign:'right',flexShrink:0}}>
                 {pd && (
-                  <div style={{fontSize:12,fontWeight:700,color:pd.tipo==='base'?'#2E4F26':pd.tipo==='unit'?'#4A7C3F':pd.tipo==='raw'?'#4A7C3F':'#6B3E22'}}>
+                  <div style={{fontSize:13,fontWeight:700,color:pd.tipo==='base'?'#1F3A1B':pd.tipo==='unit'?'#2F6B2A':pd.tipo==='raw'?'#2F6B2A':'#6B3E22'}}>
                     U {fmtNum(pd.precio, pd.tipo==='total'?2:4)}
-                    <span style={{fontSize:10,fontWeight:400,color:'var(--text-muted)'}}>
+                    <span style={{fontSize:12,fontWeight:400,color:'var(--text-muted)'}}>
                       {pd.tipo==='total'?' total':'/'+pd.unidad}
                     </span>
                   </div>
                 )}
                 {pd?.tipo === 'base' && c.unidad_base && (
-                  <div style={{fontSize:9,color:'#2E4F26',fontWeight:600}}>precio/{c.unidad_base.toLowerCase()}</div>
+                  <div style={{fontSize:12,color:'#1F3A1B',fontWeight:600}}>precio/{c.unidad_base.toLowerCase()}</div>
                 )}
               </div>
             </button>
           )
         })}
       </div>
-      <div style={{marginTop:6,fontSize:10,color:'var(--text-muted)',textAlign:'center'}}>
+      <div style={{marginTop:6,fontSize:12,color:'var(--text-muted)',textAlign:'center'}}>
         {resultados.length > 0 ? `${resultados.length} resultados` : ``}
       </div>
     </div>
@@ -360,29 +360,29 @@ function FilaMov({ m, canEdit, onSave, onDelete, isLast }) {
     setSaving(false); setEditando(false); onSave()
   }
 
-  const border = isLast ? 'none' : '1px solid #EDE0C8'
+  const border = isLast ? 'none' : '1px solid #E9E4D4'
   // Las salidas de aplicación solo se editan desde el módulo Aplicaciones
   useEffect(() => { if (editando && m.tipo === 'salida_aplicacion') setEditando(false) }, [editando])
-  const si = {padding:'5px 7px',border:'1px solid #D8C9A8',borderRadius:5,fontSize:11,fontFamily:'inherit',background:'#FDFAF4'}
+  const si = {padding:'5px 7px',border:'1px solid #DAD5C3',borderRadius:5,fontSize:13,fontFamily:'inherit',background:'#FFFFFF'}
 
   if (editando) return (
-    <tr style={{background:'#FFF9EE',borderBottom:border}}>
+    <tr style={{background:'#FDF8E6',borderBottom:border}}>
       <td colSpan={9} style={{padding:'10px 12px'}}>
         <div style={{display:'flex',gap:8,flexWrap:'wrap',alignItems:'flex-end',marginBottom:8}}>
           <div>
-            <div style={{fontSize:9,fontWeight:600,color:'#A08060',textTransform:'uppercase',marginBottom:2}}>Fecha</div>
+            <div style={{fontSize:12,fontWeight:600,color:'#5E5A48',textTransform: 'none',marginBottom:2}}>Fecha</div>
             <input type="date" value={form.fecha} onChange={e=>f('fecha',e.target.value)} style={{...si,width:130}}/>
           </div>
           <div style={{flex:2,minWidth:120}}>
-            <div style={{fontSize:9,fontWeight:600,color:'#A08060',textTransform:'uppercase',marginBottom:2}}>Producto</div>
+            <div style={{fontSize:12,fontWeight:600,color:'#5E5A48',textTransform: 'none',marginBottom:2}}>Producto</div>
             <input value={form.producto||''} onChange={e=>f('producto',e.target.value)} style={{...si,width:'100%'}}/>
           </div>
           <div style={{flex:1,minWidth:90}}>
-            <div style={{fontSize:9,fontWeight:600,color:'#A08060',textTransform:'uppercase',marginBottom:2}}>Marca</div>
+            <div style={{fontSize:12,fontWeight:600,color:'#5E5A48',textTransform: 'none',marginBottom:2}}>Marca</div>
             <input value={form.marca||''} onChange={e=>f('marca',e.target.value)} style={{...si,width:'100%'}}/>
           </div>
           <div>
-            <div style={{fontSize:9,fontWeight:600,color:'#A08060',textTransform:'uppercase',marginBottom:2}}>Cantidad</div>
+            <div style={{fontSize:12,fontWeight:600,color:'#5E5A48',textTransform: 'none',marginBottom:2}}>Cantidad</div>
             <div style={{display:'flex',gap:3}}>
               <input type="number" step="0.01" value={form.cantidad} onChange={e=>f('cantidad',e.target.value)} style={{...si,width:70}}/>
               <select value={form.unidad} onChange={e=>f('unidad',e.target.value)} style={{...si,width:60}}>
@@ -391,13 +391,13 @@ function FilaMov({ m, canEdit, onSave, onDelete, isLast }) {
             </div>
           </div>
           <div style={{flexShrink:0}}>
-            <div style={{fontSize:9,fontWeight:600,color:'#A08060',textTransform:'uppercase',marginBottom:2}}>Precio</div>
-            <div style={{padding:'5px 8px',background:form.precio_unitario?'#EBF4E8':'#F5F0E8',border:'1px solid',borderColor:form.precio_unitario?'#9DC87A':'#D8C9A8',borderRadius:5,fontSize:11,color:form.precio_unitario?'#2E4F26':'var(--text-muted)',whiteSpace:'nowrap',minWidth:90,textAlign:'right'}}>
+            <div style={{fontSize:12,fontWeight:600,color:'#5E5A48',textTransform: 'none',marginBottom:2}}>Precio</div>
+            <div style={{padding:'5px 8px',background:form.precio_unitario?'#EBF4E8':'#F6F4EC',border:'1px solid',borderColor:form.precio_unitario?'#9DC87A':'#DAD5C3',borderRadius:5,fontSize:13,color:form.precio_unitario?'#1F3A1B':'var(--text-muted)',whiteSpace:'nowrap',minWidth:90,textAlign:'right'}}>
               {form.precio_unitario ? 'U$S '+Number(form.precio_unitario).toLocaleString('es-AR',{minimumFractionDigits:4,maximumFractionDigits:4}) : 'sin precio'}
             </div>
           </div>
           <div style={{flex:1,minWidth:100}}>
-            <div style={{fontSize:9,fontWeight:600,color:'#A08060',textTransform:'uppercase',marginBottom:2}}>Proveedor</div>
+            <div style={{fontSize:12,fontWeight:600,color:'#5E5A48',textTransform: 'none',marginBottom:2}}>Proveedor</div>
             <input value={form.proveedor||''} onChange={e=>f('proveedor',e.target.value)} style={{...si,width:'100%'}}/>
           </div>
         </div>
@@ -405,28 +405,28 @@ function FilaMov({ m, canEdit, onSave, onDelete, isLast }) {
         {/* Factura vinculada */}
         {(m.tipo==='compra'||m.tipo==='stock_inicial') && (
           <div style={{position:'relative',marginBottom:8}} ref={buscadorRef}>
-            <div style={{fontSize:9,fontWeight:600,color:'#A08060',textTransform:'uppercase',marginBottom:4}}>
+            <div style={{fontSize:12,fontWeight:600,color:'#5E5A48',textTransform: 'none',marginBottom:4}}>
               Factura vinculada
             </div>
             <div style={{display:'flex',gap:6,alignItems:'center'}}>
               {facturaVinculada ? (
                 <div style={{flex:1,display:'flex',alignItems:'center',gap:8,padding:'6px 10px',background:'#EBF4E8',border:'1px solid #9DC87A',borderRadius:6}}>
-                  <span style={{fontSize:11,fontWeight:500,color:'var(--tierra)',flex:1}}>{facturaVinculada.producto_servicio}</span>
-                  <span style={{fontSize:10,color:'var(--text-muted)'}}>{facturaVinculada.fecha} · {facturaVinculada.proveedor}</span>
-                  <span style={{fontSize:11,fontWeight:700,color:'#2E4F26'}}>U$S {fmtNum(facturaVinculada.precio_unitario_sin_iva_usd,3)}/u</span>
+                  <span style={{fontSize:13,fontWeight:500,color:'var(--tierra)',flex:1}}>{facturaVinculada.producto_servicio}</span>
+                  <span style={{fontSize:12,color:'var(--text-muted)'}}>{facturaVinculada.fecha} · {facturaVinculada.proveedor}</span>
+                  <span style={{fontSize:13,fontWeight:700,color:'#1F3A1B'}}>U$S {fmtNum(facturaVinculada.precio_unitario_sin_iva_usd,3)}/u</span>
                 </div>
               ) : (
-                <div style={{flex:1,padding:'6px 10px',background:'#F5F0E8',border:'1px dashed #D8C9A8',borderRadius:6,fontSize:11,color:'var(--text-muted)'}}>
+                <div style={{flex:1,padding:'6px 10px',background:'#F6F4EC',border:'1px dashed #DAD5C3',borderRadius:6,fontSize:13,color:'var(--text-muted)'}}>
                   Sin factura vinculada
                 </div>
               )}
               <button onClick={()=>setShowBuscador(v=>!v)}
-                style={{padding:'6px 10px',background:'#E4F0F4',border:'1px solid #7A9EAD',borderRadius:6,fontSize:11,cursor:'pointer',color:'#2C5A6A',fontFamily:'inherit',whiteSpace:'nowrap'}}>
+                style={{padding:'6px 10px',background:'#E4F0F4',border:'1px solid #3F86A5',borderRadius:6,fontSize:13,cursor:'pointer',color:'#24586F',fontFamily:'inherit',whiteSpace:'nowrap'}}>
                 🔍 Buscar factura
               </button>
               {facturaVinculada && (
                 <button onClick={()=>setForm(p=>({...p,costo_id:null}))}
-                  style={{padding:'6px 8px',background:'#FAECE7',border:'1px solid #F0997B',borderRadius:6,fontSize:11,cursor:'pointer',color:'#993C1D',fontFamily:'inherit'}}>
+                  style={{padding:'6px 8px',background:'#FAECE7',border:'1px solid #F0997B',borderRadius:6,fontSize:13,cursor:'pointer',color:'#A4471B',fontFamily:'inherit'}}>
                   ✕
                 </button>
               )}
@@ -439,15 +439,15 @@ function FilaMov({ m, canEdit, onSave, onDelete, isLast }) {
 
         <div style={{display:'flex',gap:6}}>
           <button onClick={handleSave} disabled={saving}
-            style={{padding:'5px 12px',background:'var(--pasto)',color:'#F5F0E4',border:'none',borderRadius:6,fontSize:11,cursor:'pointer',fontFamily:'inherit'}}>
+            style={{padding:'5px 12px',background:'var(--pasto)',color:'#F6F4EC',border:'none',borderRadius:6,fontSize:13,cursor:'pointer',fontFamily:'inherit'}}>
             {saving?'Guardando...':'✓ Guardar'}
           </button>
           <button onClick={()=>setEditando(false)}
-            style={{padding:'5px 12px',background:'transparent',border:'1px solid var(--border)',borderRadius:6,fontSize:11,cursor:'pointer',fontFamily:'inherit'}}>
+            style={{padding:'5px 12px',background:'transparent',border:'1px solid var(--border)',borderRadius:6,fontSize:13,cursor:'pointer',fontFamily:'inherit'}}>
             Cancelar
           </button>
           <button onClick={()=>onDelete(m.id)}
-            style={{marginLeft:'auto',padding:'5px 10px',background:'#FAECE7',border:'1px solid #F0997B',borderRadius:6,fontSize:11,cursor:'pointer',color:'#993C1D',fontFamily:'inherit'}}>
+            style={{marginLeft:'auto',padding:'5px 10px',background:'#FAECE7',border:'1px solid #F0997B',borderRadius:6,fontSize:13,cursor:'pointer',color:'#A4471B',fontFamily:'inherit'}}>
             🗑 Eliminar
           </button>
         </div>
@@ -457,44 +457,44 @@ function FilaMov({ m, canEdit, onSave, onDelete, isLast }) {
 
   return (
     <tr style={{borderBottom:border,background:'white'}}>
-      <td style={{padding:'8px 10px',color:'var(--text-muted)',whiteSpace:'nowrap',fontSize:11}}>{fmtFecha(m.fecha)}</td>
+      <td style={{padding:'8px 10px',color:'var(--text-muted)',whiteSpace:'nowrap',fontSize:13}}>{fmtFecha(m.fecha)}</td>
       <td style={{padding:'8px 10px'}}>
-        <span style={{fontSize:10,background:(COL_MOV[m.tipo]||'#888')+'22',color:COL_MOV[m.tipo]||'#888',borderRadius:20,padding:'2px 7px',fontWeight:600}}>
+        <span style={{fontSize:12,background:(COL_MOV[m.tipo]||'#888')+'22',color:COL_MOV[m.tipo]||'#888',borderRadius:20,padding:'2px 7px',fontWeight:600}}>
           {TIPO_MOV[m.tipo]||m.tipo}
         </span>
       </td>
       <td style={{padding:'8px 10px'}}>
-        <div style={{fontWeight:500,color:'var(--tierra)',fontSize:12}}>{m.producto}</div>
-        {m.marca && <div style={{fontSize:10,color:'var(--arcilla)'}}>{m.marca}</div>}
+        <div style={{fontWeight:500,color:'var(--tierra)',fontSize:13}}>{m.producto}</div>
+        {m.marca && <div style={{fontSize:12,color:'var(--arcilla)'}}>{m.marca}</div>}
       </td>
-      <td style={{padding:'8px 10px',textAlign:'right',fontFamily:'monospace',fontWeight:600,fontSize:11,
-        color:m.tipo==='salida_aplicacion'||m.cantidad<0?'#993C1D':'#2E4F26'}}>
+      <td style={{padding:'8px 10px',textAlign:'right',fontFamily:'monospace',fontWeight:600,fontSize:13,
+        color:m.tipo==='salida_aplicacion'||m.cantidad<0?'#A4471B':'#1F3A1B'}}>
         {m.cantidad<0?'':m.tipo==='salida_aplicacion'?'−':'+'}
         {fmtNum(Math.abs(m.cantidad),1)} {m.unidad}
       </td>
-      <td style={{padding:'8px 10px',textAlign:'right',fontFamily:'monospace',fontSize:11,color:'var(--text-muted)'}}>
+      <td style={{padding:'8px 10px',textAlign:'right',fontFamily:'monospace',fontSize:13,color:'var(--text-muted)'}}>
         {m.precio_unitario?'U$S '+fmtNum(m.precio_unitario,3):'—'}
       </td>
-      <td style={{padding:'8px 10px',textAlign:'right',fontFamily:'monospace',fontWeight:500,fontSize:11,color:'var(--musgo)'}}>
+      <td style={{padding:'8px 10px',textAlign:'right',fontFamily:'monospace',fontWeight:500,fontSize:13,color:'var(--musgo)'}}>
         {m.precio_total?'U$S '+fmtNum(m.precio_total,0):'—'}
       </td>
-      <td style={{padding:'8px 10px',fontSize:11,color:'var(--suelo)'}}>{m.proveedor||'—'}</td>
+      <td style={{padding:'8px 10px',fontSize:13,color:'var(--suelo)'}}>{m.proveedor||'—'}</td>
       <td style={{padding:'8px 10px'}}>
         {m.costo_id
-          ? <span style={{fontSize:10,background:'#EBF4E8',color:'#2E4F26',borderRadius:20,padding:'2px 7px'}}>✓ Factura</span>
+          ? <span style={{fontSize:12,background:'#EBF4E8',color:'#1F3A1B',borderRadius:20,padding:'2px 7px'}}>✓ Factura</span>
           : m.aplicacion_id
-            ? <span style={{fontSize:10,background:'#FAF5EC',color:'#6B3E22',borderRadius:20,padding:'2px 7px'}}>⬇ Aplicación</span>
+            ? <span style={{fontSize:12,background:'#F9F7F0',color:'#6B3E22',borderRadius:20,padding:'2px 7px'}}>⬇ Aplicación</span>
             : m.tipo==='compra'||m.tipo==='stock_inicial'
-              ? <span style={{fontSize:10,background:'#FFF9EE',color:'#993C1D',borderRadius:20,padding:'2px 7px',border:'1px solid #F0997B'}}>Sin factura</span>
-              : <span style={{fontSize:10,color:'var(--text-muted)'}}>&mdash;</span>
+              ? <span style={{fontSize:12,background:'#FDF8E6',color:'#A4471B',borderRadius:20,padding:'2px 7px',border:'1px solid #F0997B'}}>Sin factura</span>
+              : <span style={{fontSize:12,color:'var(--text-muted)'}}>&mdash;</span>
         }
       </td>
       {canEdit && (
         <td style={{padding:'8px 10px'}}>
           {m.tipo === 'salida_aplicacion'
-            ? <span title="Editá desde el módulo Aplicaciones" style={{fontSize:10,color:'var(--text-muted)',fontStyle:'italic',cursor:'default'}}>🔒 Aplicaciones</span>
+            ? <span title="Editá desde el módulo Aplicaciones" style={{fontSize:12,color:'var(--text-muted)',fontStyle:'italic',cursor:'default'}}>🔒 Aplicaciones</span>
             : <button onClick={()=>setEditando(true)}
-                style={{background:'transparent',border:'1px solid var(--border)',borderRadius:5,padding:'3px 8px',fontSize:10,cursor:'pointer',color:'var(--arcilla)',fontFamily:'inherit'}}>
+                style={{background:'transparent',border:'1px solid var(--border)',borderRadius:5,padding:'3px 8px',fontSize:12,cursor:'pointer',color:'var(--arcilla)',fontFamily:'inherit'}}>
                 Editar
               </button>
           }
@@ -537,29 +537,29 @@ function FilaCatalogo({ prod, onSave, onDelete }) {
     setSaving(false); setEditando(false); onSave()
   }
 
-  const si = {padding:'5px 8px',border:'1px solid #D8C9A8',borderRadius:6,fontSize:12,fontFamily:'inherit',background:'#FDFAF4'}
+  const si = {padding:'5px 8px',border:'1px solid #DAD5C3',borderRadius:6,fontSize:13,fontFamily:'inherit',background:'#FFFFFF'}
 
   if (!editando) return (
-    <div style={{display:'flex',alignItems:'center',gap:10,padding:'10px 14px',marginBottom:6,background:'#FDFAF4',border:'1px solid #D8C9A8',borderRadius:10}}>
+    <div style={{display:'flex',alignItems:'center',gap:10,padding:'10px 14px',marginBottom:6,background:'#FFFFFF',border:'1px solid #DAD5C3',borderRadius:10}}>
       <div style={{flex:1}}>
-        <div style={{fontWeight:600,color:'var(--tierra)',fontSize:13}}>
+        <div style={{fontWeight:600,color:'var(--tierra)',fontSize:14}}>
           {prod.producto}
-          {prod.marca && <span style={{fontWeight:400,color:'var(--arcilla)',fontSize:12}}> · {prod.marca}</span>}
-          <span style={{fontSize:10,background:'#EDE0C8',borderRadius:20,padding:'1px 7px',marginLeft:8,color:'#7A6040'}}>{prod.unidad}</span>
+          {prod.marca && <span style={{fontWeight:400,color:'var(--arcilla)',fontSize:13}}> · {prod.marca}</span>}
+          <span style={{fontSize:12,background:'#E9E4D4',borderRadius:20,padding:'1px 7px',marginLeft:8,color:'#5E5A48'}}>{prod.unidad}</span>
         </div>
         <div style={{display:'flex',gap:12,marginTop:3}}>
           {prod.eiq
-            ? <span style={{fontSize:11,color:'#2C5A6A',background:'#E4F0F4',borderRadius:20,padding:'1px 7px'}}>EIQ: {prod.eiq}{prod.eiq_fuente&&` (${prod.eiq_fuente})`}</span>
-            : <span style={{fontSize:11,color:'var(--text-muted)'}}>Sin EIQ</span>}
+            ? <span style={{fontSize:13,color:'#24586F',background:'#E4F0F4',borderRadius:20,padding:'1px 7px'}}>EIQ: {prod.eiq}{prod.eiq_fuente&&` (${prod.eiq_fuente})`}</span>
+            : <span style={{fontSize:13,color:'var(--text-muted)'}}>Sin EIQ</span>}
         </div>
       </div>
-      <button onClick={()=>setEditando(true)} style={{background:'transparent',border:'1px solid var(--border)',borderRadius:6,padding:'4px 10px',fontSize:11,cursor:'pointer',color:'var(--arcilla)',fontFamily:'inherit'}}>Editar</button>
-      <button onClick={()=>{if(confirm('¿Desactivar este producto?'))onDelete(prod.id)}} style={{background:'#FAECE7',border:'1px solid #F0997B',borderRadius:6,padding:'4px 10px',fontSize:11,cursor:'pointer',color:'#993C1D',fontFamily:'inherit'}}>✕</button>
+      <button onClick={()=>setEditando(true)} style={{background:'transparent',border:'1px solid var(--border)',borderRadius:6,padding:'4px 10px',fontSize:13,cursor:'pointer',color:'var(--arcilla)',fontFamily:'inherit'}}>Editar</button>
+      <button onClick={()=>{if(confirm('¿Desactivar este producto?'))onDelete(prod.id)}} style={{background:'#FAECE7',border:'1px solid #F0997B',borderRadius:6,padding:'4px 10px',fontSize:13,cursor:'pointer',color:'#A4471B',fontFamily:'inherit'}}>✕</button>
     </div>
   )
 
   return (
-    <div style={{padding:'12px 14px',marginBottom:6,background:'#FFF9EE',border:'1px solid #C8A96E',borderRadius:10}}>
+    <div style={{padding:'12px 14px',marginBottom:6,background:'#FDF8E6',border:'1px solid #E3B23C',borderRadius:10}}>
       <div style={{display:'flex',gap:8,marginBottom:8,flexWrap:'wrap'}}>
         <input value={form.producto} onChange={e=>f('producto',e.target.value)} style={{...si,flex:2,minWidth:140}} placeholder="Principio activo"/>
         <input value={form.marca} onChange={e=>f('marca',e.target.value)} style={{...si,flex:1,minWidth:100}} placeholder="Marca"/>
@@ -568,19 +568,19 @@ function FilaCatalogo({ prod, onSave, onDelete }) {
         </select>
       </div>
       <div style={{display:'flex',gap:6,alignItems:'center',marginBottom:8,flexWrap:'wrap'}}>
-        <span style={{fontSize:11,color:'#2C5A6A'}}>EIQ:</span>
+        <span style={{fontSize:13,color:'#24586F'}}>EIQ:</span>
         <input type="number" step="0.1" value={form.eiq} onChange={e=>f('eiq',e.target.value)} style={{...si,width:80}} placeholder="—"/>
-        <input value={form.eiq_fuente} onChange={e=>f('eiq_fuente',e.target.value)} style={{...si,flex:1,minWidth:100,fontSize:11}} placeholder="Fuente"/>
+        <input value={form.eiq_fuente} onChange={e=>f('eiq_fuente',e.target.value)} style={{...si,flex:1,minWidth:100,fontSize:13}} placeholder="Fuente"/>
         <button type="button" onClick={handleBuscarEiq} disabled={buscandoEiq}
-          style={{padding:'5px 9px',background:'#E4F0F4',border:'1px solid #7A9EAD',borderRadius:6,fontSize:11,cursor:'pointer',color:'#2C5A6A',fontFamily:'inherit'}}>
+          style={{padding:'5px 9px',background:'#E4F0F4',border:'1px solid #3F86A5',borderRadius:6,fontSize:13,cursor:'pointer',color:'#24586F',fontFamily:'inherit'}}>
           {buscandoEiq?'⏳':'🤖 Buscar EIQ'}
         </button>
       </div>
       <div style={{display:'flex',gap:6}}>
-        <button onClick={handleSave} disabled={saving} style={{padding:'5px 12px',background:'var(--pasto)',color:'#F5F0E4',border:'none',borderRadius:6,fontSize:11,cursor:'pointer',fontFamily:'inherit'}}>
+        <button onClick={handleSave} disabled={saving} style={{padding:'5px 12px',background:'var(--pasto)',color:'#F6F4EC',border:'none',borderRadius:6,fontSize:13,cursor:'pointer',fontFamily:'inherit'}}>
           {saving?'Guardando...':'✓ Guardar'}
         </button>
-        <button onClick={()=>setEditando(false)} style={{padding:'5px 12px',background:'transparent',border:'1px solid var(--border)',borderRadius:6,fontSize:11,cursor:'pointer',fontFamily:'inherit'}}>Cancelar</button>
+        <button onClick={()=>setEditando(false)} style={{padding:'5px 12px',background:'transparent',border:'1px solid var(--border)',borderRadius:6,fontSize:13,cursor:'pointer',fontFamily:'inherit'}}>Cancelar</button>
       </div>
     </div>
   )
@@ -675,10 +675,10 @@ function FormMovimiento({ tipo, productos, quienRegistra, onSave, onCancel }) {
     setSaving(false); onSave()
   }
 
-  const si={padding:'7px 10px',border:'1px solid #D8C9A8',borderRadius:7,fontSize:13,fontFamily:'inherit',width:'100%',background:'#FDFAF4'}
+  const si={padding:'7px 10px',border:'1px solid #DAD5C3',borderRadius:7,fontSize:14,fontFamily:'inherit',width:'100%',background:'#FFFFFF'}
 
   return (
-    <div className="card mb-3" style={{background:isCompra?'#F0F7EE':'#E4F0F4',borderColor:isCompra?'#9DC87A':'#7A9EAD'}}>
+    <div className="card mb-3" style={{background:isCompra?'#F0F7EE':'#E4F0F4',borderColor:isCompra?'#9DC87A':'#3F86A5'}}>
       <h3 style={{marginBottom:14}}>{isCompra?'Remito de compra':'Ingreso de stock inicial'}</h3>
       <form onSubmit={save} style={{display:'flex',flexDirection:'column',gap:12}}>
         <div className="grid-2">
@@ -716,32 +716,32 @@ function FormMovimiento({ tipo, productos, quienRegistra, onSave, onCancel }) {
 
         {isCompra && (
           <div className="field">
-            <label className="label">Factura de costos <span style={{fontWeight:400,color:'#4A7C3F'}}>— el precio unitario se toma desde acá</span></label>
+            <label className="label">Factura de costos <span style={{fontWeight:400,color:'#2F6B2A'}}>— el precio unitario se toma desde acá</span></label>
             <div style={{position:'relative'}}>
               <div style={{display:'flex',gap:6,alignItems:'center'}}>
                 {facturaVinculada ? (
-                  <div style={{flex:1,display:'flex',alignItems:'center',gap:10,padding:'8px 12px',background:'#EBF4E8',border:'1px solid #9DC87A',borderRadius:7,fontSize:12}}>
+                  <div style={{flex:1,display:'flex',alignItems:'center',gap:10,padding:'8px 12px',background:'#EBF4E8',border:'1px solid #9DC87A',borderRadius:7,fontSize:13}}>
                     <span style={{flex:1,fontWeight:500,color:'var(--tierra)'}}>{facturaVinculada.producto_servicio}</span>
                     <span style={{color:'var(--text-muted)'}}>{facturaVinculada.fecha}</span>
                     {facturaVinculada.precio_por_unidad_base
-                      ? <span style={{fontWeight:700,color:'#2E4F26',background:'#D4EED0',borderRadius:20,padding:'2px 8px'}}>U$S {fmtNum(facturaVinculada.precio_por_unidad_base,4)}/{facturaVinculada.unidad_base}</span>
+                      ? <span style={{fontWeight:700,color:'#1F3A1B',background:'#D4EED0',borderRadius:20,padding:'2px 8px'}}>U$S {fmtNum(facturaVinculada.precio_por_unidad_base,4)}/{facturaVinculada.unidad_base}</span>
                       : facturaVinculada.precio_unitario_sin_iva_usd
-                        ? <span style={{fontWeight:700,color:'#4A7C3F'}}>U$S {fmtNum(facturaVinculada.precio_unitario_sin_iva_usd,4)}/u</span>
-                        : <span style={{color:'#993C1D',fontSize:11}}>sin precio/u — completar en Costos</span>
+                        ? <span style={{fontWeight:700,color:'#2F6B2A'}}>U$S {fmtNum(facturaVinculada.precio_unitario_sin_iva_usd,4)}/u</span>
+                        : <span style={{color:'#A4471B',fontSize:13}}>sin precio/u — completar en Costos</span>
                     }
                   </div>
                 ) : (
-                  <div style={{flex:1,padding:'8px 12px',background:'#FFF9EE',border:'1px dashed #C8A96E',borderRadius:7,fontSize:12,color:'var(--arcilla)'}}>
+                  <div style={{flex:1,padding:'8px 12px',background:'#FDF8E6',border:'1px dashed #E3B23C',borderRadius:7,fontSize:13,color:'var(--arcilla)'}}>
                     ⚠️ Sin factura vinculada — el movimiento no tendrá precio para la valuación
                   </div>
                 )}
                 <button type="button" onClick={()=>setShowBuscador(v=>!v)}
-                  style={{padding:'7px 12px',background:'#E4F0F4',border:'1px solid #7A9EAD',borderRadius:7,fontSize:12,cursor:'pointer',color:'#2C5A6A',fontFamily:'inherit',whiteSpace:'nowrap'}}>
+                  style={{padding:'7px 12px',background:'#E4F0F4',border:'1px solid #3F86A5',borderRadius:7,fontSize:13,cursor:'pointer',color:'#24586F',fontFamily:'inherit',whiteSpace:'nowrap'}}>
                   🔍 Buscar factura
                 </button>
                 {facturaVinculada && (
                   <button type="button" onClick={()=>{setForm(p=>({...p,costo_id:''}));setFacturaVinculada(null)}}
-                    style={{padding:'7px 10px',background:'#FAECE7',border:'1px solid #F0997B',borderRadius:7,fontSize:12,cursor:'pointer',color:'#993C1D'}}>
+                    style={{padding:'7px 10px',background:'#FAECE7',border:'1px solid #F0997B',borderRadius:7,fontSize:13,cursor:'pointer',color:'#A4471B'}}>
                     ✕
                   </button>
                 )}
@@ -958,9 +958,9 @@ export default function Almacen() {
       <div className="flex-between mb-2">
         <div>
           <h2>Almacén</h2>
-          <p style={{fontSize:12,color:'var(--arcilla)',marginTop:2}}>
+          <p style={{fontSize:13,color:'var(--arcilla)',marginTop:2}}>
             {stockRows.length} productos · {movs.length} movimientos
-            {valorTotalStock>0&&<> · Valor: <strong style={{color:'#2E4F26'}}>U$S {fmtNum(valorTotalStock,0)}</strong></>}
+            {valorTotalStock>0&&<> · Valor: <strong style={{color:'#1F3A1B'}}>U$S {fmtNum(valorTotalStock,0)}</strong></>}
           </p>
         </div>
         {canEdit&&tab==='stock'&&(
@@ -977,12 +977,12 @@ export default function Almacen() {
         )}
       </div>
 
-      <div style={{display:'flex',gap:4,marginBottom:16,borderBottom:'1px solid #D8C9A8'}}>
+      <div style={{display:'flex',gap:4,marginBottom:16,borderBottom:'1px solid #DAD5C3'}}>
         {TABS.map(([id,lbl])=>(
           <button key={id} onClick={()=>setTab(id)}
-            style={{padding:'8px 16px',fontSize:12,cursor:'pointer',borderRadius:'8px 8px 0 0',border:'1px solid transparent',borderBottom:'none',
-              fontFamily:'inherit',marginBottom:-1,background:tab===id?'#FDFAF4':'transparent',
-              borderColor:tab===id?'#D8C9A8':'transparent',color:tab===id?'#3B2E1E':'#A08060',fontWeight:tab===id?500:400}}>
+            style={{padding:'8px 16px',fontSize:13,cursor:'pointer',borderRadius:'8px 8px 0 0',border:'1px solid transparent',borderBottom:'none',
+              fontFamily:'inherit',marginBottom:-1,background:tab===id?'#FFFFFF':'transparent',
+              borderColor:tab===id?'#DAD5C3':'transparent',color:tab===id?'#26251C':'#5E5A48',fontWeight:tab===id?500:400}}>
             {lbl}
           </button>
         ))}
@@ -994,14 +994,14 @@ export default function Almacen() {
             <circle cx='7' cy='7' r='4.5'/><path d='M10.5 10.5L14 14'/>
           </svg>
           <input value={fProd} onChange={e=>setFProd(e.target.value)} placeholder='Buscar por producto o marca...'
-            style={{width:'100%',padding:'8px 12px 8px 32px',border:'1px solid #D8C9A8',borderRadius:8,fontSize:13,background:'#FDFAF4',fontFamily:'inherit'}}/>
+            style={{width:'100%',padding:'8px 12px 8px 32px',border:'1px solid #DAD5C3',borderRadius:8,fontSize:14,background:'#FFFFFF',fontFamily:'inherit'}}/>
           {fProd&&<button onClick={()=>setFProd('')} style={{position:'absolute',right:8,top:'50%',transform:'translateY(-50%)',background:'none',border:'none',cursor:'pointer',color:'var(--arcilla)',fontSize:16}}>{String.fromCharCode(10005)}</button>}
         </div>
         <button onClick={()=>setSoloConStock(v=>!v)}
-          style={{padding:'7px 14px',borderRadius:8,border:'1px solid',fontSize:12,cursor:'pointer',fontFamily:'inherit',whiteSpace:'nowrap',
+          style={{padding:'7px 14px',borderRadius:8,border:'1px solid',fontSize:13,cursor:'pointer',fontFamily:'inherit',whiteSpace:'nowrap',
             background:soloConStock?'var(--pasto)':'transparent',
             color:soloConStock?'white':'var(--arcilla)',
-            borderColor:soloConStock?'var(--pasto)':'#D8C9A8'}}>
+            borderColor:soloConStock?'var(--pasto)':'#DAD5C3'}}>
           {soloConStock?'✓ Solo con stock':'Solo con stock'}
         </button>
       </div>
@@ -1023,16 +1023,16 @@ export default function Almacen() {
           {valorTotalStock>0&&(
             <div style={{background:'#EBF4E8',border:'1px solid #9DC87A',borderRadius:10,padding:'12px 16px',marginBottom:14,display:'flex',gap:20,flexWrap:'wrap'}}>
               <div>
-                <div style={{fontSize:10,color:'#2E4F26',textTransform:'uppercase',fontWeight:600,letterSpacing:'0.05em'}}>Valor total del stock</div>
-                <div style={{fontSize:22,fontWeight:700,color:'#2E4F26'}}>U$S {fmtNum(valorTotalStock,0)}</div>
-                <div style={{fontSize:11,color:'#4A7C3F'}}>Precio promedio ponderado</div>
+                <div style={{fontSize:12,color:'#1F3A1B',textTransform: 'none',fontWeight:600,letterSpacing: 0}}>Valor total del stock</div>
+                <div style={{fontSize:22,fontWeight:700,color:'#1F3A1B'}}>U$S {fmtNum(valorTotalStock,0)}</div>
+                <div style={{fontSize:13,color:'#2F6B2A'}}>Precio promedio ponderado</div>
               </div>
               <div style={{display:'flex',gap:12,alignItems:'center',flexWrap:'wrap'}}>
                 {stockRows.filter(r=>r.valorStock>0).sort((a,b)=>b.valorStock-a.valorStock).slice(0,4).map(r=>(
                   <div key={r.key} style={{textAlign:'center'}}>
-                    <div style={{fontSize:11,fontWeight:500,color:'var(--tierra)'}}>{r.producto}</div>
-                    <div style={{fontSize:12,fontWeight:600,color:'#2E4F26'}}>U$S {fmtNum(r.valorStock,0)}</div>
-                    <div style={{fontSize:10,color:'var(--text-muted)'}}>{fmtNum(r.cantidad,1)} {r.unidad}</div>
+                    <div style={{fontSize:13,fontWeight:500,color:'var(--tierra)'}}>{r.producto}</div>
+                    <div style={{fontSize:13,fontWeight:600,color:'#1F3A1B'}}>U$S {fmtNum(r.valorStock,0)}</div>
+                    <div style={{fontSize:12,color:'var(--text-muted)'}}>{fmtNum(r.cantidad,1)} {r.unidad}</div>
                   </div>
                 ))}
               </div>
@@ -1045,29 +1045,29 @@ export default function Almacen() {
               {stockRows.map(r=>{
                 const prod=productos.find(p=>p.id===r.producto_id)
                 return (
-                  <div key={r.key} style={{background:r.cantidad<=0?'#FEF3EF':'#FDFAF4',border:`1px solid ${r.cantidad<=0?'#F0997B':'#D8C9A8'}`,borderLeft:`3px solid ${r.cantidad<=0?'#F0997B':'#4A7C3F'}`,borderRadius:10,padding:'14px 16px'}}>
+                  <div key={r.key} style={{background:r.cantidad<=0?'#FEF3EF':'#FFFFFF',border:`1px solid ${r.cantidad<=0?'#F0997B':'#DAD5C3'}`,borderLeft:`3px solid ${r.cantidad<=0?'#F0997B':'#2F6B2A'}`,borderRadius:10,padding:'14px 16px'}}>
                     <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:8}}>
                       <div>
                         <div style={{fontSize:14,fontWeight:600,color:'var(--tierra)'}}>{r.producto}</div>
-                        {r.marca&&<div style={{fontSize:11,color:'var(--arcilla)'}}>{r.marca}</div>}
+                        {r.marca&&<div style={{fontSize:13,color:'var(--arcilla)'}}>{r.marca}</div>}
                       </div>
                       {prod?.eiq&&(
                         <div style={{textAlign:'right',background:'#E4F0F4',borderRadius:8,padding:'4px 8px'}}>
-                          <div style={{fontSize:9,color:'#2C5A6A',textTransform:'uppercase'}}>EIQ</div>
-                          <div style={{fontSize:14,fontWeight:700,color:'#2C5A6A'}}>{prod.eiq}</div>
+                          <div style={{fontSize:12,color:'#24586F',textTransform: 'none'}}>EIQ</div>
+                          <div style={{fontSize:14,fontWeight:700,color:'#24586F'}}>{prod.eiq}</div>
                         </div>
                       )}
                     </div>
                     <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-end'}}>
                       <div>
-                        <div style={{fontSize:24,fontWeight:700,color:r.cantidad<=0?'#993C1D':'#2E4F26'}}>
-                          {fmtNum(r.cantidad,1)} <span style={{fontSize:13,fontWeight:400,color:'var(--text-muted)'}}>{r.unidad}</span>
+                        <div style={{fontSize:24,fontWeight:700,color:r.cantidad<=0?'#A4471B':'#1F3A1B'}}>
+                          {fmtNum(r.cantidad,1)} <span style={{fontSize:14,fontWeight:400,color:'var(--text-muted)'}}>{r.unidad}</span>
                         </div>
-                        {r.cantidad<=0&&<div style={{fontSize:11,color:'#993C1D',fontWeight:600}}>⚠ Sin stock</div>}
+                        {r.cantidad<=0&&<div style={{fontSize:13,color:'#A4471B',fontWeight:600}}>⚠ Sin stock</div>}
                       </div>
                       <div style={{textAlign:'right'}}>
                         {r.precioUltimo && (
-                          <div style={{fontSize:10,color:'#4A7C3F',fontWeight:600}}>
+                          <div style={{fontSize:12,color:'#2F6B2A',fontWeight:600}}>
                             U$S {fmtNum(r.precioUltimo,2)}/{r.unidad}
                             <span style={{fontWeight:400,color:'var(--text-muted)'}}>
                               {r.precioEstimado ? ' (estimado)' : ' (\u00faltima compra)'}
@@ -1075,9 +1075,9 @@ export default function Almacen() {
                           </div>
                         )}
                         {r.precioMedio && r.precioMedio !== r.precioUltimo && (
-                          <div style={{fontSize:10,color:'var(--text-muted)'}}>U$S {fmtNum(r.precioMedio,2)}/{r.unidad} (promedio FIFO)</div>
+                          <div style={{fontSize:12,color:'var(--text-muted)'}}>U$S {fmtNum(r.precioMedio,2)}/{r.unidad} (promedio FIFO)</div>
                         )}
-                        {r.valorStock > 0 && <div style={{fontSize:13,fontWeight:600,color:'#2E4F26'}}>U$S {fmtNum(r.valorStock,0)}</div>}
+                        {r.valorStock > 0 && <div style={{fontSize:14,fontWeight:600,color:'#1F3A1B'}}>U$S {fmtNum(r.valorStock,0)}</div>}
                       </div>
                     </div>
                   </div>
@@ -1094,11 +1094,11 @@ export default function Almacen() {
           {loading?<div style={{padding:32,textAlign:'center'}}>Cargando...</div>
           :movsFiltrados.length===0?<div style={{padding:32,textAlign:'center',color:'var(--arcilla)'}}>Sin movimientos</div>
           :(
-            <table style={{width:'100%',borderCollapse:'collapse',fontSize:12}}>
+            <table style={{width:'100%',borderCollapse:'collapse',fontSize:13}}>
               <thead>
-                <tr style={{background:'#EDE0C8'}}>
+                <tr style={{background:'#E9E4D4'}}>
                   {['Fecha','Tipo','Producto · Marca','Cantidad','P. unitario','Total USD','Proveedor','Vínculo'].map(h=>(
-                    <th key={h} style={{padding:'8px 10px',textAlign:h==='Cantidad'||h==='P. unitario'||h==='Total USD'?'right':'left',fontSize:10,fontWeight:600,color:'#A08060',textTransform:'uppercase'}}>{h}</th>
+                    <th key={h} style={{padding:'8px 10px',textAlign:h==='Cantidad'||h==='P. unitario'||h==='Total USD'?'right':'left',fontSize:12,fontWeight:600,color:'#5E5A48',textTransform: 'none'}}>{h}</th>
                   ))}
                   {canEdit&&<th style={{width:60}}></th>}
                 </tr>
@@ -1123,32 +1123,32 @@ export default function Almacen() {
           <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:12,gap:12,flexWrap:'wrap'}}>
             <div>
               <div style={{fontWeight:600,color:'var(--tierra)',fontSize:14}}>Recuento físico de stock</div>
-              <div style={{fontSize:12,color:'var(--text-muted)'}}>Ingresá la cantidad real medida y elegí la acción a tomar.</div>
+              <div style={{fontSize:13,color:'var(--text-muted)'}}>Ingresá la cantidad real medida y elegí la acción a tomar.</div>
             </div>
             <div style={{display:'flex',gap:8,flexShrink:0}}>
               <button onClick={exportarRecuentoPDF}
-                style={{padding:'8px 16px',background:'transparent',color:'var(--tierra)',border:'1px solid #C8A96E',borderRadius:8,fontSize:13,cursor:'pointer',fontFamily:'inherit',fontWeight:600}}>
+                style={{padding:'8px 16px',background:'transparent',color:'var(--tierra)',border:'1px solid #E3B23C',borderRadius:8,fontSize:14,cursor:'pointer',fontFamily:'inherit',fontWeight:600}}>
                 📄 Exportar PDF
               </button>
               <button onClick={procesarRecuento} disabled={procesando||!Object.values(recuento).some(r=>r.accion==='ajuste'&&r.real!=='')}
-                style={{padding:'8px 18px',background:'var(--pasto)',color:'white',border:'none',borderRadius:8,fontSize:13,cursor:procesando?'default':'pointer',fontFamily:'inherit',fontWeight:600,opacity:procesando||!Object.values(recuento).some(r=>r.accion==='ajuste'&&r.real!=='')?0.55:1}}>
+                style={{padding:'8px 18px',background:'var(--pasto)',color:'white',border:'none',borderRadius:8,fontSize:14,cursor:procesando?'default':'pointer',fontFamily:'inherit',fontWeight:600,opacity:procesando||!Object.values(recuento).some(r=>r.accion==='ajuste'&&r.real!=='')?0.55:1}}>
                 {procesando?'Procesando...':'⚡ Aplicar ajustes'}
               </button>
             </div>
           </div>
           {stockRows.length===0
             ? <div style={{padding:24,textAlign:'center',color:'var(--arcilla)'}}>Sin productos para recontar.</div>
-            : <table style={{width:'100%',borderCollapse:'collapse',fontSize:12}}>
+            : <table style={{width:'100%',borderCollapse:'collapse',fontSize:13}}>
             <thead>
-              <tr style={{background:'#F5F0E8',borderBottom:'2px solid #D8C9A8'}}>
-                <th style={{padding:'8px 10px',textAlign:'left',fontWeight:600,color:'#6B3E22',textTransform:'uppercase',fontSize:10}}>Producto</th>
-                <th style={{padding:'8px 10px',textAlign:'left',fontWeight:600,color:'#6B3E22',textTransform:'uppercase',fontSize:10}}>Marca</th>
-                <th style={{padding:'8px 10px',textAlign:'right',fontWeight:600,color:'#6B3E22',textTransform:'uppercase',fontSize:10}}>Stock teórico</th>
-                <th style={{padding:'8px 10px',textAlign:'center',fontWeight:600,color:'#6B3E22',textTransform:'uppercase',fontSize:10}}>Unidad</th>
-                <th style={{padding:'8px 10px',textAlign:'right',fontWeight:600,color:'#2C5A6A',textTransform:'uppercase',fontSize:10}}>Stock real</th>
-                <th style={{padding:'8px 10px',textAlign:'right',fontWeight:600,color:'#6B3E22',textTransform:'uppercase',fontSize:10}}>Diferencia</th>
-                <th style={{padding:'8px 10px',textAlign:'center',fontWeight:600,color:'#6B3E22',textTransform:'uppercase',fontSize:10}}>Acción</th>
-                <th style={{padding:'8px 10px',textAlign:'center',fontWeight:600,color:'#6B3E22',textTransform:'uppercase',fontSize:10}}></th>
+              <tr style={{background:'#F6F4EC',borderBottom:'2px solid #DAD5C3'}}>
+                <th style={{padding:'8px 10px',textAlign:'left',fontWeight:600,color:'#6B3E22',textTransform: 'none',fontSize:12}}>Producto</th>
+                <th style={{padding:'8px 10px',textAlign:'left',fontWeight:600,color:'#6B3E22',textTransform: 'none',fontSize:12}}>Marca</th>
+                <th style={{padding:'8px 10px',textAlign:'right',fontWeight:600,color:'#6B3E22',textTransform: 'none',fontSize:12}}>Stock teórico</th>
+                <th style={{padding:'8px 10px',textAlign:'center',fontWeight:600,color:'#6B3E22',textTransform: 'none',fontSize:12}}>Unidad</th>
+                <th style={{padding:'8px 10px',textAlign:'right',fontWeight:600,color:'#24586F',textTransform: 'none',fontSize:12}}>Stock real</th>
+                <th style={{padding:'8px 10px',textAlign:'right',fontWeight:600,color:'#6B3E22',textTransform: 'none',fontSize:12}}>Diferencia</th>
+                <th style={{padding:'8px 10px',textAlign:'center',fontWeight:600,color:'#6B3E22',textTransform: 'none',fontSize:12}}>Acción</th>
+                <th style={{padding:'8px 10px',textAlign:'center',fontWeight:600,color:'#6B3E22',textTransform: 'none',fontSize:12}}></th>
               </tr>
             </thead>
             <tbody>
@@ -1157,11 +1157,11 @@ export default function Almacen() {
                 const realNum = r.real !== '' ? parseFloat(r.real) : null
                 const dif     = realNum !== null ? parseFloat((realNum - row.cantidad).toFixed(4)) : null
                 const estado  = procesados[row.key]
-                const difColor = dif === null ? '' : dif > 0 ? '#2E4F26' : dif < 0 ? '#993C1D' : '#4A7C3F'
+                const difColor = dif === null ? '' : dif > 0 ? '#1F3A1B' : dif < 0 ? '#A4471B' : '#2F6B2A'
                 return (
-                  <tr key={row.key} style={{borderBottom:'1px solid #EDE0C8',background:estado==='ok'?'#F0F7EE':estado==='error'?'#FEF0F0':i%2===0?'white':'#FDFAF4'}}>
+                  <tr key={row.key} style={{borderBottom:'1px solid #E9E4D4',background:estado==='ok'?'#F0F7EE':estado==='error'?'#FEF0F0':i%2===0?'white':'#FFFFFF'}}>
                     <td style={{padding:'7px 10px',fontWeight:500,color:'var(--tierra)'}}>{row.producto}</td>
-                    <td style={{padding:'7px 10px',color:'var(--arcilla)',fontSize:11}}>{row.marca||'—'}</td>
+                    <td style={{padding:'7px 10px',color:'var(--arcilla)',fontSize:13}}>{row.marca||'—'}</td>
                     <td style={{padding:'7px 10px',textAlign:'right',fontFamily:'monospace',fontWeight:600}}>
                       {fmtNum(row.cantidad,2)}
                     </td>
@@ -1171,7 +1171,7 @@ export default function Almacen() {
                         type="number" step="0.01" value={r.real}
                         onChange={e=>setReal(row.key, e.target.value)}
                         placeholder="—"
-                        style={{width:80,padding:'4px 6px',border:'1px solid #7A9EAD',borderRadius:5,fontSize:12,fontFamily:'monospace',textAlign:'right',background:realNum!==null?'white':'#F5F0E8'}}
+                        style={{width:80,padding:'4px 6px',border:'1px solid #3F86A5',borderRadius:5,fontSize:13,fontFamily:'monospace',textAlign:'right',background:realNum!==null?'white':'#F6F4EC'}}
                       />
                     </td>
                     <td style={{padding:'7px 10px',textAlign:'right',fontFamily:'monospace',fontWeight:600,color:difColor}}>
@@ -1179,13 +1179,13 @@ export default function Almacen() {
                     </td>
                     <td style={{padding:'7px 10px',textAlign:'center'}}>
                       {estado==='ok'
-                        ? <span style={{color:'#2E4F26',fontWeight:600}}>✓ Aplicado</span>
+                        ? <span style={{color:'#1F3A1B',fontWeight:600}}>✓ Aplicado</span>
                         : estado==='error'
-                          ? <span style={{color:'#993C1D'}}>✗ Error</span>
+                          ? <span style={{color:'#A4471B'}}>✗ Error</span>
                           : <select value={r.accion} onChange={e=>setAccion(row.key, e.target.value)}
-                              style={{padding:'3px 6px',border:'1px solid #D8C9A8',borderRadius:5,fontSize:11,fontFamily:'inherit',
-                                background:r.accion==='ajuste'?'#EBF4E8':r.accion==='revisar'?'#FFF9EE':'#F5F0E8',
-                                color:r.accion==='ajuste'?'#2E4F26':r.accion==='revisar'?'#6B3E22':'var(--text-muted)'}}>
+                              style={{padding:'3px 6px',border:'1px solid #DAD5C3',borderRadius:5,fontSize:13,fontFamily:'inherit',
+                                background:r.accion==='ajuste'?'#EBF4E8':r.accion==='revisar'?'#FDF8E6':'#F6F4EC',
+                                color:r.accion==='ajuste'?'#1F3A1B':r.accion==='revisar'?'#6B3E22':'var(--text-muted)'}}>
                               <option value="ignorar">Ignorar</option>
                               <option value="ajuste">Ajuste</option>
                               <option value="revisar">Revisar</option>
@@ -1202,7 +1202,7 @@ export default function Almacen() {
             </tbody>
           </table>}
           {Object.values(procesados).some(v=>v==='ok')&&(
-            <div style={{marginTop:12,padding:'8px 14px',background:'#EBF4E8',borderRadius:8,fontSize:12,color:'#2E4F26',fontWeight:500}}>
+            <div style={{marginTop:12,padding:'8px 14px',background:'#EBF4E8',borderRadius:8,fontSize:13,color:'#1F3A1B',fontWeight:500}}>
               ✓ {Object.values(procesados).filter(v=>v==='ok').length} ajuste(s) aplicados correctamente.
             </div>
           )}

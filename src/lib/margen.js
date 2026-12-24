@@ -58,7 +58,7 @@ function precioPropio({ grano, camp, contratos, viajes, supuestos, vendibles, te
   const pend = num(supuestoDe(supuestos, camp, grano, 'precio_pendiente'))
   const entregadas = suma(viajes.filter(v => norm(v.campanha) === camp && v.grano === grano), v => num(v.neto_romaneo) || num(v.kg_descargados) || num(v.neto)) / 1000
   const stock = pend ? Math.max(0, vendibles - (terminada ? entregadas : tCon)) : 0
-  return tCon + stock > 0 ? (usdCon + stock * pend) / (tCon + stock) : pend
+  return { precio: tCon + stock > 0 ? (usdCon + stock * pend) / (tCon + stock) : pend, sinVender: stock, precioSinVender: pend }
 }
 
 const ESTRUCTURA = { admin: 'Administración', mantenimiento: 'Mantenimiento', financiero: 'Financieros' }
@@ -102,6 +102,7 @@ export function calcularMargen({ camp, ciclos, matriz, categorias, generales, co
   const faltaGen = Math.max(0, presup('*', 'Generales') * haProd - suma(Object.values(genPorCat), v => v))
   if (faltaGen) genPorCat['Falta según presupuesto'] = faltaGen
 
+  const sinVender = []
   // Cada lote por separado; los cultivos y el total son sumas de lotes
   const lotes = cultivos.flatMap(cultivo => {
     const cs = ciclos.filter(c => c.cultivo === cultivo)
@@ -115,8 +116,10 @@ export function calcularMargen({ camp, ciclos, matriz, categorias, generales, co
       // Lo guardado como semilla para la campaña siguiente no se vende: no paga flete, secado ni comisión
       const semilla = g === cultivo ? num(supuestos.find(s => s.campanha === campanhaSiguiente(camp) && s.grano === g)?.semilla_propia_t) : 0
       const vendibles = Math.max(0, propias - semilla)
+      const p = precioPropio({ grano: g, camp, contratos, viajes, supuestos, vendibles, terminada })
+      if (terminada && p.sinVender > 0) sinVender.push({ grano: g, t: p.sinVender, precio: p.precioSinVender })
       porGrano[g] = {
-        precio: precioPropio({ grano: g, camp, contratos, viajes, supuestos, vendibles, terminada }),
+        precio: p.precio,
         vende: propias ? vendibles / propias : 0, s: c => num(supuestoDe(supuestos, camp, g, c)),
       }
     })
@@ -177,7 +180,7 @@ export function calcularMargen({ camp, ciclos, matriz, categorias, generales, co
   }
   const grupos = Object.fromEntries(cultivos.map(c => [c, lotes.filter(b => b.cultivo === c)]))
   return {
-    cultivos, granos, lotes: lotes.map(b => b.nombre),
+    cultivos, granos, sinVender, lotes: lotes.map(b => b.nombre),
     faltan: cultivos.filter(c => grupos[c].some(b => b.ingreso == null)),
     hayPresupuesto: presupuesto.some(p => p.campanha === camp && num(p.usd_ha) > 0),
     grupo: {

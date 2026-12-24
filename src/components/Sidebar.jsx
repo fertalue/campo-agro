@@ -3,15 +3,15 @@
 const NAV_ITEMS = [
   { section: 'Principal', items: [
     { id: 'inicio',   label: 'Inicio' },
-    { id: 'costos',   label: 'Costos' },
-    { id: 'ventas',   label: 'Ventas / Granos' },
-    { id: 'viajes',   label: 'Viajes al campo' },
+    { id: 'costos',   label: 'Costos y margen' },
+    { id: 'ventas',   label: 'Ventas' },
+    { id: 'viajes',   label: 'Viajes' },
   ]},
   { section: 'Producción', items: [
     { id: 'trabajos',     label: 'Trabajos' },
     { id: 'almacen',      label: 'Almacén' },
     { id: 'aplicaciones', label: 'Aplicaciones' },
-    { id: 'lluvias',      label: 'Precipitaciones' },
+    { id: 'lluvias',      label: 'Lluvias' },
     { id: 'maquinaria',   label: 'Maquinaria' },
   ]},
   { section: 'Sistema', items: [
@@ -41,19 +41,11 @@ export default function Sidebar({ current, onChange, collapsed }) {
   const initials = displayName.slice(0, 3)
 
   return (
-    <aside style={{ width: collapsed ? 56 : 200, background: 'var(--musgo)', display: 'flex', flexDirection: 'column', flexShrink: 0, transition: 'width 0.2s', height: '100%' }}>
+    <aside style={{ width: collapsed ? 62 : 212, background: 'var(--musgo)', display: 'flex', flexDirection: 'column', flexShrink: 0, transition: 'width 0.2s', height: '100%' }}>
       {/* Logo */}
       <div style={{ padding: collapsed ? '18px 0' : '18px 16px 14px', borderBottom: '1px solid rgba(255,255,255,0.08)', display: 'flex', alignItems: 'center', justifyContent: collapsed ? 'center' : 'flex-start', gap: 10 }}>
-        <div style={{ width: 28, height: 28, background: 'var(--pasto)', borderRadius: 7, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M8 2C8 2 5 5 5 8C5 9.7 6.3 11 8 11C9.7 11 11 9.7 11 8C11 5 8 2 8 2Z" fill="#9DC87A"/>
-            <path d="M8 11V13.5M6.5 13.5H9.5" stroke="#9DC87A" strokeWidth="1.2" strokeLinecap="round"/>
-          </svg>
-        </div>
-        {!collapsed && <div>
-          <div style={{ fontSize: 13, fontWeight: 600, color: '#E8D5A3', letterSpacing: '0.02em' }}>Campo</div>
-          <div style={{ fontSize: 10, color: 'rgba(232,213,163,0.45)', letterSpacing: '0.04em' }}>gestión agropecuaria</div>
-        </div>}
+        <img src="/favicon.svg" alt="" width="38" height="38" style={{ flexShrink: 0 }} />
+        {!collapsed && <div style={{ fontFamily: 'var(--titulo)', fontSize: 28, fontWeight: 600, lineHeight: 1, color: '#FFFFFF' }}>Campo</div>}
       </div>
 
       {/* Nav */}
@@ -62,16 +54,15 @@ export default function Sidebar({ current, onChange, collapsed }) {
           const visible = group.items.filter(i => puedeVer(i.id))
           if (!visible.length) return null
           return (
-            <div key={group.section}>
-              {!collapsed && <div style={{ fontSize: 9, fontWeight: 600, color: 'rgba(200,169,110,0.4)', letterSpacing: '0.08em', textTransform: 'uppercase', padding: '8px 10px 4px' }}>{group.section}</div>}
+            <div key={group.section} style={{ borderTop: group.section === 'Principal' ? 'none' : '1px solid #3B5735', padding: group.section === 'Principal' ? '0 0 8px' : '10px 0 8px' }}>
               {visible.map(item => (
                 <button key={item.id} onClick={() => onChange(item.id)} title={collapsed ? item.label : ''}
-                  style={{ display: 'flex', alignItems: 'center', gap: collapsed ? 0 : 10, justifyContent: collapsed ? 'center' : 'flex-start', padding: collapsed ? '9px 0' : '8px 10px', width: '100%', borderRadius: 8, background: current === item.id ? 'var(--pasto)' : 'transparent', color: current === item.id ? '#F5F0E4' : 'rgba(232,213,163,0.6)', border: 'none', cursor: 'pointer', fontSize: 12, fontFamily: 'inherit', transition: 'all 0.15s' }}>
+                  aria-current={current === item.id ? 'page' : undefined}
+                  style={{ display: 'flex', alignItems: 'center', gap: collapsed ? 0 : 11, justifyContent: collapsed ? 'center' : 'flex-start', padding: collapsed ? '10px 0' : '0 12px', minHeight: 40, width: '100%', borderRadius: 6, background: current === item.id ? 'var(--espiga)' : 'transparent', color: current === item.id ? '#1F3A1B' : '#DDE3CF', fontWeight: current === item.id ? 600 : 400, border: 'none', cursor: 'pointer', fontSize: 15, fontFamily: 'inherit' }}>
                   <span style={{ flexShrink: 0 }}>{ICONS[item.id]}</span>
                   {!collapsed && item.label}
                 </button>
               ))}
-              {!collapsed && <div style={{ height: 4 }} />}
             </div>
           )
         })}
@@ -80,11 +71,11 @@ export default function Sidebar({ current, onChange, collapsed }) {
       {/* User */}
       <div style={{ padding: '10px 8px', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: collapsed ? 0 : 8, justifyContent: collapsed ? 'center' : 'flex-start', padding: '7px 8px', borderRadius: 8 }}>
-          <div style={{ width: 26, height: 26, borderRadius: '50%', background: 'var(--pasto)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10, fontWeight: 600, color: '#F5F0E4', flexShrink: 0 }}>{initials}</div>
+          <div style={{ width: 26, height: 26, borderRadius: '50%', background: 'var(--pasto)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 600, color: '#F6F4EC', flexShrink: 0 }}>{initials}</div>
           {!collapsed && <>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: 12, color: 'rgba(232,213,163,0.7)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{displayName}</div>
-              {role === 'admin' && <div style={{ fontSize: 9, color: 'rgba(122,158,173,0.8)', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase' }}>admin</div>}
+              <div style={{ fontSize: 13, color: 'rgba(232,213,163,0.7)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{displayName}</div>
+              {role === 'admin' && <div style={{ fontSize: 12, color: 'rgba(122,158,173,0.8)', fontWeight: 600, letterSpacing: 0, textTransform: 'none' }}>admin</div>}
             </div>
             <button onClick={logout} title="Salir" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(232,213,163,0.4)', padding: 2 }}>
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"><path d="M10 8H3M6 5L3 8L6 11"/><path d="M7 3H13V13H7"/></svg>

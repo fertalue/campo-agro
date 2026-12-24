@@ -2,26 +2,9 @@ import { useState, useEffect, useMemo, Fragment } from 'react'
 import { supabase } from '../lib/supabase'
 import { idsEnTexto } from '../data/lotes'
 import MargenPorHa from './MargenPorHa'
+import { CATEGORIAS, DESTINOS, DIRECTOS, AGRO, CATEGORIAS_MARGEN, num, fmt, fFecha, cargarCostos, prepararCostos, costosDeCampanha } from '../lib/costosCultivo'
+import { campanhaDeFecha } from '../lib/campanha'
 
-// Categoría -> destino por defecto
-const CATEGORIAS = {
-  'Semilla': 'ciclo', 'Curasemilla / inoculante': 'ciclo', 'Fertilizante': 'ciclo',
-  'Preparación del suelo': 'ciclo', 'Siembra': 'ciclo', 'Pulverización': 'ciclo', 'Cosecha': 'ciclo',
-  'Herbicida': 'almacen', 'Insecticida': 'almacen', 'Fungicida': 'almacen', 'Coadyuvante': 'almacen', 'Biológico': 'almacen',
-  'Combustible': 'general', 'Asesoramiento': 'general', 'Análisis': 'general', 'Silobolsa': 'general',
-  'Maquinaria y repuestos': 'general', 'Otros generales': 'general',
-  'Financiero': 'fuera', 'Inversión': 'fuera', 'Administrativo': 'fuera', 'Mantenimiento': 'fuera',
-}
-const DESTINOS = {
-  ciclo: 'Lote / cultivo',
-  general: 'General de producción (por ha)',
-  almacen: 'Almacén (cuenta al aplicarse)',
-  fuera: 'Fuera del costo de producción',
-}
-// 'Semilla propia' no sale de una factura: son toneladas guardadas de la cosecha anterior, a precio de grano (Supuestos)
-const DIRECTOS = Object.keys(CATEGORIAS).filter(k => CATEGORIAS[k] === 'ciclo').flatMap(k => k === 'Semilla' ? [k, 'Semilla propia'] : [k])
-const AGRO = ['Herbicida', 'Insecticida', 'Fungicida', 'Coadyuvante', 'Biológico', 'Otros agroquímicos']
-const CATEGORIAS_MARGEN = [...DIRECTOS.filter(k => k !== 'Cosecha'), ...AGRO, 'Cosecha', 'Sin categoría']
 const ESTADO = {
   revisar: { txt: 'A revisar', cls: 'chip-amber' },
   propuesta: { txt: 'Propuesta', cls: 'chip-sky' },
@@ -29,34 +12,6 @@ const ESTADO = {
   sin: { txt: 'Sin clasificar', cls: 'chip-muted' },
 }
 const ORDEN_ESTADO = { revisar: 0, sin: 1, propuesta: 2, confirmada: 3 }
-
-const num = v => parseFloat(v) || 0
-const fmt = (n, d = 0) => n ? n.toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—'
-const fFecha = f => f ? f.split('-').reverse().join('/') : ''
-const normCamp = c => (c || '').replace('/', '-')
-// Las notas de crédito siempre restan, aunque se hayan cargado en positivo
-const usdDe = c => c.concepto === 'NC' ? -Math.abs(num(c.precio_total_sin_iva)) : num(c.precio_total_sin_iva)
-
-function tipoAgro(producto) {
-  const p = (producto || '').toUpperCase()
-  if (/TIAMETOX|CLORANTRAN|ABAMEC|LAMBDA|DELTAMET|LUFENUR|PROFENO/.test(p)) return 'Insecticida'
-  if (/AZOXI|CIPROCON|TEBUCON/.test(p)) return 'Fungicida'
-  if (/COADYUV|ACEITE|SULFATO DE AMONIO/.test(p)) return 'Coadyuvante'
-  if (/NITROBAC/.test(p)) return 'Biológico'
-  if (/2,4|GLIFO|CLETOD|PINOXAD|DICAMBA|ATRAZ|SULFENTR|DICLOSUL|FLUMIO|PIROXA|IMAZ|NICOSUL|METSULF|PARAQ|PICOL|BICICLO|SAFLU|TOPRAM/.test(p)) return 'Herbicida'
-  return 'Otros agroquímicos'
-}
-
-// Supabase devuelve hasta 1000 filas por consulta: se pide por páginas
-async function traerTodo(armar) {
-  const out = []
-  for (let desde = 0; ; desde += 1000) {
-    const { data, error } = await armar().range(desde, desde + 999)
-    if (error) throw error
-    out.push(...data)
-    if (data.length < 1000) return out
-  }
-}
 
 function EditorReparto({ ciclos, valor, onChange }) {
   const elegidos = ciclos.filter(c => valor[c.id] !== undefined)
@@ -76,22 +31,22 @@ function EditorReparto({ ciclos, valor, onChange }) {
         {ciclos.map(c => {
           const on = valor[c.id] !== undefined
           return (
-            <div key={c.id} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 10px', borderRadius: 6, border: `1px solid ${on ? '#4A7C3F' : '#D8C9A8'}`, background: on ? '#EBF4E8' : '#FDFAF4' }}>
-              <label style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 1, cursor: 'pointer', fontSize: 12 }}>
+            <div key={c.id} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 10px', borderRadius: 6, border: `1px solid ${on ? '#2F6B2A' : '#DAD5C3'}`, background: on ? '#EBF4E8' : '#FFFFFF' }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 1, cursor: 'pointer', fontSize: 13 }}>
                 <input type="checkbox" checked={on} onChange={() => alternar(c.id)} />
-                <span>{c.campanha} · {c.lote} · {c.cultivo} <span style={{ color: '#A08060' }}>({fmt(num(c.ha))} ha)</span></span>
+                <span>{c.campanha} · {c.lote} · {c.cultivo} <span style={{ color: '#5E5A48' }}>({fmt(num(c.ha))} ha)</span></span>
               </label>
               {on && <>
                 <input type="number" step="0.01" value={valor[c.id]} aria-label={`Porcentaje ${c.lote} ${c.cultivo}`}
                   onChange={e => onChange({ ...valor, [c.id]: e.target.value })}
-                  style={{ width: 74, padding: '3px 5px', border: '1px solid #D8C9A8', borderRadius: 5, fontSize: 12 }} />
-                <span style={{ fontSize: 11 }}>%</span>
+                  style={{ width: 74, padding: '3px 5px', border: '1px solid #DAD5C3', borderRadius: 5, fontSize: 13 }} />
+                <span style={{ fontSize: 13 }}>%</span>
               </>}
             </div>
           )
         })}
       </div>
-      <div style={{ fontSize: 11, marginTop: 6, color: Math.abs(suma - 100) <= 0.05 ? '#2E4F26' : '#A32D2D' }}>
+      <div style={{ fontSize: 13, marginTop: 6, color: Math.abs(suma - 100) <= 0.05 ? '#1F3A1B' : '#A32D2D' }}>
         Suma {suma.toFixed(2)}% · al tildar se reparte por hectárea
         {elegidos.length > 1 && <button type="button" className="btn btn-secondary btn-sm" style={{ marginLeft: 8 }} onClick={() => onChange(porHa(elegidos.map(c => c.id)))}>Volver a repartir por ha</button>}
       </div>
@@ -102,11 +57,11 @@ function EditorReparto({ ciclos, valor, onChange }) {
 const aLista = reparto => Object.entries(reparto).filter(([, p]) => num(p) > 0).map(([ciclo_id, pct]) => ({ ciclo_id, pct: num(pct) }))
 const sumaOk = reparto => Math.abs(aLista(reparto).reduce((a, r) => a + r.pct, 0) - 100) <= 0.05
 
-export default function CostosPorCultivo({ canEdit }) {
+export default function CostosPorCultivo({ canEdit, campInicial, vistaInicial }) {
   const [d, setD] = useState(null)
   const [error, setError] = useState('')
-  const [camp, setCamp] = useState('25-26')
-  const [vista, setVista] = useState('margen')
+  const [camp, setCamp] = useState(campInicial || campanhaDeFecha(new Date().toLocaleDateString('sv-SE')))
+  const [vista, setVista] = useState(vistaInicial || 'margen')
   const [porHa, setPorHa] = useState(true)
   const [filtro, setFiltro] = useState('pendientes')
   const [busca, setBusca] = useState('')
@@ -115,16 +70,7 @@ export default function CostosPorCultivo({ canEdit }) {
 
   async function cargar() {
     try {
-      const [costos, ciclos, asig, reparto, ordenes, movs, supuestos] = await Promise.all([
-        traerTodo(() => supabase.from('costos').select('id,fecha,campanha,concepto,producto_servicio,proveedor,factura_nombre,factura_numero,cantidad,unidad,precio_total_sin_iva,comentarios').eq('centro_costos', 'Producción').order('fecha').order('id')),
-        traerTodo(() => supabase.from('ciclos').select('*').order('campanha', { ascending: false }).order('orden').order('id')),
-        traerTodo(() => supabase.from('costos_asignacion').select('*').order('costo_id')),
-        traerTodo(() => supabase.from('asignacion_ciclos').select('*').order('id')),
-        traerTodo(() => supabase.from('ordenes_agroquimicos').select('id,fecha,lote,superficie_ha,tipo_aplicacion,cultivo_actual,catalogo_lotes,descontado_almacen').order('fecha').order('id')),
-        traerTodo(() => supabase.from('almacen_movimientos').select('id,aplicacion_id,producto,marca,cantidad,unidad,precio_total').eq('tipo', 'salida_aplicacion').order('id')),
-        traerTodo(() => supabase.from('margen_supuestos').select('campanha,grano,semilla_propia_t,semilla_propia_usd_t').order('campanha').order('grano')),
-      ])
-      setD({ costos, ciclos, asig, reparto, ordenes, movs, supuestos })
+      setD(await cargarCostos())
       setError('')
     } catch (e) {
       setError('No se pudieron cargar los datos: ' + (e.message || e))
@@ -134,52 +80,14 @@ export default function CostosPorCultivo({ canEdit }) {
 
   const m = useMemo(() => {
     if (!d) return null
-    const cicloPor = Object.fromEntries(d.ciclos.map(c => [c.id, c]))
-    const asigPor = Object.fromEntries(d.asig.map(a => [a.costo_id, a]))
-    const repCosto = {}, repOrden = {}
-    d.reparto.forEach(r => {
-      const [mapa, k] = r.costo_id ? [repCosto, r.costo_id] : [repOrden, r.orden_id]
-      ;(mapa[k] = mapa[k] || []).push(r)
-    })
-    const movPor = {}
-    d.movs.forEach(x => { if (x.aplicacion_id) (movPor[x.aplicacion_id] = movPor[x.aplicacion_id] || []).push(x) })
-    const costos = d.costos.map(c => {
-      const a = asigPor[c.id]
-      return { ...c, usd: usdDe(c), a, rep: repCosto[c.id] || [], estado: a ? a.estado : 'sin', camp: normCamp(a?.campanha || c.campanha) }
-    })
-    const ordenes = d.ordenes.map(o => {
-      const movs = movPor[o.id] || []
-      return { ...o, movs, rep: repOrden[o.id] || [], usd: movs.reduce((s, x) => s + num(x.precio_total), 0), sinPrecio: movs.filter(x => !num(x.precio_total)) }
-    })
-    return { cicloPor, costos, ordenes }
+    return prepararCostos(d)
   }, [d])
 
   if (error && !d) return <div className="c-panel" style={{ color: '#A32D2D' }}>{error} <button className="btn btn-secondary btn-sm" onClick={cargar}>Reintentar</button></div>
   if (!m) return <div className="c-panel">Cargando...</div>
 
   const campanhas = [...new Set(d.ciclos.map(c => c.campanha))].sort().reverse()
-  const ciclos = d.ciclos.filter(c => c.campanha === camp)
-  const esDeCamp = rep => rep.some(r => m.cicloPor[r.ciclo_id]?.campanha === camp)
-  const costosCamp = m.costos.filter(c => c.a?.destino === 'ciclo' && c.rep.length ? esDeCamp(c.rep) : c.camp === camp)
-  // Una orden sin asignar cuenta solo si es posterior a la primera del ciclo (las previas son de campañas sin ciclos)
-  const inicioCamp = m.ordenes.find(o => esDeCamp(o.rep))?.fecha || ''
-  const ordenesCamp = m.ordenes.filter(o => o.rep.length ? esDeCamp(o.rep) : o.catalogo_lotes === camp && o.fecha >= inicioCamp)
-
-  // ---- Matriz categoría x ciclo
-  const matriz = {}
-  const sumar = (cat, ciclo, usd) => { matriz[cat] = matriz[cat] || {}; matriz[cat][ciclo] = (matriz[cat][ciclo] || 0) + usd }
-  costosCamp.forEach(c => { if (c.a?.destino === 'ciclo') c.rep.forEach(r => sumar(c.a.categoria || 'Sin categoría', r.ciclo_id, c.usd * num(r.pct) / 100)) })
-  ordenesCamp.forEach(o => o.rep.forEach(r => o.movs.forEach(x => sumar(tipoAgro(x.producto), r.ciclo_id, num(x.precio_total) * num(r.pct) / 100))))
-  ciclos.forEach(c => {
-    const s = d.supuestos.find(x => x.campanha === camp && x.grano === c.cultivo)
-    const usd = num(s?.semilla_propia_t) * num(s?.semilla_propia_usd_t)
-    const haCultivo = ciclos.filter(x => x.cultivo === c.cultivo).reduce((a, x) => a + num(x.ha), 0)
-    if (usd && haCultivo) sumar('Semilla propia', c.id, usd * num(c.ha) / haCultivo)
-  })
-  const generales = costosCamp.filter(c => c.a?.destino === 'general')
-  const totGeneral = generales.reduce((s, c) => s + c.usd, 0)
-  const haProd = ciclos.reduce((s, c) => s + num(c.ha) * num(c.factor_general), 0)
-  ciclos.forEach(c => sumar('Generales', c.id, haProd ? totGeneral * num(c.ha) * num(c.factor_general) / haProd : 0))
+  const { ciclos, costosCamp, ordenesCamp, matriz, generales } = costosDeCampanha(d, m, camp)
 
   const filaTot = cats => Object.fromEntries(ciclos.map(c => [c.id, cats.reduce((s, k) => s + (matriz[k]?.[c.id] || 0), 0)]))
   const directos = [...DIRECTOS, 'Sin categoría'].filter(k => matriz[k])
@@ -269,10 +177,10 @@ export default function CostosPorCultivo({ canEdit }) {
   const propuestasVisibles = lista.filter(c => c.estado === 'propuesta').map(c => c.id)
   const ciclosEdit = [...d.ciclos].sort((a, b) => (b.campanha === camp) - (a.campanha === camp))
   const thR = { textAlign: 'right' }
-  const sel = { padding: '6px 8px', border: '1px solid #D8C9A8', borderRadius: 6, fontSize: 12, background: '#FDFAF4', color: '#3B2E1E', fontFamily: 'inherit', textTransform: 'none', letterSpacing: 'normal' }
+  const sel = { padding: '6px 8px', border: '1px solid #DAD5C3', borderRadius: 6, fontSize: 13, background: '#FFFFFF', color: '#26251C', fontFamily: 'inherit', textTransform: 'none', letterSpacing: 'normal' }
 
   const Fila = ({ titulo, fila, fuerte, sub }) => (
-    <tr style={fuerte ? { background: '#EDE0C8', fontWeight: 600 } : undefined}>
+    <tr style={fuerte ? { background: '#E9E4D4', fontWeight: 600 } : undefined}>
       <td style={sub ? { paddingLeft: 22 } : undefined}>{titulo}</td>
       {ciclos.map(c => <td key={c.id} style={thR}>{celda(fila, c)}</td>)}
       <td style={{ ...thR, fontWeight: 600 }}>{celdaTot(fila)}</td>
@@ -292,11 +200,11 @@ export default function CostosPorCultivo({ canEdit }) {
       </div>
       {error && <div className="c-panel" style={{ color: '#A32D2D' }}>{error}</div>}
 
-      {vista === 'margen' && <MargenPorHa camp={camp} ciclos={ciclos} matriz={matriz} categorias={CATEGORIAS_MARGEN} generales={generales} canEdit={canEdit} onGuardado={cargar} />}
+      {vista === 'margen' && <MargenPorHa camp={camp} ciclos={ciclos} matriz={matriz} categorias={CATEGORIAS_MARGEN} generales={generales} canEdit={canEdit} onGuardado={cargar} sinConfirmar={costosCamp.filter(c => c.estado !== 'confirmada').length} onRevisar={() => { setFiltro('pendientes'); setVista('costos') }} />}
 
       {(vista === 'resumen' || vista === 'margen') && <>
         {(movsSinPrecio > 0 || ordSinCiclo > 0 || cuenta('sin') > 0 || cuenta('revisar') > 0) && (
-          <div className="c-panel" style={{ background: '#F5EDD8', borderColor: '#C8A96E', fontSize: 12, color: '#6B3E22' }}>
+          <div className="c-panel" style={{ background: '#FBEFC6', borderColor: '#E3B23C', fontSize: 13, color: '#6B3E22' }}>
             <b>Costo todavía incompleto:</b>
             <ul style={{ margin: '4px 0 0 18px' }}>
               {movsSinPrecio > 0 && <li>{movsSinPrecio} de {movsCamp.length} productos aplicados no tienen precio y suman 0</li>}
@@ -332,7 +240,7 @@ export default function CostosPorCultivo({ canEdit }) {
             </tbody>
           </table>
         </div>
-        <div style={{ fontSize: 11, color: '#A08060', lineHeight: 1.7 }}>
+        <div style={{ fontSize: 13, color: '#5E5A48', lineHeight: 1.7 }}>
           Agroquímicos comprados en facturas {camp}: USD {fmt(compradoAgro)} (informativo: el costo sale de lo descontado en Aplicaciones).<br />
           Cargado en Producción pero fuera del costo (intereses, inversiones, otros): USD {fmt(fuera)}.<br />
           No incluye comercialización, administrativos, mantenimiento, inversiones ni alquiler.
@@ -361,7 +269,7 @@ export default function CostosPorCultivo({ canEdit }) {
           <table className="c-tbl">
             <thead><tr><th>Fecha</th><th>Producto / servicio</th><th>A nombre</th><th style={thR}>USD s/IVA</th><th>Categoría</th><th>Destino</th><th>Estado</th><th></th></tr></thead>
             <tbody>
-              {lista.length === 0 && <tr><td colSpan={8} style={{ textAlign: 'center', color: '#A08060' }}>No hay facturas en esta lista</td></tr>}
+              {lista.length === 0 && <tr><td colSpan={8} style={{ textAlign: 'center', color: '#5E5A48' }}>No hay facturas en esta lista</td></tr>}
               {lista.map(c => {
                 const abierto = edit?.tipo === 'costo' && edit.id === c.id
                 const otra = abierto ? mitad(c) : null
@@ -372,8 +280,8 @@ export default function CostosPorCultivo({ canEdit }) {
                       <td style={{ whiteSpace: 'nowrap' }}>{fFecha(c.fecha)}</td>
                       <td>
                         {c.concepto && c.concepto !== 'Compra' ? c.concepto + ' · ' : ''}{c.producto_servicio || '(sin nombre)'}
-                        <div style={{ fontSize: 10, color: '#A08060' }}>{c.proveedor}</div>
-                        {c.a?.nota && <div style={{ fontSize: 11, color: '#6B3E22' }}>{c.a.nota}</div>}
+                        <div style={{ fontSize: 12, color: '#5E5A48' }}>{c.proveedor}</div>
+                        {c.a?.nota && <div style={{ fontSize: 13, color: '#6B3E22' }}>{c.a.nota}</div>}
                       </td>
                       <td>{c.factura_nombre}</td>
                       <td style={thR}>{fmt(c.usd)}</td>
@@ -386,7 +294,7 @@ export default function CostosPorCultivo({ canEdit }) {
                       </td>
                     </tr>
                     {abierto && (
-                      <tr><td colSpan={8} style={{ background: '#F5F0E4' }}>
+                      <tr><td colSpan={8} style={{ background: '#F6F4EC' }}>
                         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 10 }}>
                           <label className="c-fl">Categoría<br />
                             <select style={sel} value={edit.categoria} onChange={e => setEdit(p => ({ ...p, categoria: e.target.value, destino: CATEGORIAS[e.target.value] || p.destino }))}>
@@ -410,7 +318,7 @@ export default function CostosPorCultivo({ canEdit }) {
                         </div>
                         {edit.destino === 'ciclo' && <EditorReparto ciclos={ciclosEdit} valor={edit.reparto} onChange={reparto => setEdit(p => ({ ...p, reparto }))} />}
                         {otra && (
-                          <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12, marginTop: 10 }}>
+                          <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 13, marginTop: 10 }}>
                             <input type="checkbox" checked={edit.mitad} onChange={e => setEdit(p => ({ ...p, mitad: e.target.checked }))} />
                             Aplicar también a la factura de {otra.factura_nombre} (misma fecha y producto, USD {fmt(otra.usd)})
                           </label>
@@ -439,16 +347,16 @@ export default function CostosPorCultivo({ canEdit }) {
                   <Fragment key={o.id}>
                     <tr>
                       <td style={{ whiteSpace: 'nowrap' }}>{fFecha(o.fecha)}</td>
-                      <td>{o.lote}<div style={{ fontSize: 10, color: '#A08060' }}>{o.cultivo_actual}</div></td>
+                      <td>{o.lote}<div style={{ fontSize: 12, color: '#5E5A48' }}>{o.cultivo_actual}</div></td>
                       <td>{o.tipo_aplicacion}</td>
                       <td style={thR}>{fmt(num(o.superficie_ha))}</td>
                       <td style={thR}>{o.descontado_almacen ? fmt(o.usd) : 'sin descontar'}</td>
-                      <td style={{ fontSize: 11, color: o.sinPrecio.length ? '#6B3E22' : '#A08060', maxWidth: 260 }}>{o.sinPrecio.length ? o.sinPrecio.map(x => x.producto).join(', ') : '—'}</td>
+                      <td style={{ fontSize: 13, color: o.sinPrecio.length ? '#6B3E22' : '#5E5A48', maxWidth: 260 }}>{o.sinPrecio.length ? o.sinPrecio.map(x => x.producto).join(', ') : '—'}</td>
                       <td>{o.rep.length ? repTxt(o.rep) : <span className="cc chip-amber">Sin asignar</span>}</td>
                       <td>{canEdit && <button className="btn btn-secondary btn-sm" disabled={guardando} onClick={() => abierto ? setEdit(null) : abrirOrden(o)}>{abierto ? 'Cerrar' : 'Editar'}</button>}</td>
                     </tr>
                     {abierto && (
-                      <tr><td colSpan={8} style={{ background: '#F5F0E4' }}>
+                      <tr><td colSpan={8} style={{ background: '#F6F4EC' }}>
                         <EditorReparto ciclos={ciclosEdit} valor={edit.reparto} onChange={reparto => setEdit(p => ({ ...p, reparto }))} />
                         <div style={{ marginTop: 10 }}>
                           <button className="btn btn-primary btn-sm" disabled={!sumaOk(edit.reparto) || guardando} onClick={() => guardarOrden(o)}>{guardando ? 'Guardando...' : 'Guardar'}</button>

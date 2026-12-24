@@ -19,9 +19,9 @@ const COMPRADORES = ['FYO Acopio S.A.','Tecnocampo','Oro verde','conci srl','Mon
 cargarMaestro('comprador', COMPRADORES)
 
 const ALQUILER_PCT = 0.27
-const PROD_COLORS   = { 'Soja':'#4A7C3F','Maíz':'#C8A96E','Trigo':'#A0714F','Girasol':'#EF9F27','Sorgo':'#7A9EAD','Soja semilla':'#6A9E58' }
+const PROD_COLORS   = { 'Soja':'#3F7A34', 'Maíz':'#E98A2E', 'Trigo':'#E3B23C', 'Girasol':'#EF9F27','Sorgo':'#3F86A5','Soja semilla':'#8CC270' }
 const COMPRADORES_CT = COMPRADORES  // unificado: mismo maestro 'comprador'
-const GRANO_COLOR = { 'Maíz':'#C8A96E', 'Soja':'#4A7C3F', 'Soja semilla':'#9DC87A', 'Trigo':'#A0714F', 'Girasol':'#EF9F27' }
+const GRANO_COLOR = { 'Maíz':'#E98A2E',  'Soja':'#3F7A34',  'Soja semilla':'#8CC270', 'Trigo':'#E3B23C',  'Girasol':'#EF9F27' }
 const TIPO_CHIP   = { 'Venta':'chip-green', 'Alquiler':'chip-amber', 'Prestamo':'chip-sky', 'Cosecha':'chip-muted' }
 
 function fmtTn(n) { if (!n) return '—'; return (n/1000).toLocaleString('es-AR',{minimumFractionDigits:1,maximumFractionDigits:1}) + ' tn' }
@@ -37,27 +37,27 @@ function ctMontoUSD(ct) {
 }
 
 const CSS = `
-.vt-tabs{display:flex;gap:4px;margin-bottom:16px;border-bottom:1px solid #D8C9A8;}
-.vt-tab{padding:8px 16px;font-size:12px;cursor:pointer;border-radius:8px 8px 0 0;color:#A08060;border:1px solid transparent;border-bottom:none;transition:all .15s;margin-bottom:-1px;background:transparent;font-family:inherit;}
-.vt-tab.on{background:#FDFAF4;border-color:#D8C9A8;color:#3B2E1E;font-weight:500;}
-.vt-stat{background:#FDFAF4;border:1px solid #D8C9A8;border-radius:10px;padding:12px 14px;}
-.vt-sl{font-size:10px;color:#A08060;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px;}
-.vt-sv{font-size:18px;font-weight:600;color:#3B2E1E;line-height:1;}
-.vt-ss{font-size:11px;color:#A08060;margin-top:4px;}
-.vt-bar{height:3px;background:#E8D5A3;border-radius:2px;margin-top:8px;}
+.vt-tabs{display:flex;gap:4px;margin-bottom:16px;border-bottom:1px solid #DAD5C3;}
+.vt-tab{padding:8px 16px;font-size:13px;cursor:pointer;border-radius:8px 8px 0 0;color:#5E5A48;border:1px solid transparent;border-bottom:none;transition:all .15s;margin-bottom:-1px;background:transparent;font-family:inherit;}
+.vt-tab.on{background:#FFFFFF;border-color:#DAD5C3;color:#26251C;font-weight:500;}
+.vt-stat{background:#FFFFFF;border:1px solid #DAD5C3;border-radius:10px;padding:12px 14px;}
+.vt-sl{font-size:12px;color:#5E5A48;font-weight:500;letter-spacing:0;text-transform:none;margin-bottom:5px;}
+.vt-sv{font-size:18px;font-weight:600;color:#26251C;line-height:1;}
+.vt-ss{font-size:13px;color:#5E5A48;margin-top:4px;}
+.vt-bar{height:3px;background:#EAE5D5;border-radius:2px;margin-top:8px;}
 .vt-fill{height:3px;border-radius:2px;}
-.vt-tbl{width:100%;border-collapse:collapse;font-size:12px;}
-.vt-tbl th{text-align:left;padding:7px 10px;font-size:10px;font-weight:600;color:#A08060;letter-spacing:.05em;text-transform:uppercase;border-bottom:1px solid #D8C9A8;white-space:nowrap;}
-.vt-tbl td{padding:8px 10px;border-bottom:1px solid #EDE0C8;color:#3B2E1E;vertical-align:middle;white-space:nowrap;}
+.vt-tbl{width:100%;border-collapse:collapse;font-size:13px;}
+.vt-tbl th{text-align:left;padding:7px 10px;font-size:12px;font-weight:600;color:#5E5A48;letter-spacing:0;text-transform:none;border-bottom:1px solid #DAD5C3;white-space:nowrap;}
+.vt-tbl td{padding:8px 10px;border-bottom:1px solid #E9E4D4;color:#26251C;vertical-align:middle;white-space:nowrap;}
 .vt-tbl tr:last-child td{border-bottom:none;}
-.vt-tbl tr:hover td{background:#FDFAF0;}
-.cc{display:inline-flex;align-items:center;padding:2px 7px;border-radius:20px;font-size:10px;font-weight:500;}
-.chip-green{background:#EBF4E8;color:#2E4F26;}
-.chip-amber{background:#F5EDD8;color:#6B3E22;}
-.chip-sky{background:#E4F0F4;color:#2C5A6A;}
-.chip-muted{background:#EFECE4;color:#7A6040;}
-.chip-red{background:#FCEBEB;color:#993C1D;}
-.vt-prog-wrap{background:#E8D5A3;border-radius:6px;height:12px;overflow:hidden;flex:1;}
+.vt-tbl tr:hover td{background:#F9F7F0;}
+.cc{display:inline-flex;align-items:center;padding:2px 7px;border-radius:20px;font-size:12px;font-weight:500;}
+.chip-green{background:#EBF4E8;color:#1F3A1B;}
+.chip-amber{background:#FBEFC6;color:#6B3E22;}
+.chip-sky{background:#E4F0F4;color:#24586F;}
+.chip-muted{background:#EFECE4;color:#5E5A48;}
+.chip-red{background:#FCEBEB;color:#A4471B;}
+.vt-prog-wrap{background:#EAE5D5;border-radius:6px;height:12px;overflow:hidden;flex:1;}
 .vt-prog-fill{height:12px;border-radius:6px;transition:width .5s;}
 `
 
@@ -115,13 +115,13 @@ function EditRowViaje({ viaje, onSave, onDelete, onCancel, puedeEliminar, deBala
     setDeleting(false)
   }
 
-  const si  = { padding:'4px 6px', border:'1px solid #D8C9A8', borderRadius:5, fontSize:11, fontFamily:'inherit', width:'100%', background:'#FDFAF4' }
+  const si  = { padding:'4px 6px', border:'1px solid #DAD5C3', borderRadius:5, fontSize:13, fontFamily:'inherit', width:'100%', background:'#FFFFFF' }
   const ro  = { ...si, background:'#EEF2F5', color:'var(--lluvia)', fontWeight:600, cursor:'default' }
   const num = (k) => <input type="number" value={form[k]} onChange={e=>f(k,e.target.value)} style={si} />
   const txt = (k, list) => <input value={form[k]} onChange={e=>f(k,e.target.value)} style={si} list={list} />
 
   return (
-    <tr style={{ background:'#FFF9EE' }}>
+    <tr style={{ background:'#FDF8E6' }}>
       {/* Fecha */}
       <td><input type="date" value={form.fecha} onChange={e=>f('fecha',e.target.value)} style={si} /></td>
       {/* Campaña */}
@@ -158,7 +158,7 @@ function EditRowViaje({ viaje, onSave, onDelete, onCancel, puedeEliminar, deBala
       {/* Kg desc. */}
       <td>{num('kg_descargados')}</td>
       {/* Dif. — calculada */}
-      <td><input readOnly value={difCalc ? (difCalc>0?'+':'')+Math.round(difCalc).toLocaleString('es-AR') : '—'} style={{...ro, color: difCalc < 0 ? '#993C1D' : 'var(--musgo)'}} /></td>
+      <td><input readOnly value={difCalc ? (difCalc>0?'+':'')+Math.round(difCalc).toLocaleString('es-AR') : '—'} style={{...ro, color: difCalc < 0 ? '#A4471B' : 'var(--musgo)'}} /></td>
       {/* Mermas */}
       <td>{num('merma_vol')}</td>
       <td>{num('merma_h')}</td>
@@ -173,24 +173,24 @@ function EditRowViaje({ viaje, onSave, onDelete, onCancel, puedeEliminar, deBala
       <td>
         <div style={{ display:'flex', gap:4, flexWrap:'wrap', minWidth:120 }}>
           <button onClick={save} disabled={saving}
-            style={{ background:'var(--pasto)', color:'white', border:'none', borderRadius:5, padding:'4px 8px', fontSize:11, cursor:'pointer', whiteSpace:'nowrap' }}>
+            style={{ background:'var(--pasto)', color:'white', border:'none', borderRadius:5, padding:'4px 8px', fontSize:13, cursor:'pointer', whiteSpace:'nowrap' }}>
             {saving ? '...' : '✓ OK'}
           </button>
           <button onClick={onCancel}
-            style={{ background:'transparent', border:'1px solid var(--border)', borderRadius:5, padding:'4px 8px', fontSize:11, cursor:'pointer' }}>✕</button>
+            style={{ background:'transparent', border:'1px solid var(--border)', borderRadius:5, padding:'4px 8px', fontSize:13, cursor:'pointer' }}>✕</button>
           {puedeEliminar && !confirmDel && (
             <button onClick={() => setConfirmDel(true)}
-              style={{ background:'#FAECE7', border:'1px solid #F0997B', borderRadius:5, padding:'4px 8px', fontSize:11, cursor:'pointer', color:'#993C1D' }}>🗑</button>
+              style={{ background:'#FAECE7', border:'1px solid #F0997B', borderRadius:5, padding:'4px 8px', fontSize:13, cursor:'pointer', color:'#A4471B' }}>🗑</button>
           )}
           {puedeEliminar && confirmDel && (
             <div style={{ display:'flex', gap:4, alignItems:'center' }}>
-              <span style={{ fontSize:10, color:'#993C1D', whiteSpace:'nowrap' }}>¿Eliminar?</span>
+              <span style={{ fontSize:12, color:'#A4471B', whiteSpace:'nowrap' }}>¿Eliminar?</span>
               <button onClick={doDelete} disabled={deleting}
-                style={{ background:'#993C1D', color:'white', border:'none', borderRadius:5, padding:'4px 8px', fontSize:11, cursor:'pointer' }}>
+                style={{ background:'#A4471B', color:'white', border:'none', borderRadius:5, padding:'4px 8px', fontSize:13, cursor:'pointer' }}>
                 {deleting ? '...' : 'Sí'}
               </button>
               <button onClick={() => setConfirmDel(false)}
-                style={{ background:'transparent', border:'1px solid var(--border)', borderRadius:5, padding:'4px 6px', fontSize:11, cursor:'pointer' }}>No</button>
+                style={{ background:'transparent', border:'1px solid var(--border)', borderRadius:5, padding:'4px 6px', fontSize:13, cursor:'pointer' }}>No</button>
             </div>
           )}
         </div>
@@ -316,13 +316,13 @@ function FormViaje({ onSave, onCancel }) {
   )
 
   return (
-    <div className="card mb-3" style={{ background:'#F9F6EE', borderColor:'var(--paja)' }}>
+    <div className="card mb-3" style={{ background:'#F9F7F0', borderColor:'var(--paja)' }}>
       <h3 style={{ marginBottom:16 }}>Nuevo viaje</h3>
 
       {/* Upload carta de porte con IA */}
       <div style={{ marginBottom:14 }}>
         <div onClick={() => fileRef.current.click()}
-          style={{ border:`1.5px dashed ${archivo ? 'var(--pasto)' : 'var(--border)'}`, borderRadius:8, padding:'12px 16px', textAlign:'center', cursor:'pointer', background: archivo ? 'var(--verde-light)' : 'transparent', fontSize:12, color: archivo ? 'var(--musgo)' : 'var(--text-muted)' }}>
+          style={{ border:`1.5px dashed ${archivo ? 'var(--pasto)' : 'var(--border)'}`, borderRadius:8, padding:'12px 16px', textAlign:'center', cursor:'pointer', background: archivo ? 'var(--verde-light)' : 'transparent', fontSize:13, color: archivo ? 'var(--musgo)' : 'var(--text-muted)' }}>
           {archivo ? `✓ ${archivo.name}` : '📄 Subir Carta de Porte (PDF o imagen) — autocompletar con IA'}
         </div>
         <input ref={fileRef} type="file" accept="image/*,application/pdf" style={{ display:'none' }}
@@ -330,10 +330,10 @@ function FormViaje({ onSave, onCancel }) {
         {archivo && (
           <div style={{ display:'flex', alignItems:'center', gap:10, marginTop:8 }}>
             <button type="button" onClick={leerCartaDePorte} disabled={leyendoIA}
-              style={{ padding:'8px 16px', borderRadius:7, fontSize:13, cursor: leyendoIA ? 'wait' : 'pointer', border:'1px solid', fontFamily:'inherit', background: leyendoIA ? '#F5F0E4' : 'var(--pasto)', color: leyendoIA ? 'var(--arcilla)' : '#F5F0E4', borderColor: leyendoIA ? 'var(--border)' : 'var(--pasto)', fontWeight:500, transition:'all .2s' }}>
+              style={{ padding:'8px 16px', borderRadius:7, fontSize:14, cursor: leyendoIA ? 'wait' : 'pointer', border:'1px solid', fontFamily:'inherit', background: leyendoIA ? '#F6F4EC' : 'var(--pasto)', color: leyendoIA ? 'var(--arcilla)' : '#F6F4EC', borderColor: leyendoIA ? 'var(--border)' : 'var(--pasto)', fontWeight:500, transition:'all .2s' }}>
               {leyendoIA ? '⏳ Analizando...' : '✨ Analizar con IA'}
             </button>
-            {iaMsg && <span style={{ fontSize:12, color: iaMsg.startsWith('✓') ? 'var(--musgo)' : iaMsg.startsWith('Error') ? '#993C1D' : 'var(--arcilla)' }}>{iaMsg}</span>}
+            {iaMsg && <span style={{ fontSize:13, color: iaMsg.startsWith('✓') ? 'var(--musgo)' : iaMsg.startsWith('Error') ? '#A4471B' : 'var(--arcilla)' }}>{iaMsg}</span>}
           </div>
         )}
       </div>
@@ -370,8 +370,8 @@ function FormViaje({ onSave, onCancel }) {
         <div className="field"><label className="label">Transporte / Chofer</label>{inp('transporte')}</div>
 
         {/* Pesaje de balanza */}
-        <div style={{ background:'#EAF2F8', border:'1px solid #7A9EAD', borderRadius:8, padding:'12px 14px' }}>
-          <div style={{ fontSize:11, fontWeight:500, color:'#2C5A6A', letterSpacing:'0.05em', textTransform:'uppercase', marginBottom:8 }}>Pesaje de balanza (opcional)</div>
+        <div style={{ background:'#EAF2F8', border:'1px solid #3F86A5', borderRadius:8, padding:'12px 14px' }}>
+          <div style={{ fontSize:13, fontWeight:500, color:'#24586F', letterSpacing: 0, textTransform: 'none', marginBottom:8 }}>Pesaje de balanza (opcional)</div>
           <select className="select" value={pesajeId}
             onChange={e => e.target.value ? vincularPesaje(e.target.value) : setPesajeId('')} style={{ width:'100%' }}>
             <option value="">— Sin vincular —</option>
@@ -381,20 +381,20 @@ function FormViaje({ onSave, onCancel }) {
             })}
           </select>
           {sugeridoPz && (
-            <div style={{ marginTop:6, fontSize:11, color:'#2C5A6A' }}>
+            <div style={{ marginTop:6, fontSize:13, color:'#24586F' }}>
               Coincide por patente:{' '}
               <button type="button" onClick={() => vincularPesaje(sugeridoPz.id)}
-                style={{ background:'#E4F0F4', border:'1px solid #7A9EAD', borderRadius:5, padding:'2px 8px', fontSize:11, cursor:'pointer', color:'#2C5A6A', fontFamily:'inherit' }}>
+                style={{ background:'#E4F0F4', border:'1px solid #3F86A5', borderRadius:5, padding:'2px 8px', fontSize:13, cursor:'pointer', color:'#24586F', fontFamily:'inherit' }}>
                 Vincular N° {sugeridoPz.ticket_numero}
               </button>
             </div>
           )}
-          {pesajeId && <div style={{ marginTop:6, fontSize:11, color:'var(--musgo)' }}>✓ Se traen los kilos de balanza. Al guardar, sale de "pendientes" en la Balanza.</div>}
+          {pesajeId && <div style={{ marginTop:6, fontSize:13, color:'var(--musgo)' }}>✓ Se traen los kilos de balanza. Al guardar, sale de "pendientes" en la Balanza.</div>}
         </div>
 
         {/* Pesada campo */}
         <div style={{ background:'#F0F6FA', border:'1px solid #B8D0D8', borderRadius:8, padding:'12px 14px' }}>
-          <div style={{ fontSize:11, fontWeight:500, color:'var(--lluvia)', letterSpacing:'0.05em', textTransform:'uppercase', marginBottom:10 }}>Pesada campo</div>
+          <div style={{ fontSize:13, fontWeight:500, color:'var(--lluvia)', letterSpacing: 0, textTransform: 'none', marginBottom:10 }}>Pesada campo</div>
           <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:8 }}>
             <div className="field"><label className="label">Bruto (kg){pesajeId ? ' · balanza' : ''}</label>{pesajeId
               ? <input className="input" type="number" value={form.bruto} readOnly style={{ width:'100%', background:'#E8EFF3', color:'var(--lluvia)', fontWeight:600 }} />
@@ -410,13 +410,13 @@ function FormViaje({ onSave, onCancel }) {
         </div>
 
         {/* Descarga puerto */}
-        <div style={{ background:'#F5F0E8', border:'1px solid #D8C9A8', borderRadius:8, padding:'12px 14px' }}>
-          <div style={{ fontSize:11, fontWeight:500, color:'var(--arcilla)', letterSpacing:'0.05em', textTransform:'uppercase', marginBottom:10 }}>Descarga puerto</div>
+        <div style={{ background:'#F6F4EC', border:'1px solid #DAD5C3', borderRadius:8, padding:'12px 14px' }}>
+          <div style={{ fontSize:13, fontWeight:500, color:'var(--arcilla)', letterSpacing: 0, textTransform: 'none', marginBottom:10 }}>Descarga puerto</div>
           <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:8, marginBottom:8 }}>
             <div className="field"><label className="label">Kg descargados</label>{inp('kg_descargados','number')}</div>
             <div className="field"><label className="label">Diferencia campo/puerto</label>
               <input className="input" type="number" value={dif||''} readOnly
-                style={{ width:'100%', background:'#F0EAE0', color: dif < 0 ? '#993C1D':'var(--arcilla)', fontWeight:600 }} />
+                style={{ width:'100%', background:'#F0EAE0', color: dif < 0 ? '#A4471B':'var(--arcilla)', fontWeight:600 }} />
             </div>
           </div>
           <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:8 }}>
@@ -495,7 +495,7 @@ function FormCosecha({ onSave, onCancel, cosechaEdit }) {
     setSaving(false); onSave()
   }
 
-  const si = { padding:'6px 8px', border:'1px solid #D8C9A8', borderRadius:6, fontSize:13, fontFamily:'inherit', width:'100%', background:'#FDFAF4' }
+  const si = { padding:'6px 8px', border:'1px solid #DAD5C3', borderRadius:6, fontSize:14, fontFamily:'inherit', width:'100%', background:'#FFFFFF' }
   const campanha2526 = form.campanha === '25-26'
 
   return (
@@ -533,35 +533,35 @@ function FormCosecha({ onSave, onCancel, cosechaEdit }) {
         )}
 
         {/* Distribución por kg */}
-        <div style={{ background: campanha2526 ? '#EAF2F8' : '#F5F0E8', border:`1px solid ${campanha2526 ? '#7A9EAD' : '#D8C9A8'}`, borderRadius:8, padding:'12px 14px' }}>
-          <div style={{ fontSize:11, fontWeight:600, color: campanha2526 ? '#2C5A6A' : '#7A6040', textTransform:'uppercase', letterSpacing:'0.05em', marginBottom:10 }}>
+        <div style={{ background: campanha2526 ? '#EAF2F8' : '#F6F4EC', border:`1px solid ${campanha2526 ? '#3F86A5' : '#DAD5C3'}`, borderRadius:8, padding:'12px 14px' }}>
+          <div style={{ fontSize:13, fontWeight:600, color: campanha2526 ? '#24586F' : '#5E5A48', textTransform: 'none', letterSpacing: 0, marginBottom:10 }}>
             {campanha2526 ? 'Distribución personalizada (kg)' : 'Distribución — calculada automáticamente (27% / 50% / 50%)'}
           </div>
           {campanha2526 ? (
             <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:10 }}>
-              {[['kg_alquiler','Alquiler (padre)','#A0714F'],['kg_fer','Fer','#4A7C3F'],['kg_leo','Leo','#C8A96E']].map(([k,lbl,col]) => (
+              {[['kg_alquiler','Alquiler (padre)','#5E5A48'],['kg_fer','Fer','#2F6B2A'],['kg_leo','Leo','#E3B23C']].map(([k,lbl,col]) => (
                 <div key={k}>
-                  <div style={{ fontSize:10, color: col, fontWeight:600, textTransform:'uppercase', marginBottom:4 }}>{lbl}</div>
+                  <div style={{ fontSize:12, color: col, fontWeight:600, textTransform: 'none', marginBottom:4 }}>{lbl}</div>
                   <input type="number" value={form[k]} onChange={e=>f(k,e.target.value)} placeholder="0"
                     style={{ ...si, borderColor: col + '88', borderWidth:1.5 }} />
-                  {form[k] && <div style={{ fontSize:10, color:'var(--text-muted)', marginTop:2 }}>{((parseFloat(form[k])||0)/1000).toFixed(1)} tn</div>}
+                  {form[k] && <div style={{ fontSize:12, color:'var(--text-muted)', marginTop:2 }}>{((parseFloat(form[k])||0)/1000).toFixed(1)} tn</div>}
                 </div>
               ))}
             </div>
           ) : (
             <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:10 }}>
-              {[['Alquiler (padre)','#A0714F', total * 0.27],['Fer','#4A7C3F', total * 0.365],['Leo','#C8A96E', total * 0.365]].map(([lbl,col,kg]) => (
+              {[['Alquiler (padre)','#5E5A48', total * 0.27],['Fer','#2F6B2A', total * 0.365],['Leo','#E3B23C', total * 0.365]].map(([lbl,col,kg]) => (
                 <div key={lbl} style={{ background:'white', borderRadius:6, padding:'8px 10px', border:`1px solid ${col}44` }}>
-                  <div style={{ fontSize:10, color:col, fontWeight:600, textTransform:'uppercase', marginBottom:4 }}>{lbl}</div>
+                  <div style={{ fontSize:12, color:col, fontWeight:600, textTransform: 'none', marginBottom:4 }}>{lbl}</div>
                   <div style={{ fontSize:16, fontWeight:600, color:col }}>{(kg/1000).toFixed(1)} tn</div>
-                  <div style={{ fontSize:10, color:'var(--text-muted)' }}>{Math.round(kg).toLocaleString('es-AR')} kg</div>
+                  <div style={{ fontSize:12, color:'var(--text-muted)' }}>{Math.round(kg).toLocaleString('es-AR')} kg</div>
                 </div>
               ))}
             </div>
           )}
           {campanha2526 && total > 0 && (
-            <div style={{ marginTop:10, padding:'6px 10px', background: distOk ? '#EBF4E8' : '#FAECE7', borderRadius:6, border:`1px solid ${distOk ? '#9DC87A' : '#F0997B'}`, fontSize:12, display:'flex', justifyContent:'space-between' }}>
-              <span style={{ color: distOk ? 'var(--musgo)' : '#993C1D' }}>
+            <div style={{ marginTop:10, padding:'6px 10px', background: distOk ? '#EBF4E8' : '#FAECE7', borderRadius:6, border:`1px solid ${distOk ? '#9DC87A' : '#F0997B'}`, fontSize:13, display:'flex', justifyContent:'space-between' }}>
+              <span style={{ color: distOk ? 'var(--musgo)' : '#A4471B' }}>
                 {distOk ? '✓ La distribución cierra' : `⚠ Diferencia: ${Math.round(diff).toLocaleString('es-AR')} kg`}
               </span>
               <span style={{ color:'var(--text-muted)' }}>Total: {(sumDist/1000).toFixed(1)} / {(total/1000).toFixed(1)} tn</span>
@@ -594,18 +594,18 @@ function VtMultiSelect({ label, options, selected, onChange, placeholder }) {
   return (
     <div style={{ position:'relative' }} ref={ref}>
       <button type="button" onClick={() => setOpen(o=>!o)}
-        style={{ display:'flex', alignItems:'center', gap:6, padding:'6px 10px', border:'1px solid', borderRadius:6, fontSize:12, cursor:'pointer', fontFamily:'inherit', whiteSpace:'nowrap', background: selected.length > 0 ? '#EBF4E8' : '#F5F0E4', color: selected.length > 0 ? '#2E4F26' : '#3B2E1E', borderColor: selected.length > 0 ? '#9DC87A' : '#D8C9A8', fontWeight: selected.length > 0 ? 500 : 400 }}>
-        <span style={{ fontSize:10, color: selected.length > 0 ? '#4A7C3F' : '#A08060', fontWeight:600, textTransform:'uppercase', letterSpacing:'0.05em', marginRight:2 }}>{label}</span>
+        style={{ display:'flex', alignItems:'center', gap:6, padding:'6px 10px', border:'1px solid', borderRadius:6, fontSize:13, cursor:'pointer', fontFamily:'inherit', whiteSpace:'nowrap', background: selected.length > 0 ? '#EBF4E8' : '#F6F4EC', color: selected.length > 0 ? '#1F3A1B' : '#26251C', borderColor: selected.length > 0 ? '#9DC87A' : '#DAD5C3', fontWeight: selected.length > 0 ? 500 : 400 }}>
+        <span style={{ fontSize:12, color: selected.length > 0 ? '#2F6B2A' : '#5E5A48', fontWeight:600, textTransform: 'none', letterSpacing: 0, marginRight:2 }}>{label}</span>
         {label_}
-        {selected.length > 1 && <span style={{ background:'#4A7C3F', color:'#F5F0E4', borderRadius:10, padding:'1px 5px', fontSize:10, fontWeight:600 }}>{selected.length}</span>}
-        <span style={{ fontSize:9, color:'#A08060', marginLeft:2 }}>▾</span>
+        {selected.length > 1 && <span style={{ background:'#2F6B2A', color:'#F6F4EC', borderRadius:10, padding:'1px 5px', fontSize:12, fontWeight:600 }}>{selected.length}</span>}
+        <span style={{ fontSize:12, color:'#5E5A48', marginLeft:2 }}>▾</span>
       </button>
       {open && (
-        <div style={{ position:'absolute', top:'calc(100% + 3px)', left:0, zIndex:200, background:'#FDFAF4', border:'1px solid #D8C9A8', borderRadius:8, padding:4, minWidth:170, boxShadow:'0 4px 16px rgba(59,46,30,.13)' }}>
+        <div style={{ position:'absolute', top:'calc(100% + 3px)', left:0, zIndex:200, background:'#FFFFFF', border:'1px solid #DAD5C3', borderRadius:8, padding:4, minWidth:170, boxShadow:'0 4px 16px rgba(59,46,30,.13)' }}>
           {options.map(opt => (
             <div key={opt} onClick={() => toggle(opt)}
-              style={{ display:'flex', alignItems:'center', gap:8, padding:'7px 10px', borderRadius:5, cursor:'pointer', fontSize:12, color:'#3B2E1E', background: selected.includes(opt) ? '#EBF4E8' : 'transparent' }}>
-              <div style={{ width:14, height:14, border:'1px solid', borderColor: selected.includes(opt) ? '#4A7C3F' : '#C8B89A', borderRadius:3, flexShrink:0, display:'flex', alignItems:'center', justifyContent:'center', fontSize:9, background: selected.includes(opt) ? '#4A7C3F' : 'transparent', color:'#fff' }}>
+              style={{ display:'flex', alignItems:'center', gap:8, padding:'7px 10px', borderRadius:5, cursor:'pointer', fontSize:13, color:'#26251C', background: selected.includes(opt) ? '#EBF4E8' : 'transparent' }}>
+              <div style={{ width:14, height:14, border:'1px solid', borderColor: selected.includes(opt) ? '#2F6B2A' : '#C9C3AE', borderRadius:3, flexShrink:0, display:'flex', alignItems:'center', justifyContent:'center', fontSize:12, background: selected.includes(opt) ? '#2F6B2A' : 'transparent', color:'#fff' }}>
                 {selected.includes(opt) && '✓'}
               </div>
               {opt}
@@ -613,7 +613,7 @@ function VtMultiSelect({ label, options, selected, onChange, placeholder }) {
           ))}
           {selected.length > 0 && (
             <div onClick={() => { onChange([]); setOpen(false) }}
-              style={{ padding:'6px 10px', fontSize:11, color:'#A0714F', cursor:'pointer', textAlign:'center', borderTop:'1px solid #EDE0C8', marginTop:2 }}>
+              style={{ padding:'6px 10px', fontSize:13, color:'#5E5A48', cursor:'pointer', textAlign:'center', borderTop:'1px solid #E9E4D4', marginTop:2 }}>
               Limpiar
             </div>
           )}
@@ -687,19 +687,19 @@ function FormContrato({ contrato, onSave, onCancel, fetchAll, supabase, CAMPANHA
   }
 
   return (
-    <div className="card mb-3" style={{ background: isEdit ? '#FFF9EE' : '#F9F6EE', borderColor: isEdit ? '#C8A96E' : 'var(--paja)' }}>
+    <div className="card mb-3" style={{ background: isEdit ? '#FDF8E6' : '#F9F7F0', borderColor: isEdit ? '#E3B23C' : 'var(--paja)' }}>
       <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:16 }}>
         <h3 style={{ margin:0 }}>{isEdit ? `Editando contrato${contrato.numero_contrato ? ' #'+contrato.numero_contrato : ''}` : 'Nuevo contrato'}</h3>
         {isEdit && !confirmDel && (
-          <button onClick={()=>setConfirmDel(true)} style={{ background:'#FAECE7', border:'1px solid #F0997B', borderRadius:6, padding:'5px 10px', fontSize:12, cursor:'pointer', color:'#993C1D' }}>
+          <button onClick={()=>setConfirmDel(true)} style={{ background:'#FAECE7', border:'1px solid #F0997B', borderRadius:6, padding:'5px 10px', fontSize:13, cursor:'pointer', color:'#A4471B' }}>
             🗑 Eliminar
           </button>
         )}
         {isEdit && confirmDel && (
           <div style={{ display:'flex', gap:6, alignItems:'center' }}>
-            <span style={{ fontSize:12, color:'#993C1D' }}>¿Eliminar?</span>
-            <button onClick={handleDelete} disabled={saving} style={{ background:'#993C1D', color:'white', border:'none', borderRadius:6, padding:'5px 10px', fontSize:12, cursor:'pointer' }}>Sí</button>
-            <button onClick={()=>setConfirmDel(false)} style={{ background:'transparent', border:'1px solid var(--border)', borderRadius:6, padding:'5px 10px', fontSize:12, cursor:'pointer' }}>No</button>
+            <span style={{ fontSize:13, color:'#A4471B' }}>¿Eliminar?</span>
+            <button onClick={handleDelete} disabled={saving} style={{ background:'#A4471B', color:'white', border:'none', borderRadius:6, padding:'5px 10px', fontSize:13, cursor:'pointer' }}>Sí</button>
+            <button onClick={()=>setConfirmDel(false)} style={{ background:'transparent', border:'1px solid var(--border)', borderRadius:6, padding:'5px 10px', fontSize:13, cursor:'pointer' }}>No</button>
           </div>
         )}
       </div>
@@ -733,7 +733,7 @@ function FormContrato({ contrato, onSave, onCancel, fetchAll, supabase, CAMPANHA
             <div style={{display:'flex',gap:6}}>
               {['Fer','Leo','ambos'].map(o=>(
                 <button key={o} type="button" onClick={()=>f('a_nombre',o)}
-                  style={{ flex:1, padding:'8px 4px', borderRadius:6, fontSize:12, cursor:'pointer', border:'1px solid', fontFamily:'inherit', background:form.a_nombre===o?'var(--pasto)':'transparent', color:form.a_nombre===o?'#F5F0E4':'var(--arcilla)', borderColor:form.a_nombre===o?'var(--pasto)':'var(--border)' }}>{o}</button>
+                  style={{ flex:1, padding:'8px 4px', borderRadius:6, fontSize:13, cursor:'pointer', border:'1px solid', fontFamily:'inherit', background:form.a_nombre===o?'var(--pasto)':'transparent', color:form.a_nombre===o?'#F6F4EC':'var(--arcilla)', borderColor:form.a_nombre===o?'var(--pasto)':'var(--border)' }}>{o}</button>
               ))}
             </div>
           </div>
@@ -759,15 +759,15 @@ function FormContrato({ contrato, onSave, onCancel, fetchAll, supabase, CAMPANHA
         {esARS && (
           <div className="field"><label className="label">Tipo de cambio (ARS/USD)</label>
             <input className="input" type="number" step="0.01" value={form.tipo_cambio} onChange={e=>f('tipo_cambio',e.target.value)} placeholder="1400" style={{width:'100%'}}/>
-            {tcMsg && <div style={{fontSize:11,color:'var(--text-muted)',marginTop:4}}>{tcMsg}</div>}
+            {tcMsg && <div style={{fontSize:13,color:'var(--text-muted)',marginTop:4}}>{tcMsg}</div>}
           </div>
         )}
         {montoCalc > 0 && (
           <div style={{ background:'var(--verde-light)', border:'1px solid var(--brote)', borderRadius:8, padding:'10px 14px', display:'flex', justifyContent:'space-between' }}>
-            <span style={{ fontSize:12, color:'var(--musgo)' }}>Monto total</span>
+            <span style={{ fontSize:13, color:'var(--musgo)' }}>Monto total</span>
             <span style={{ textAlign:'right' }}>
               <span style={{ fontSize:18, fontWeight:600, color:'var(--musgo)' }}>{form.moneda==='USD'?'U$S ':'$ '}{montoCalc.toLocaleString('es-AR',{minimumFractionDigits:0,maximumFractionDigits:0})}</span>
-              {esARS && tcNum > 0 && <div style={{ fontSize:11, color:'var(--text-muted)' }}>≈ U$S {Math.round(montoUSDCalc).toLocaleString('es-AR')} · U$S {((parseFloat(form.precio)||0)/tcNum).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2})}/{form.unidad}</div>}
+              {esARS && tcNum > 0 && <div style={{ fontSize:13, color:'var(--text-muted)' }}>≈ U$S {Math.round(montoUSDCalc).toLocaleString('es-AR')} · U$S {((parseFloat(form.precio)||0)/tcNum).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2})}/{form.unidad}</div>}
             </span>
           </div>
         )}
@@ -788,12 +788,12 @@ function FormContrato({ contrato, onSave, onCancel, fetchAll, supabase, CAMPANHA
   )
 }
 
-export default function Ventas() {
+export default function Ventas({ accion }) {
   const [viajes,  setViajes]  = useState([])
   const [contratos, setContratos] = useState([])
   const [cosecha, setCosecha] = useState([])
   const [loading, setLoading] = useState(true)
-  const [tab, setTab]         = useState('resumen')
+  const [tab, setTab]         = useState(accion || 'resumen')
   const [showForm,    setShowForm]    = useState(false)
   const [showCosecha, setShowCosecha] = useState(false)
   const [cosechaEdit, setCosechaEdit] = useState(null)
@@ -995,7 +995,7 @@ export default function Ventas() {
       <div className="flex-between mb-2">
         <div>
           <h2>Ventas / Granos</h2>
-          <p style={{ fontSize:12, color:'var(--arcilla)', marginTop:2 }}>
+          <p style={{ fontSize:13, color:'var(--arcilla)', marginTop:2 }}>
             {totalViajes} viajes · {fmtTn(totalRomaneo)} neto romaneo
           </p>
         </div>
@@ -1017,7 +1017,7 @@ export default function Ventas() {
       <div style={{ display:'flex', gap:8, marginBottom:14, flexWrap:'wrap', alignItems:'center' }}>
         <VtMultiSelect label="Campaña"  options={CAMPANHAS}  selected={fCampanha}  onChange={setFCampanha}  placeholder="Todas" />
         <VtMultiSelect label="Grano"    options={[...new Set(viajes.map(v=>gk(v.grano)).filter(Boolean))].sort()} selected={fGrano} onChange={setFGrano} placeholder="Todos" />
-        <label title="Suma Soja y Soja semilla como un solo grano en Resumen, Distribución y Pesada vs Puerto" style={{ display:'flex', alignItems:'center', gap:6, fontSize:12, cursor:'pointer', color:'var(--arcilla)', userSelect:'none' }}>
+        <label title="Suma Soja y Soja semilla como un solo grano en Resumen, Distribución y Pesada vs Puerto" style={{ display:'flex', alignItems:'center', gap:6, fontSize:13, cursor:'pointer', color:'var(--arcilla)', userSelect:'none' }}>
           <input type="checkbox" checked={agrupSoja} onChange={e => toggleAgrupSoja(e.target.checked)} />
           Agrupar Soja + Soja semilla
         </label>
@@ -1025,7 +1025,7 @@ export default function Ventas() {
         <VtMultiSelect label="Titular"  options={[...new Set(viajes.map(v=>v.titular).filter(Boolean))].sort()} selected={fTitular} onChange={setFTitular} placeholder="Todos" />
         {(fCampanha.length + fGrano.length + fTipo.length + fTitular.length) > 0 && (
           <button onClick={() => { setFCampanha([]); setFGrano([]); setFTipo([]); setFTitular([]) }}
-            style={{ padding:'6px 10px', border:'1px solid #D8C9A8', borderRadius:6, fontSize:11, cursor:'pointer', background:'transparent', color:'var(--arcilla)', fontFamily:'inherit' }}>
+            style={{ padding:'6px 10px', border:'1px solid #DAD5C3', borderRadius:6, fontSize:13, cursor:'pointer', background:'transparent', color:'var(--arcilla)', fontFamily:'inherit' }}>
             Limpiar filtros
           </button>
         )}
@@ -1042,10 +1042,10 @@ export default function Ventas() {
       {/* Stats */}
       {tab !== 'balanza' && (
       <div style={{ display:'grid', gridTemplateColumns:'repeat(4,minmax(0,1fr))', gap:10, marginBottom:16 }}>
-        <StatCard label="Neto Romaneo"      value={fmtTn(totalRomaneo)} sub={`${totalViajes} viajes`} color="#4A7C3F" pct={80} />
-        <StatCard label="Pesada campo"      value={fmtTn(totalNeto)}    sub="neto campo"              color="#7A9EAD" pct={85} />
-        <StatCard label="Dif. campo/puerto" value={fmtKg(Math.abs(totalDif))} sub={totalDif > 0 ? 'a favor' : 'en contra'} color={totalDif >= 0 ? '#4A7C3F' : '#A0714F'} pct={40} />
-        <StatCard label="Camiones"          value={totalViajes.toString()} sub={`${filtered.length} viajes`} color="#C8A96E" pct={60} />
+        <StatCard label="Neto Romaneo"      value={fmtTn(totalRomaneo)} sub={`${totalViajes} viajes`} color="#2F6B2A" pct={80} />
+        <StatCard label="Pesada campo"      value={fmtTn(totalNeto)}    sub="neto campo"              color="#3F86A5" pct={85} />
+        <StatCard label="Dif. campo/puerto" value={fmtKg(Math.abs(totalDif))} sub={totalDif > 0 ? 'a favor' : 'en contra'} color={totalDif >= 0 ? '#2F6B2A' : '#5E5A48'} pct={40} />
+        <StatCard label="Camiones"          value={totalViajes.toString()} sub={`${filtered.length} viajes`} color="#E3B23C" pct={60} />
       </div>
       )}
 
@@ -1055,7 +1055,7 @@ export default function Ventas() {
           <div className="card">
             <h3 style={{ fontSize:14, marginBottom:14 }}>Por grano — % cosecha vendida</h3>
             {granos.length === 0
-              ? <div style={{ fontSize:13, color:'var(--arcilla)' }}>Sin datos</div>
+              ? <div style={{ fontSize:14, color:'var(--arcilla)' }}>Sin datos</div>
               : granos.map(g => {
                 const data = byGrano[g]
                 const pct  = data.cosecha ? Math.min((data.vendido/data.cosecha)*100,100) : null
@@ -1065,24 +1065,24 @@ export default function Ventas() {
                     <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:6 }}>
                       <div style={{ display:'flex', alignItems:'center', gap:8 }}>
                         <div style={{ width:10, height:10, borderRadius:'50%', background:col, flexShrink:0 }}/>
-                        <span style={{ fontSize:13, fontWeight:500 }}>{gLabel(g)}</span>
-                        <span style={{ fontSize:11, color:'var(--text-muted)' }}>({data.count} viajes)</span>
+                        <span style={{ fontSize:14, fontWeight:500 }}>{gLabel(g)}</span>
+                        <span style={{ fontSize:13, color:'var(--text-muted)' }}>({data.count} viajes)</span>
                       </div>
                       <div style={{ textAlign:'right' }}>
-                        <span style={{ fontSize:13, fontWeight:600 }}>{fmtTn(data.vendido)}</span>
-                        {data.cosecha && <span style={{ fontSize:11, color:'var(--text-muted)', marginLeft:6 }}>de {fmtTn(data.cosecha)}</span>}
+                        <span style={{ fontSize:14, fontWeight:600 }}>{fmtTn(data.vendido)}</span>
+                        {data.cosecha && <span style={{ fontSize:13, color:'var(--text-muted)', marginLeft:6 }}>de {fmtTn(data.cosecha)}</span>}
                       </div>
                     </div>
                     <div style={{ display:'flex', alignItems:'center', gap:8 }}>
                       <div className="vt-prog-wrap">
                         <div className="vt-prog-fill" style={{ width: pct ? `${pct}%`:'100%', background: col, opacity: pct ? 1 : 0.3 }}/>
                       </div>
-                      <span style={{ fontSize:12, fontWeight:600, color:col, width:40, textAlign:'right', flexShrink:0 }}>
+                      <span style={{ fontSize:13, fontWeight:600, color:col, width:40, textAlign:'right', flexShrink:0 }}>
                         {pct ? `${Math.round(pct)}%` : '—'}
                       </span>
                     </div>
                     {data.cosecha && (
-                      <div style={{ fontSize:11, color:'var(--text-muted)', marginTop:3 }}>
+                      <div style={{ fontSize:13, color:'var(--text-muted)', marginTop:3 }}>
                         Queda: {fmtTn(data.cosecha - data.vendido)} · Cosecha total: {fmtTn(data.cosecha)}
                       </div>
                     )}
@@ -1093,19 +1093,19 @@ export default function Ventas() {
           <div className="card">
             <h3 style={{ fontSize:14, marginBottom:14 }}>Por titular</h3>
             {Object.entries(byTitular).sort((a,b)=>b[1]-a[1]).map(([tit, vol]) => (
-              <div key={tit} style={{ display:'flex', alignItems:'center', gap:10, padding:'9px 0', borderBottom:'1px solid #EDE0C8' }}>
-                <div style={{ width:32, height:32, borderRadius:'50%', background:'var(--verde-light)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:11, fontWeight:600, color:'var(--musgo)', flexShrink:0 }}>
+              <div key={tit} style={{ display:'flex', alignItems:'center', gap:10, padding:'9px 0', borderBottom:'1px solid #E9E4D4' }}>
+                <div style={{ width:32, height:32, borderRadius:'50%', background:'var(--verde-light)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:13, fontWeight:600, color:'var(--musgo)', flexShrink:0 }}>
                   {tit.slice(0,2).toUpperCase()}
                 </div>
                 <div style={{ flex:1 }}>
-                  <div style={{ fontSize:13, fontWeight:500 }}>{tit}</div>
-                  <div style={{ height:6, background:'#E8D5A3', borderRadius:3, marginTop:4, overflow:'hidden' }}>
+                  <div style={{ fontSize:14, fontWeight:500 }}>{tit}</div>
+                  <div style={{ height:6, background:'#EAE5D5', borderRadius:3, marginTop:4, overflow:'hidden' }}>
                     <div style={{ height:6, borderRadius:3, background:'var(--pasto)', width:`${vol/totalRomaneo*100}%` }}/>
                   </div>
                 </div>
                 <div style={{ textAlign:'right', flexShrink:0 }}>
                   <div style={{ fontSize:14, fontWeight:600 }}>{fmtTn(vol)}</div>
-                  <div style={{ fontSize:11, color:'var(--text-muted)' }}>{totalRomaneo ? Math.round(vol/totalRomaneo*100) : 0}%</div>
+                  <div style={{ fontSize:13, color:'var(--text-muted)' }}>{totalRomaneo ? Math.round(vol/totalRomaneo*100) : 0}%</div>
                 </div>
               </div>
             ))}
@@ -1155,9 +1155,9 @@ export default function Ventas() {
 
           if (granoData.length === 0) return null
 
-          const col = { Fer:'#4A7C3F', Leo:'#C8A96E' }
-          const bg  = { Fer:'#F0F7EE', Leo:'#FAF5EC' }
-          const bd  = { Fer:'#9DC87A', Leo:'#D8C9A8' }
+          const col = { Fer:'#2F6B2A', Leo:'#E3B23C' }
+          const bg  = { Fer:'#F0F7EE', Leo:'#F9F7F0' }
+          const bd  = { Fer:'#9DC87A', Leo:'#DAD5C3' }
 
           return (
             <div style={{ marginTop:14, gridColumn:'1/-1' }}>
@@ -1168,7 +1168,7 @@ export default function Ventas() {
                   <div style={{ display:'flex', alignItems:'center', gap:10, marginBottom:14 }}>
                     <div style={{ width:12, height:12, borderRadius:'50%', background:PROD_COLORS[d.grano]||'#888', flexShrink:0 }}/>
                     <span style={{ fontSize:15, fontWeight:600, color:'var(--tierra)' }}>{gLabel(d.grano)}</span>
-                    <span style={{ fontSize:11, color:'var(--text-muted)' }}>Cosecha total: {fmtTn(d.cosechaTotal)}</span>
+                    <span style={{ fontSize:13, color:'var(--text-muted)' }}>Cosecha total: {fmtTn(d.cosechaTotal)}</span>
                   </div>
                   {/* Dos columnas Fer | Leo */}
                   <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:14 }}>
@@ -1178,11 +1178,11 @@ export default function Ventas() {
                     ].map(p => (
                       <div key={p.nombre} style={{ background:bg[p.nombre], border:`1px solid ${bd[p.nombre]}`, borderRadius:10, padding:'14px 16px' }}>
                         {/* Nombre */}
-                        <div style={{ fontSize:13, fontWeight:700, color:col[p.nombre], marginBottom:12, textTransform:'uppercase', letterSpacing:'0.06em' }}>{p.nombre}</div>
+                        <div style={{ fontSize:14, fontWeight:700, color:col[p.nombre], marginBottom:12, textTransform: 'none', letterSpacing: 0 }}>{p.nombre}</div>
 
                         {/* Le corresponde */}
                         <div style={{ marginBottom:10 }}>
-                          <div style={{ fontSize:10, color:'var(--text-muted)', textTransform:'uppercase', letterSpacing:'0.05em', marginBottom:3 }}>Le corresponde</div>
+                          <div style={{ fontSize:12, color:'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom:3 }}>Le corresponde</div>
                           <div style={{ fontSize:20, fontWeight:700, color:col[p.nombre] }}>{fmtTn(p.cuota)}</div>
                         </div>
 
@@ -1192,19 +1192,19 @@ export default function Ventas() {
                         {/* Contratos */}
                         <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:6 }}>
                           <div>
-                            <div style={{ fontSize:10, color:'var(--text-muted)', textTransform:'uppercase', letterSpacing:'0.05em', marginBottom:2 }}>Contratos ({p.nCt})</div>
+                            <div style={{ fontSize:12, color:'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom:2 }}>Contratos ({p.nCt})</div>
                             <div style={{ fontSize:15, fontWeight:600, color:'var(--tierra)' }}>{fmtTn(p.ct)}</div>
                           </div>
                           <div style={{ textAlign:'right' }}>
-                            <div style={{ fontSize:10, color:'var(--text-muted)', textTransform:'uppercase', letterSpacing:'0.05em', marginBottom:2 }}>Disponible</div>
-                            <div style={{ fontSize:13, fontWeight:600, color: p.disp >= 0 ? col[p.nombre] : '#993C1D' }}>
+                            <div style={{ fontSize:12, color:'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom:2 }}>Disponible</div>
+                            <div style={{ fontSize:14, fontWeight:600, color: p.disp >= 0 ? col[p.nombre] : '#A4471B' }}>
                               {p.disp >= 0 ? `+ ${fmtTn(p.disp)}` : `- ${fmtTn(Math.abs(p.disp))}`}
                             </div>
                           </div>
                         </div>
 
                         {/* Barra contratos vs corresponde */}
-                        <div style={{ height:6, background:'#E8D5A3', borderRadius:3, overflow:'hidden', marginBottom:10 }}>
+                        <div style={{ height:6, background:'#EAE5D5', borderRadius:3, overflow:'hidden', marginBottom:10 }}>
                           <div style={{ height:6, borderRadius:3, background:col[p.nombre], width:`${Math.min(p.cuota > 0 ? p.ct/p.cuota*100 : 0, 100)}%`, opacity:0.8 }}/>
                         </div>
 
@@ -1214,12 +1214,12 @@ export default function Ventas() {
                         {/* Entregado y quedan */}
                         <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start' }}>
                           <div>
-                            <div style={{ fontSize:10, color:'var(--text-muted)', textTransform:'uppercase', letterSpacing:'0.05em', marginBottom:2 }}>Entregado</div>
+                            <div style={{ fontSize:12, color:'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom:2 }}>Entregado</div>
                             <div style={{ fontSize:15, fontWeight:600, color:'var(--musgo)' }}>{fmtTn(p.entreg)}</div>
                           </div>
                           <div style={{ textAlign:'right' }}>
-                            <div style={{ fontSize:10, color:'var(--text-muted)', textTransform:'uppercase', letterSpacing:'0.05em', marginBottom:2 }}>Quedan de entregar</div>
-                            <div style={{ fontSize:13, fontWeight:600, color: p.rest > 0 ? '#993C1D' : 'var(--musgo)' }}>
+                            <div style={{ fontSize:12, color:'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom:2 }}>Quedan de entregar</div>
+                            <div style={{ fontSize:14, fontWeight:600, color: p.rest > 0 ? '#A4471B' : 'var(--musgo)' }}>
                               {p.rest > 0 ? fmtTn(p.rest) : '✓ Completo'}
                             </div>
                           </div>
@@ -1227,7 +1227,7 @@ export default function Ventas() {
 
                         {/* Barra entregado vs contratos */}
                         {p.ct > 0 && (
-                          <div style={{ height:6, background:'#E8D5A3', borderRadius:3, overflow:'hidden', marginTop:8 }}>
+                          <div style={{ height:6, background:'#EAE5D5', borderRadius:3, overflow:'hidden', marginTop:8 }}>
                             <div style={{ height:6, borderRadius:3, background:'var(--musgo)', width:`${Math.min(p.ct > 0 ? p.entreg/p.ct*100 : 0, 100)}%` }}/>
                           </div>
                         )}
@@ -1266,7 +1266,7 @@ export default function Ventas() {
             <div style={{ gridColumn:'1/-1', marginTop:4 }}>
               <div style={{ display:'flex', alignItems:'center', gap:10, marginBottom:12 }}>
                 <h3 style={{ fontSize:14, margin:0 }}>Contratos</h3>
-                <span style={{ fontSize:11, color:'var(--text-muted)' }}>{ctRes.length} · {totalCt.toLocaleString('es-AR')} tn · U$S {Math.round(totalCtM).toLocaleString('es-AR')}</span>
+                <span style={{ fontSize:13, color:'var(--text-muted)' }}>{ctRes.length} · {totalCt.toLocaleString('es-AR')} tn · U$S {Math.round(totalCtM).toLocaleString('es-AR')}</span>
                 <button className="btn btn-secondary btn-sm" style={{marginLeft:'auto'}} onClick={()=>setTab('contratos')}>Ver todos</button>
               </div>
             </div>
@@ -1282,14 +1282,14 @@ export default function Ventas() {
             </svg>
             <input value={busqueda} onChange={e=>setBusqueda(e.target.value)}
               placeholder="Buscar por titular, comprador, CTG, contrato, patente, transportista, flete..."
-              style={{ width:'100%', padding:'9px 12px 9px 32px', border:'1px solid #D8C9A8', borderRadius:8, fontSize:13, background:'#FDFAF4', fontFamily:'inherit' }} />
+              style={{ width:'100%', padding:'9px 12px 9px 32px', border:'1px solid #DAD5C3', borderRadius:8, fontSize:14, background:'#FFFFFF', fontFamily:'inherit' }} />
           </div>
 
           <div className="card" style={{ padding:0, overflowX:'auto' }}>
             {loading
-              ? <div style={{ padding:32, textAlign:'center', fontSize:13, color:'var(--arcilla)' }}>Cargando...</div>
+              ? <div style={{ padding:32, textAlign:'center', fontSize:14, color:'var(--arcilla)' }}>Cargando...</div>
               : filtered.length === 0
-              ? <div style={{ padding:32, textAlign:'center', fontSize:13, color:'var(--arcilla)' }}>Sin viajes</div>
+              ? <div style={{ padding:32, textAlign:'center', fontSize:14, color:'var(--arcilla)' }}>Sin viajes</div>
               : <table className="vt-tbl">
                   <thead><tr>
                     <th>Fecha</th><th>Campaña</th><th>Tipo</th><th>N°CP</th><th>CTG</th><th>Grano</th>
@@ -1317,8 +1317,8 @@ export default function Ventas() {
                           <td style={{ color:'var(--text-muted)' }}>{fmtFecha(v.fecha)}</td>
                           <td style={{ color:'var(--text-muted)' }}>{v.campanha}</td>
                           <td><span className={`cc ${TIPO_CHIP[v.tipo]||'chip-muted'}`}>{v.tipo}</span></td>
-                          <td style={{ color:'var(--text-muted)', fontSize:11 }}>{v.ncp || '—'}</td>
-                          <td style={{ color:'var(--text-muted)', fontSize:11 }}>{v.ctg || '—'}</td>
+                          <td style={{ color:'var(--text-muted)', fontSize:13 }}>{v.ncp || '—'}</td>
+                          <td style={{ color:'var(--text-muted)', fontSize:13 }}>{v.ctg || '—'}</td>
                           <td>
                             <div style={{ display:'flex', alignItems:'center', gap:5 }}>
                               <div style={{ width:8, height:8, borderRadius:'50%', background:GRANO_COLOR[v.grano]||'#888', flexShrink:0 }}/>
@@ -1327,15 +1327,15 @@ export default function Ventas() {
                           </td>
                           <td style={{ fontWeight:500 }}>{v.titular}</td>
                           <td style={{ color:'var(--suelo)' }}>{v.comprador}</td>
-                          <td style={{ fontSize:11, color:'var(--text-muted)' }}>{v.flete_pagador || '—'}</td>
-                          <td style={{ fontSize:11, color:'var(--text-muted)' }}>{v.patente || '—'}</td>
+                          <td style={{ fontSize:13, color:'var(--text-muted)' }}>{v.flete_pagador || '—'}</td>
+                          <td style={{ fontSize:13, color:'var(--text-muted)' }}>{v.patente || '—'}</td>
                           {(() => {
                             const pzB = viajesBalanza.get(v.id)
                             const empresa = pzB?.transporte || null
                             const chofer  = pzB?.chofer || v.transporte || null
-                            if (!empresa && !chofer) return <td style={{ fontSize:11, color:'var(--text-muted)' }}>—</td>
+                            if (!empresa && !chofer) return <td style={{ fontSize:13, color:'var(--text-muted)' }}>—</td>
                             return (
-                              <td style={{ fontSize:11, lineHeight:1.25, whiteSpace:'nowrap' }} title={empresa ? `Empresa: ${empresa}${chofer ? ' · Chofer: ' + chofer : ''}` : `Chofer: ${chofer}`}>
+                              <td style={{ fontSize:13, lineHeight:1.25, whiteSpace:'nowrap' }} title={empresa ? `Empresa: ${empresa}${chofer ? ' · Chofer: ' + chofer : ''}` : `Chofer: ${chofer}`}>
                                 {empresa && <div style={{ fontWeight:600, color:'var(--suelo)' }}>{empresa}</div>}
                                 {chofer && <div style={{ color:'var(--text-muted)' }}>{chofer}</div>}
                               </td>
@@ -1345,7 +1345,7 @@ export default function Ventas() {
                           <td style={{ fontFamily:'monospace' }}>{fmtKg(v.tara)}</td>
                           <td style={{ fontFamily:'monospace', fontWeight:500 }}>{fmtKg(v.neto)}</td>
                           <td style={{ fontFamily:'monospace' }}>{fmtKg(v.kg_descargados)}</td>
-                          <td style={{ fontFamily:'monospace', color: (v.dif_puerto||0) > 0 ? 'var(--musgo)' : '#993C1D' }}>
+                          <td style={{ fontFamily:'monospace', color: (v.dif_puerto||0) > 0 ? 'var(--musgo)' : '#A4471B' }}>
                             {v.dif_puerto ? `${v.dif_puerto > 0 ? '+':''}${Math.round(v.dif_puerto).toLocaleString('es-AR')}` : '—'}
                           </td>
                           <td style={{ fontFamily:'monospace', color:'var(--text-muted)' }}>{fmtKg(v.merma_vol)}</td>
@@ -1353,18 +1353,18 @@ export default function Ventas() {
                           <td style={{ fontFamily:'monospace', color:'var(--text-muted)' }}>{fmtKg(v.merma_s)}</td>
                           <td style={{ fontFamily:'monospace', fontWeight:600, color:'var(--musgo)' }}>{fmtKg(v.neto_romaneo)}</td>
                           <td style={{ color:'var(--text-muted)' }}>{fmtPct(v.h_pct)}</td>
-                          <td style={{ fontSize:11, color:'var(--text-muted)' }}>{v.contrato_aplicado || '—'}</td>
+                          <td style={{ fontSize:13, color:'var(--text-muted)' }}>{v.contrato_aplicado || '—'}</td>
                           {puedeEditar_ && (
                             <td>
                               <div style={{ display:'flex', gap:4 }}>
                               <button onClick={() => setEditando(v.id)}
-                                style={{ background:'transparent', border:'1px solid var(--border)', borderRadius:5, padding:'3px 8px', fontSize:11, cursor:'pointer', color:'var(--arcilla)', whiteSpace:'nowrap' }}>
+                                style={{ background:'transparent', border:'1px solid var(--border)', borderRadius:5, padding:'3px 8px', fontSize:13, cursor:'pointer', color:'var(--arcilla)', whiteSpace:'nowrap' }}>
                                 Editar
                               </button>
                               {viajesBalanza.has(v.id) && (
                                 <button onClick={() => desvincularBalanza(v)}
                                   title={`Vinculada al pesaje de Balanza${viajesBalanza.get(v.id)?.ticket_numero ? ' N° ' + viajesBalanza.get(v.id).ticket_numero : ''}`}
-                                  style={{ background:'transparent', border:'1px solid #7A9EAD', borderRadius:5, padding:'3px 8px', fontSize:11, cursor:'pointer', color:'#2C5A6A', whiteSpace:'nowrap' }}>
+                                  style={{ background:'transparent', border:'1px solid #3F86A5', borderRadius:5, padding:'3px 8px', fontSize:13, cursor:'pointer', color:'#24586F', whiteSpace:'nowrap' }}>
                                   Desvincular ⚖
                                 </button>
                               )}
@@ -1376,12 +1376,12 @@ export default function Ventas() {
                     })}
                   </tbody>
                   <tfoot>
-                    <tr style={{ background:'#F5F0E4', fontWeight:600 }}>
-                      <td colSpan={11} style={{ padding:'10px', fontSize:11, color:'var(--text-muted)' }}>{filtered.length} viajes</td>
+                    <tr style={{ background:'#F6F4EC', fontWeight:600 }}>
+                      <td colSpan={11} style={{ padding:'10px', fontSize:13, color:'var(--text-muted)' }}>{filtered.length} viajes</td>
                       <td colSpan={2}></td>
                       <td style={{ padding:'10px', fontFamily:'monospace' }}>{fmtKg(totalNeto)}</td>
                       <td></td>
-                      <td style={{ padding:'10px', fontFamily:'monospace', color: totalDif >= 0 ? 'var(--musgo)' : '#993C1D' }}>
+                      <td style={{ padding:'10px', fontFamily:'monospace', color: totalDif >= 0 ? 'var(--musgo)' : '#A4471B' }}>
                         {totalDif ? `${totalDif>0?'+':''}${Math.round(totalDif).toLocaleString('es-AR')}` : '—'}
                       </td>
                       <td colSpan={3}></td>
@@ -1436,7 +1436,7 @@ export default function Ventas() {
                   ['fCtNombre',setFCtNombre,fCtNombre,['Todos','Fer','Leo','ambos']]
                 ].map(([key,setter,val,opts]) => (
                   <select key={key} value={val} onChange={e=>setter(e.target.value)}
-                    style={{ padding:'6px 8px', border:'1px solid #D8C9A8', borderRadius:6, fontSize:12, background:'#F5F0E4', color:'#3B2E1E', fontFamily:'inherit' }}>
+                    style={{ padding:'6px 8px', border:'1px solid #DAD5C3', borderRadius:6, fontSize:13, background:'#F6F4EC', color:'#26251C', fontFamily:'inherit' }}>
                     {opts.map(o=><option key={o}>{o}</option>)}
                   </select>
                 ))}
@@ -1449,13 +1449,13 @@ export default function Ventas() {
             {/* Stats */}
             <div style={{ display:'grid', gridTemplateColumns:'repeat(3,minmax(0,1fr))', gap:10, marginBottom:14 }}>
               {[
-                ['Volumen total', totalCtVol.toLocaleString('es-AR')+' tn', ctFiltrados.length+' contratos', '#4A7C3F'],
-                ['Precio medio', 'U$S '+precioMedioCt.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2}), 'por tonelada', '#7A9EAD'],
-                ['Monto total', 'U$S '+Math.round(totalCtMonto).toLocaleString('es-AR'), 'todos los contratos', '#A0714F'],
+                ['Volumen total', totalCtVol.toLocaleString('es-AR')+' tn', ctFiltrados.length+' contratos', '#2F6B2A'],
+                ['Precio medio', 'U$S '+precioMedioCt.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2}), 'por tonelada', '#3F86A5'],
+                ['Monto total', 'U$S '+Math.round(totalCtMonto).toLocaleString('es-AR'), 'todos los contratos', '#5E5A48'],
               ].map(([l,v,s,col]) => (
                 <div className="vt-stat" key={l}>
                   <div className="vt-sl">{l}</div>
-                  <div style={{ fontSize:16, fontWeight:600, color:'#3B2E1E', marginBottom:4 }}>{v}</div>
+                  <div style={{ fontSize:16, fontWeight:600, color:'#26251C', marginBottom:4 }}>{v}</div>
                   <div className="vt-ss">{s}</div>
                   <div className="vt-bar"><div className="vt-fill" style={{ width:'70%', background:col }}/></div>
                 </div>
@@ -1479,7 +1479,7 @@ export default function Ventas() {
             {/* Tabla */}
             <div className="card" style={{ padding:0, overflowX:'auto' }}>
               {ctFiltrados.length === 0
-                ? <div style={{ padding:32, textAlign:'center', fontSize:13, color:'var(--arcilla)' }}>Sin contratos con estos filtros</div>
+                ? <div style={{ padding:32, textAlign:'center', fontSize:14, color:'var(--arcilla)' }}>Sin contratos con estos filtros</div>
                 : <table className="vt-tbl">
                     <thead><tr>
                       <th>N° Contrato</th><th>Cierre</th><th>Campaña</th><th>Producto</th><th>Comprador</th>
@@ -1490,9 +1490,9 @@ export default function Ventas() {
                     </tr></thead>
                     <tbody>
                       {ctFiltrados.map(ct => (
-                        <tr key={ct.id} style={{ background: ctEditando?.id===ct.id ? '#FFF9EE' : 'transparent' }}>
+                        <tr key={ct.id} style={{ background: ctEditando?.id===ct.id ? '#FDF8E6' : 'transparent' }}>
                           <td style={{ fontWeight:600, color:'var(--tierra)', whiteSpace:'nowrap' }}>
-                            {ct.numero_contrato ? <span style={{ background:'#F5EDD8', border:'1px solid #C8A96E', borderRadius:5, padding:'2px 7px', fontSize:11 }}>#{ct.numero_contrato}</span> : <span style={{ color:'var(--text-muted)', fontSize:11 }}>—</span>}
+                            {ct.numero_contrato ? <span style={{ background:'#FBEFC6', border:'1px solid #E3B23C', borderRadius:5, padding:'2px 7px', fontSize:13 }}>#{ct.numero_contrato}</span> : <span style={{ color:'var(--text-muted)', fontSize:13 }}>—</span>}
                           </td>
                           <td style={{color:'var(--text-muted)',whiteSpace:'nowrap'}}>{ct.fecha_cierre?new Date(ct.fecha_cierre+'T12:00:00').toLocaleDateString('es-AR',{day:'2-digit',month:'short',year:'2-digit'}):'—'}</td>
                           <td><span className="cc chip-muted">{ct.campanha}</span></td>
@@ -1506,18 +1506,18 @@ export default function Ventas() {
                           <td style={{textAlign:'right',fontFamily:'monospace',fontWeight:500}}>{ct.volumen?.toLocaleString('es-AR')} {ct.unidad}</td>
                           <td style={{textAlign:'right',fontFamily:'monospace'}}>
                             {ct.moneda==='USD'?'U$S ':'$ '}{ct.precio?.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2})}/{ct.unidad}
-                            {ct.moneda==='ARS' && parseFloat(ct.tipo_cambio)>0 && <div style={{fontSize:10,color:'var(--text-muted)'}}>≈ U$S {((parseFloat(ct.precio)||0)/parseFloat(ct.tipo_cambio)).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2})}/{ct.unidad}</div>}
+                            {ct.moneda==='ARS' && parseFloat(ct.tipo_cambio)>0 && <div style={{fontSize:12,color:'var(--text-muted)'}}>≈ U$S {((parseFloat(ct.precio)||0)/parseFloat(ct.tipo_cambio)).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2})}/{ct.unidad}</div>}
                           </td>
                           <td style={{textAlign:'right',fontFamily:'monospace',fontWeight:500,color:'var(--musgo)'}}>
                             {ct.moneda==='USD'?'U$S ':'$ '}{Math.round(ct.monto_total||0).toLocaleString('es-AR')}
-                            {ct.moneda==='ARS' && parseFloat(ct.tipo_cambio)>0 && <div style={{fontSize:10,color:'var(--text-muted)'}}>≈ U$S {Math.round(ctMontoUSD(ct)).toLocaleString('es-AR')}</div>}
+                            {ct.moneda==='ARS' && parseFloat(ct.tipo_cambio)>0 && <div style={{fontSize:12,color:'var(--text-muted)'}}>≈ U$S {Math.round(ctMontoUSD(ct)).toLocaleString('es-AR')}</div>}
                           </td>
                           <td style={{color:'var(--text-muted)',whiteSpace:'nowrap'}}>{ct.fecha_entrega?new Date(ct.fecha_entrega+'T12:00:00').toLocaleDateString('es-AR',{day:'2-digit',month:'short',year:'2-digit'}):'—'}</td>
                           <td><span className={`cc ${ct.a_nombre==='Fer'?'chip-green':ct.a_nombre==='Leo'?'chip-amber':'chip-sky'}`}>{ct.a_nombre}</span></td>
-                          <td style={{fontSize:11,color:'var(--text-muted)',maxWidth:120,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}} title={ct.observaciones}>{ct.observaciones||'—'}</td>
+                          <td style={{fontSize:13,color:'var(--text-muted)',maxWidth:120,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}} title={ct.observaciones}>{ct.observaciones||'—'}</td>
                           <td>
                             <button onClick={()=>{ setCtEditando(ct); setShowFormCt(false) }}
-                              style={{ background:'transparent', border:'1px solid var(--border)', borderRadius:5, padding:'3px 8px', fontSize:11, cursor:'pointer', color:'var(--arcilla)', whiteSpace:'nowrap' }}>
+                              style={{ background:'transparent', border:'1px solid var(--border)', borderRadius:5, padding:'3px 8px', fontSize:13, cursor:'pointer', color:'var(--arcilla)', whiteSpace:'nowrap' }}>
                               Editar
                             </button>
                           </td>
@@ -1525,8 +1525,8 @@ export default function Ventas() {
                       ))}
                     </tbody>
                     <tfoot>
-                      <tr style={{background:'#F5F0E4',fontWeight:600}}>
-                        <td colSpan={5} style={{padding:'10px',fontSize:11,color:'var(--text-muted)'}}>{ctFiltrados.length} contratos</td>
+                      <tr style={{background:'#F6F4EC',fontWeight:600}}>
+                        <td colSpan={5} style={{padding:'10px',fontSize:13,color:'var(--text-muted)'}}>{ctFiltrados.length} contratos</td>
                         <td style={{padding:'10px',fontFamily:'monospace',textAlign:'right'}}>{totalCtVol.toLocaleString('es-AR')} tn</td>
                         <td style={{padding:'10px',fontFamily:'monospace',textAlign:'right',color:'var(--text-muted)'}}>U$S {precioMedioCt.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2})}/tn</td>
                         <td style={{padding:'10px',fontFamily:'monospace',textAlign:'right',color:'var(--musgo)'}}>U$S {Math.round(totalCtMonto).toLocaleString('es-AR')}</td>
@@ -1558,23 +1558,23 @@ export default function Ventas() {
                   <div style={{ display:'flex', alignItems:'center', gap:8 }}>
                     <div style={{ width:12, height:12, borderRadius:'50%', background:col }}/>
                     <h3 style={{ fontSize:14 }}>{gLabel(g)}</h3>
-                    <span style={{ fontSize:11, color:'var(--text-muted)' }}>{gViajes.length} viajes</span>
+                    <span style={{ fontSize:13, color:'var(--text-muted)' }}>{gViajes.length} viajes</span>
                   </div>
-                  <span style={{ fontSize:12, color: pctMerma > 3 ? '#993C1D' : 'var(--musgo)', fontWeight:600 }}>
+                  <span style={{ fontSize:13, color: pctMerma > 3 ? '#A4471B' : 'var(--musgo)', fontWeight:600 }}>
                     Pérdida total: {pctMerma.toFixed(2)}%
                   </span>
                 </div>
-                <div style={{ display:'flex', height:32, borderRadius:8, overflow:'hidden', marginBottom:12, fontSize:11, fontWeight:500 }}>
+                <div style={{ display:'flex', height:32, borderRadius:8, overflow:'hidden', marginBottom:12, fontSize:13, fontWeight:500 }}>
                   <div style={{ background:col, flex: gRomaneo, display:'flex', alignItems:'center', justifyContent:'center', color:'white', minWidth:60 }}>Romaneo</div>
-                  {gMermaVol > 0 && <div style={{ background:'#A0714F', flex:gMermaVol, display:'flex', alignItems:'center', justifyContent:'center', color:'white', minWidth:30 }}>vol</div>}
-                  {gMermaH > 0 && <div style={{ background:'#7A9EAD', flex:gMermaH, display:'flex', alignItems:'center', justifyContent:'center', color:'white', minWidth:30 }}>H</div>}
-                  {gMermaS > 0 && <div style={{ background:'#C8A96E', flex:gMermaS, display:'flex', alignItems:'center', justifyContent:'center', color:'white', minWidth:30 }}>S</div>}
+                  {gMermaVol > 0 && <div style={{ background:'#5E5A48', flex:gMermaVol, display:'flex', alignItems:'center', justifyContent:'center', color:'white', minWidth:30 }}>vol</div>}
+                  {gMermaH > 0 && <div style={{ background:'#3F86A5', flex:gMermaH, display:'flex', alignItems:'center', justifyContent:'center', color:'white', minWidth:30 }}>H</div>}
+                  {gMermaS > 0 && <div style={{ background:'#E3B23C', flex:gMermaS, display:'flex', alignItems:'center', justifyContent:'center', color:'white', minWidth:30 }}>S</div>}
                 </div>
                 <div style={{ display:'grid', gridTemplateColumns:'repeat(6,1fr)', gap:8 }}>
-                  {[['Neto campo',fmtTn(gNeto),'#7A9EAD'],['Descargado',fmtTn(gDescarg),'#4E7A8A'],['Merma vol.',fmtTn(gMermaVol),'#A0714F'],['Merma H.',fmtTn(gMermaH),'#7A9EAD'],['Merma S.',fmtTn(gMermaS),'#C8A96E'],['Neto Romaneo',fmtTn(gRomaneo),col]].map(([lbl,val,c]) => (
-                    <div key={lbl} style={{ background:'#FAF7F0', borderRadius:8, padding:'10px', textAlign:'center' }}>
-                      <div style={{ fontSize:10, color:'var(--text-muted)', fontWeight:500, textTransform:'uppercase', letterSpacing:'0.05em', marginBottom:4 }}>{lbl}</div>
-                      <div style={{ fontSize:13, fontWeight:600, color:c }}>{val}</div>
+                  {[['Neto campo',fmtTn(gNeto),'#3F86A5'],['Descargado',fmtTn(gDescarg),'#2C6A86'],['Merma vol.',fmtTn(gMermaVol),'#5E5A48'],['Merma H.',fmtTn(gMermaH),'#3F86A5'],['Merma S.',fmtTn(gMermaS),'#E3B23C'],['Neto Romaneo',fmtTn(gRomaneo),col]].map(([lbl,val,c]) => (
+                    <div key={lbl} style={{ background:'#F9F7F0', borderRadius:8, padding:'10px', textAlign:'center' }}>
+                      <div style={{ fontSize:12, color:'var(--text-muted)', fontWeight:500, textTransform: 'none', letterSpacing: 0, marginBottom:4 }}>{lbl}</div>
+                      <div style={{ fontSize:14, fontWeight:600, color:c }}>{val}</div>
                     </div>
                   ))}
                 </div>
@@ -1589,7 +1589,7 @@ export default function Ventas() {
       {tab === 'cosecha' && (
         <div>
           <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:14 }}>
-            <div style={{ fontSize:13, color:'var(--arcilla)' }}>
+            <div style={{ fontSize:14, color:'var(--arcilla)' }}>
               {cosecha.length} registros · {cosechaFiltrada.length} en filtro actual
             </div>
             <button className="btn btn-primary btn-sm" onClick={() => { setCosechaEdit(null); setShowCosecha(v => !v) }}>
@@ -1615,9 +1615,9 @@ export default function Ventas() {
               <thead><tr>
                 <th>Campaña</th><th>Fecha</th><th>Grano</th>
                 <th style={{ textAlign:'right' }}>Total (tn)</th>
-                <th style={{ textAlign:'right', color:'#A0714F' }}>Alquiler</th>
-                <th style={{ textAlign:'right', color:'#4A7C3F' }}>Fer</th>
-                <th style={{ textAlign:'right', color:'#C8A96E' }}>Leo</th>
+                <th style={{ textAlign:'right', color:'#5E5A48' }}>Alquiler</th>
+                <th style={{ textAlign:'right', color:'#2F6B2A' }}>Fer</th>
+                <th style={{ textAlign:'right', color:'#E3B23C' }}>Leo</th>
                 <th style={{ textAlign:'center' }}>Tipo dist.</th>
                 <th></th>
               </tr></thead>
@@ -1639,9 +1639,9 @@ export default function Ventas() {
                         </div>
                       </td>
                       <td style={{ textAlign:'right', fontWeight:600 }}>{fmtTn(total)}</td>
-                      <td style={{ textAlign:'right', color:'#A0714F' }}>{fmtTn(kgAlq)}</td>
-                      <td style={{ textAlign:'right', color:'#4A7C3F' }}>{fmtTn(kgFer)}</td>
-                      <td style={{ textAlign:'right', color:'#C8A96E' }}>{fmtTn(kgLeo)}</td>
+                      <td style={{ textAlign:'right', color:'#5E5A48' }}>{fmtTn(kgAlq)}</td>
+                      <td style={{ textAlign:'right', color:'#2F6B2A' }}>{fmtTn(kgFer)}</td>
+                      <td style={{ textAlign:'right', color:'#E3B23C' }}>{fmtTn(kgLeo)}</td>
                       <td style={{ textAlign:'center' }}>
                         <span className={`cc ${esPersonalizado ? 'chip-sky' : 'chip-muted'}`}>
                           {esPersonalizado ? 'Manual' : '27/50/50'}
@@ -1649,7 +1649,7 @@ export default function Ventas() {
                       </td>
                       <td>
                         <button onClick={() => { setCosechaEdit(c); setShowCosecha(false) }}
-                          style={{ background:'transparent', border:'1px solid var(--border)', borderRadius:5, padding:'3px 8px', fontSize:11, cursor:'pointer', color:'var(--arcilla)' }}>
+                          style={{ background:'transparent', border:'1px solid var(--border)', borderRadius:5, padding:'3px 8px', fontSize:13, cursor:'pointer', color:'var(--arcilla)' }}>
                           Editar
                         </button>
                       </td>
@@ -1665,52 +1665,52 @@ export default function Ventas() {
       {tab === 'distribucion' && (
         <div>
           {fCampanha.length !== 1 && (
-            <div style={{ padding:'10px 14px', background:'#F5EDD8', border:'1px solid #C8A96E', borderRadius:8, marginBottom:14, fontSize:12, color:'#6B3E22' }}>
+            <div style={{ padding:'10px 14px', background:'#FBEFC6', border:'1px solid #E3B23C', borderRadius:8, marginBottom:14, fontSize:13, color:'#6B3E22' }}>
               Seleccioná una campaña específica para ver la distribución correcta.
             </div>
           )}
           {distrib.length === 0 ? (
-            <div className="card" style={{ textAlign:'center', fontSize:13, color:'var(--arcilla)' }}>
+            <div className="card" style={{ textAlign:'center', fontSize:14, color:'var(--arcilla)' }}>
               No hay datos de cosecha para {fCampanha.join(', ')||'la campaña'}. Registrá la cosecha primero con el botón "+ Cosecha".
             </div>
           ) : distrib.map(d => (
             <div key={d.cat} className="card" style={{ marginBottom:16 }}>
               <div style={{ display:'flex', alignItems:'center', gap:10, marginBottom:16 }}>
-                <div style={{ width:14, height:14, borderRadius:'50%', background: GRANO_COLOR[d.grano] || '#4A7C3F' }}/>
+                <div style={{ width:14, height:14, borderRadius:'50%', background: GRANO_COLOR[d.grano] || '#2F6B2A' }}/>
                 <h3 style={{ fontSize:15 }}>{gLabel(d.grano)}</h3>
-                <span style={{ fontSize:12, color:'var(--text-muted)' }}>Cosecha total: {fmtTn(d.cosechaTotal)}</span>
+                <span style={{ fontSize:13, color:'var(--text-muted)' }}>Cosecha total: {fmtTn(d.cosechaTotal)}</span>
               </div>
-              <div style={{ display:'flex', height:36, borderRadius:8, overflow:'hidden', marginBottom:16, fontSize:11, fontWeight:500 }}>
-                <div style={{ flex: d.alquiler, background:'#A0714F', display:'flex', alignItems:'center', justifyContent:'center', color:'white', gap:4, minWidth:60 }}><span>{d.tieneKgPersonalizado ? 'Alquiler' : 'Alquiler 27%'}</span></div>
-                <div style={{ flex: d.cuotaFer, background:'#4A7C3F', display:'flex', alignItems:'center', justifyContent:'center', color:'white', gap:4, minWidth:50 }}><span>Fer</span></div>
-                <div style={{ flex: d.cuotaLeo, background:'#C8A96E', display:'flex', alignItems:'center', justifyContent:'center', color:'white', gap:4, minWidth:50 }}><span>Leo</span></div>
+              <div style={{ display:'flex', height:36, borderRadius:8, overflow:'hidden', marginBottom:16, fontSize:13, fontWeight:500 }}>
+                <div style={{ flex: d.alquiler, background:'#5E5A48', display:'flex', alignItems:'center', justifyContent:'center', color:'white', gap:4, minWidth:60 }}><span>{d.tieneKgPersonalizado ? 'Alquiler' : 'Alquiler 27%'}</span></div>
+                <div style={{ flex: d.cuotaFer, background:'#2F6B2A', display:'flex', alignItems:'center', justifyContent:'center', color:'white', gap:4, minWidth:50 }}><span>Fer</span></div>
+                <div style={{ flex: d.cuotaLeo, background:'#E3B23C', display:'flex', alignItems:'center', justifyContent:'center', color:'white', gap:4, minWidth:50 }}><span>Leo</span></div>
               </div>
               <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:12 }}>
-                <div style={{ background:'#FAF3EC', border:'1px solid #D8C9A8', borderRadius:10, padding:'14px' }}>
-                  <div style={{ fontSize:10, fontWeight:600, color:'#A0714F', textTransform:'uppercase', letterSpacing:'0.06em', marginBottom:8 }}>Alquiler — Padre</div>
-                  <div style={{ fontSize:10, color:'var(--text-muted)', marginBottom:10 }}>Ketopy · Giaguaro · Dario</div>
-                  <div style={{ marginBottom:8 }}><div style={{ fontSize:11, color:'var(--text-muted)', marginBottom:2 }}>Le corresponde</div><div style={{ fontSize:18, fontWeight:600, color:'#A0714F' }}>{fmtTn(d.alquiler)}</div></div>
+                <div style={{ background:'#FAF3EC', border:'1px solid #DAD5C3', borderRadius:10, padding:'14px' }}>
+                  <div style={{ fontSize:12, fontWeight:600, color:'#5E5A48', textTransform: 'none', letterSpacing: 0, marginBottom:8 }}>Alquiler — Padre</div>
+                  <div style={{ fontSize:12, color:'var(--text-muted)', marginBottom:10 }}>Ketopy · Giaguaro · Dario</div>
+                  <div style={{ marginBottom:8 }}><div style={{ fontSize:13, color:'var(--text-muted)', marginBottom:2 }}>Le corresponde</div><div style={{ fontSize:18, fontWeight:600, color:'#5E5A48' }}>{fmtTn(d.alquiler)}</div></div>
                   <div style={{ display:'flex', justifyContent:'space-between', marginBottom:6 }}>
-                    <div><div style={{ fontSize:11, color:'var(--text-muted)' }}>Entregado</div><div style={{ fontSize:14, fontWeight:600, color:'#4A7C3F' }}>{fmtTn(d.entregadoAlquiler)}</div></div>
-                    <div style={{ textAlign:'right' }}><div style={{ fontSize:11, color:'var(--text-muted)' }}>Pendiente</div><div style={{ fontSize:14, fontWeight:600, color: d.restanteAlquiler > 0 ? '#993C1D' : '#4A7C3F' }}>{d.restanteAlquiler > 0 ? fmtTn(d.restanteAlquiler) : '✓ Completo'}</div></div>
+                    <div><div style={{ fontSize:13, color:'var(--text-muted)' }}>Entregado</div><div style={{ fontSize:14, fontWeight:600, color:'#2F6B2A' }}>{fmtTn(d.entregadoAlquiler)}</div></div>
+                    <div style={{ textAlign:'right' }}><div style={{ fontSize:13, color:'var(--text-muted)' }}>Pendiente</div><div style={{ fontSize:14, fontWeight:600, color: d.restanteAlquiler > 0 ? '#A4471B' : '#2F6B2A' }}>{d.restanteAlquiler > 0 ? fmtTn(d.restanteAlquiler) : '✓ Completo'}</div></div>
                   </div>
-                  <div style={{ height:8, background:'#E8D5A3', borderRadius:4, overflow:'hidden' }}><div style={{ height:8, borderRadius:4, background:'#A0714F', width:`${Math.min(d.alquiler > 0 ? d.entregadoAlquiler/d.alquiler*100 : 0, 100)}%`, transition:'width .5s' }}/></div>
-                  <div style={{ fontSize:11, color:'var(--text-muted)', marginTop:4, textAlign:'right' }}>{d.alquiler > 0 ? Math.round(d.entregadoAlquiler/d.alquiler*100) : 0}% entregado</div>
+                  <div style={{ height:8, background:'#EAE5D5', borderRadius:4, overflow:'hidden' }}><div style={{ height:8, borderRadius:4, background:'#5E5A48', width:`${Math.min(d.alquiler > 0 ? d.entregadoAlquiler/d.alquiler*100 : 0, 100)}%`, transition:'width .5s' }}/></div>
+                  <div style={{ fontSize:13, color:'var(--text-muted)', marginTop:4, textAlign:'right' }}>{d.alquiler > 0 ? Math.round(d.entregadoAlquiler/d.alquiler*100) : 0}% entregado</div>
                 </div>
                 {[
-                  { nombre:'Fer', cuota: d.cuotaFer, vendido: d.vendidoFer, restante: d.restanteFer, ct: d.ctFerKg, col:'#4A7C3F', bg:'#F0F7EE', border:'#9DC87A' },
-                  { nombre:'Leo', cuota: d.cuotaLeo, vendido: d.vendidoLeo, restante: d.restanteLeo, ct: d.ctLeoKg, col:'#C8A96E', bg:'#FAF5EC', border:'#D8C9A8' },
+                  { nombre:'Fer', cuota: d.cuotaFer, vendido: d.vendidoFer, restante: d.restanteFer, ct: d.ctFerKg, col:'#2F6B2A', bg:'#F0F7EE', border:'#9DC87A' },
+                  { nombre:'Leo', cuota: d.cuotaLeo, vendido: d.vendidoLeo, restante: d.restanteLeo, ct: d.ctLeoKg, col:'#E3B23C', bg:'#F9F7F0', border:'#DAD5C3' },
                 ].map(p => (
                   <div key={p.nombre} style={{ background: p.bg, border:`1px solid ${p.border}`, borderRadius:10, padding:'14px' }}>
-                    <div style={{ fontSize:10, fontWeight:600, color: p.col, textTransform:'uppercase', letterSpacing:'0.06em', marginBottom:8 }}>{p.nombre}</div>
-                    <div style={{ fontSize:10, color:'var(--text-muted)', marginBottom:10 }}>{d.tieneKgPersonalizado ? 'kg asignados' : '50% del disponible'}</div>
-                    <div style={{ marginBottom:8 }}><div style={{ fontSize:11, color:'var(--text-muted)', marginBottom:2 }}>Le corresponde</div><div style={{ fontSize:18, fontWeight:600, color: p.col }}>{fmtTn(p.cuota)}</div></div>
+                    <div style={{ fontSize:12, fontWeight:600, color: p.col, textTransform: 'none', letterSpacing: 0, marginBottom:8 }}>{p.nombre}</div>
+                    <div style={{ fontSize:12, color:'var(--text-muted)', marginBottom:10 }}>{d.tieneKgPersonalizado ? 'kg asignados' : '50% del disponible'}</div>
+                    <div style={{ marginBottom:8 }}><div style={{ fontSize:13, color:'var(--text-muted)', marginBottom:2 }}>Le corresponde</div><div style={{ fontSize:18, fontWeight:600, color: p.col }}>{fmtTn(p.cuota)}</div></div>
                     <div style={{ display:'flex', justifyContent:'space-between', marginBottom:6 }}>
-                      <div><div style={{ fontSize:11, color:'var(--text-muted)' }}>Ya vendió</div><div style={{ fontSize:14, fontWeight:600, color:'#4A7C3F' }}>{fmtTn(p.vendido)}</div></div>
-                      <div style={{ textAlign:'right' }}><div style={{ fontSize:11, color:'var(--text-muted)' }}>Le queda</div><div style={{ fontSize:14, fontWeight:600, color: p.restante > 0 ? '#993C1D' : '#4A7C3F' }}>{p.restante > 0 ? fmtTn(p.restante) : '✓ Todo vendido'}</div></div>
+                      <div><div style={{ fontSize:13, color:'var(--text-muted)' }}>Ya vendió</div><div style={{ fontSize:14, fontWeight:600, color:'#2F6B2A' }}>{fmtTn(p.vendido)}</div></div>
+                      <div style={{ textAlign:'right' }}><div style={{ fontSize:13, color:'var(--text-muted)' }}>Le queda</div><div style={{ fontSize:14, fontWeight:600, color: p.restante > 0 ? '#A4471B' : '#2F6B2A' }}>{p.restante > 0 ? fmtTn(p.restante) : '✓ Todo vendido'}</div></div>
                     </div>
-                    <div style={{ height:8, background:'#E8D5A3', borderRadius:4, overflow:'hidden' }}><div style={{ height:8, borderRadius:4, background: p.col, width:`${Math.min(p.cuota > 0 ? p.vendido/p.cuota*100 : 0, 100)}%`, transition:'width .5s' }}/></div>
-                    <div style={{ fontSize:11, color:'var(--text-muted)', marginTop:4, textAlign:'right' }}>{p.cuota > 0 ? Math.round(p.vendido/p.cuota*100) : 0}% vendido</div>
+                    <div style={{ height:8, background:'#EAE5D5', borderRadius:4, overflow:'hidden' }}><div style={{ height:8, borderRadius:4, background: p.col, width:`${Math.min(p.cuota > 0 ? p.vendido/p.cuota*100 : 0, 100)}%`, transition:'width .5s' }}/></div>
+                    <div style={{ fontSize:13, color:'var(--text-muted)', marginTop:4, textAlign:'right' }}>{p.cuota > 0 ? Math.round(p.vendido/p.cuota*100) : 0}% vendido</div>
                     {p.ct > 0 && (() => {
                       const tn      = n => ((n||0)/1000).toLocaleString('es-AR',{minimumFractionDigits:1,maximumFractionDigits:1})+' tn'
                       const queda   = Math.max(0, p.restante)
@@ -1721,15 +1721,15 @@ export default function Ventas() {
                       return (
                         <div style={{ marginTop:10, paddingTop:8, borderTop:`1px dashed ${p.border}` }}>
                           <div style={{ display:'flex', justifyContent:'space-between', alignItems:'baseline', marginBottom:4 }}>
-                            <span style={{ fontSize:10, color:'var(--text-muted)', textTransform:'uppercase', letterSpacing:'0.05em' }}>De lo que queda</span>
-                            <span style={{ fontSize:11, color:'var(--text-muted)' }}>{tn(p.ct)} en contratos</span>
+                            <span style={{ fontSize:12, color:'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>De lo que queda</span>
+                            <span style={{ fontSize:13, color:'var(--text-muted)' }}>{tn(p.ct)} en contratos</span>
                           </div>
-                          <div style={{ display:'flex', height:8, borderRadius:4, overflow:'hidden', background:'#E8D5A3' }}>
+                          <div style={{ display:'flex', height:8, borderRadius:4, overflow:'hidden', background:'#EAE5D5' }}>
                             <div style={{ width:`${queda > 0 ? bajo/queda*100 : 0}%`, background:p.col, transition:'width .5s' }}/>
                           </div>
-                          <div style={{ display:'flex', justifyContent:'space-between', marginTop:4, fontSize:11 }}>
+                          <div style={{ display:'flex', justifyContent:'space-between', marginTop:4, fontSize:13 }}>
                             <span style={{ color:p.col, fontWeight:600 }}>{tn(bajo)} bajo contrato</span>
-                            <span style={{ color: deficit > 0 ? '#993C1D' : 'var(--text-muted)' }}>{deficit > 0 ? `⚠ faltan ${tn(deficit)}` : `${tn(libre)} libre`}</span>
+                            <span style={{ color: deficit > 0 ? '#A4471B' : 'var(--text-muted)' }}>{deficit > 0 ? `⚠ faltan ${tn(deficit)}` : `${tn(libre)} libre`}</span>
                           </div>
                         </div>
                       )

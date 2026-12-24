@@ -93,7 +93,7 @@ export default function Viajes() {
       <div className="flex-between mb-2">
         <div>
           <h2>Viajes al campo</h2>
-          <p style={{ fontSize: 12, color: 'var(--arcilla)', marginTop: 2 }}>
+          <p style={{ fontSize: 13, color: 'var(--arcilla)', marginTop: 2 }}>
             {viajesFiltrados.length}{viajes.length !== viajesFiltrados.length ? ' de ' + viajes.length : ''} visitas
           </p>
         </div>
@@ -126,7 +126,7 @@ export default function Viajes() {
 
       {/* Form */}
       {showForm && canEdit && (
-        <div className="card mb-3" style={{ background: '#F9F6EE', borderColor: 'var(--paja)' }}>
+        <div className="card mb-3" style={{ background: '#F9F7F0', borderColor: 'var(--paja)' }}>
           <h3 style={{ marginBottom: 14 }}>Nueva visita</h3>
           <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div className="grid-2">
@@ -151,10 +151,10 @@ export default function Viajes() {
                   <button key={c} type="button"
                     onClick={() => setForm({ ...form, categoria: c })}
                     style={{
-                      padding: '6px 12px', borderRadius: 20, fontSize: 12, cursor: 'pointer',
+                      padding: '6px 12px', borderRadius: 20, fontSize: 13, cursor: 'pointer',
                       border: '1px solid',
                       background: form.categoria === c ? 'var(--pasto)' : 'transparent',
-                      color: form.categoria === c ? '#F5F0E4' : 'var(--arcilla)',
+                      color: form.categoria === c ? '#F6F4EC' : 'var(--arcilla)',
                       borderColor: form.categoria === c ? 'var(--pasto)' : 'var(--border)',
                     }}>{c}</button>
                 ))}
@@ -183,30 +183,30 @@ export default function Viajes() {
       <div style={{ display:'flex', gap:14, marginBottom:14, flexWrap:'wrap', alignItems:'flex-start' }}>
 
         {/* Filtros */}
-        <div style={{ display:'flex', flexWrap:'wrap', gap:8, flex:1, padding:'10px 14px', background:'#FDFAF4', border:'1px solid #D8C9A8', borderRadius:10, alignItems:'flex-end' }}>
+        <div style={{ display:'flex', flexWrap:'wrap', gap:8, flex:1, padding:'10px 14px', background:'#FFFFFF', border:'1px solid #DAD5C3', borderRadius:10, alignItems:'flex-end' }}>
           <div style={{ display:'flex', flexDirection:'column', gap:3 }}>
-            <div style={{ fontSize:10, fontWeight:600, color:'#A08060', textTransform:'uppercase', letterSpacing:'0.05em' }}>Categoría</div>
+            <div style={{ fontSize:12, fontWeight:600, color:'#5E5A48', textTransform: 'none', letterSpacing: 0 }}>Categoría</div>
             <div style={{ display:'flex', gap:4, flexWrap:'wrap' }}>
               {['todas', ...CATEGORIAS].map(c => (
                 <button key={c} onClick={() => setFCategoria(c)}
-                  style={{ padding:'5px 10px', borderRadius:6, fontSize:11, cursor:'pointer', border:'1px solid', fontFamily:'inherit', whiteSpace:'nowrap',
+                  style={{ padding:'5px 10px', borderRadius:6, fontSize:13, cursor:'pointer', border:'1px solid', fontFamily:'inherit', whiteSpace:'nowrap',
                     background: fCategoria===c ? 'var(--pasto)' : 'transparent',
-                    color: fCategoria===c ? '#F5F0E4' : 'var(--arcilla)',
-                    borderColor: fCategoria===c ? 'var(--pasto)' : '#D8C9A8' }}>
+                    color: fCategoria===c ? '#F6F4EC' : 'var(--arcilla)',
+                    borderColor: fCategoria===c ? 'var(--pasto)' : '#DAD5C3' }}>
                   {c === 'todas' ? 'Todas' : c}
                 </button>
               ))}
             </div>
           </div>
           <div style={{ display:'flex', flexDirection:'column', gap:3 }}>
-            <div style={{ fontSize:10, fontWeight:600, color:'#A08060', textTransform:'uppercase', letterSpacing:'0.05em' }}>Quién</div>
+            <div style={{ fontSize:12, fontWeight:600, color:'#5E5A48', textTransform: 'none', letterSpacing: 0 }}>Quién</div>
             <div style={{ display:'flex', gap:4 }}>
               {['todos', ...quienes].map(q => (
                 <button key={q} onClick={() => setFQuien(q)}
-                  style={{ padding:'5px 10px', borderRadius:6, fontSize:11, cursor:'pointer', border:'1px solid', fontFamily:'inherit',
-                    background: fQuien===q ? '#7A9EAD' : 'transparent',
+                  style={{ padding:'5px 10px', borderRadius:6, fontSize:13, cursor:'pointer', border:'1px solid', fontFamily:'inherit',
+                    background: fQuien===q ? '#3F86A5' : 'transparent',
                     color: fQuien===q ? '#fff' : 'var(--arcilla)',
-                    borderColor: fQuien===q ? '#7A9EAD' : '#D8C9A8' }}>
+                    borderColor: fQuien===q ? '#3F86A5' : '#DAD5C3' }}>
                   {q === 'todos' ? 'Todos' : q}
                 </button>
               ))}
@@ -214,7 +214,7 @@ export default function Viajes() {
           </div>
           {(fCategoria !== 'todas' || fQuien !== 'todos') && (
             <button onClick={() => { setFCategoria('todas'); setFQuien('todos') }}
-              style={{ padding:'5px 10px', borderRadius:6, fontSize:11, cursor:'pointer', border:'1px solid #D8C9A8', background:'transparent', color:'var(--arcilla)', fontFamily:'inherit' }}>
+              style={{ padding:'5px 10px', borderRadius:6, fontSize:13, cursor:'pointer', border:'1px solid #DAD5C3', background:'transparent', color:'var(--arcilla)', fontFamily:'inherit' }}>
               Limpiar
             </button>
           )}
@@ -222,19 +222,19 @@ export default function Viajes() {
 
         {/* Panel por categoría */}
         {porCategoria.length > 0 && (
-          <div style={{ minWidth:180, background:'#FDFAF4', border:'1px solid #D8C9A8', borderRadius:10, padding:'12px 14px' }}>
-            <div style={{ fontSize:11, fontWeight:600, color:'#A08060', textTransform:'uppercase', letterSpacing:'0.05em', marginBottom:10 }}>Por categoría</div>
+          <div style={{ minWidth:180, background:'#FFFFFF', border:'1px solid #DAD5C3', borderRadius:10, padding:'12px 14px' }}>
+            <div style={{ fontSize:13, fontWeight:600, color:'#5E5A48', textTransform: 'none', letterSpacing: 0, marginBottom:10 }}>Por categoría</div>
             {porCategoria.map(({cat, total, fer, leo}) => (
               <div key={cat} style={{ marginBottom:8, cursor:'pointer' }} onClick={() => setFCategoria(fCategoria===cat?'todas':cat)}>
                 <div style={{ display:'flex', justifyContent:'space-between', marginBottom:3 }}>
-                  <span style={{ fontSize:11, color: fCategoria===cat?'var(--pasto)':'var(--tierra)', fontWeight: fCategoria===cat?600:400 }}>{cat}</span>
-                  <span style={{ fontSize:11, fontWeight:600, color:'var(--tierra)' }}>{total}</span>
+                  <span style={{ fontSize:13, color: fCategoria===cat?'var(--pasto)':'var(--tierra)', fontWeight: fCategoria===cat?600:400 }}>{cat}</span>
+                  <span style={{ fontSize:13, fontWeight:600, color:'var(--tierra)' }}>{total}</span>
                 </div>
-                <div style={{ height:6, background:'#E8D5A3', borderRadius:3, overflow:'hidden', marginBottom:3 }}>
-                  <div style={{ height:6, background: fCategoria===cat?'var(--pasto)':'#7A9EAD', borderRadius:3, width:(total/maxCat*100)+'%' }}/>
+                <div style={{ height:6, background:'#EAE5D5', borderRadius:3, overflow:'hidden', marginBottom:3 }}>
+                  <div style={{ height:6, background: fCategoria===cat?'var(--pasto)':'#3F86A5', borderRadius:3, width:(total/maxCat*100)+'%' }}/>
                 </div>
-                <div style={{ display:'flex', gap:6, fontSize:10, color:'var(--text-muted)' }}>
-                  {fer > 0 && <span style={{color:'#2E4F26'}}>Fer: {fer}</span>}
+                <div style={{ display:'flex', gap:6, fontSize:12, color:'var(--text-muted)' }}>
+                  {fer > 0 && <span style={{color:'#1F3A1B'}}>Fer: {fer}</span>}
                   {leo > 0 && <span style={{color:'#6B3E22'}}>Leo: {leo}</span>}
                 </div>
               </div>
@@ -246,11 +246,11 @@ export default function Viajes() {
       {/* List */}
       <div className="card" style={{ padding: 0 }}>
         {loading ? (
-          <div style={{ padding: 32, textAlign: 'center', color: 'var(--arcilla)', fontSize: 13 }}>
+          <div style={{ padding: 32, textAlign: 'center', color: 'var(--arcilla)', fontSize: 14 }}>
             Cargando...
           </div>
         ) : viajesFiltrados.length === 0 ? (
-          <div style={{ padding: 32, textAlign: 'center', color: 'var(--arcilla)', fontSize: 13 }}>
+          <div style={{ padding: 32, textAlign: 'center', color: 'var(--arcilla)', fontSize: 14 }}>
             Todavía no hay visitas registradas
           </div>
         ) : (
@@ -261,7 +261,7 @@ export default function Viajes() {
               if (isEdit) return (
                 <form key={v.id} onSubmit={handleUpdate} style={{
                   padding: '12px 16px', borderBottom: i < viajesFiltrados.length - 1 ? '1px solid var(--border-light)' : 'none',
-                  background: '#FFF9EE', display: 'flex', flexDirection: 'column', gap: 10
+                  background: '#FDF8E6', display: 'flex', flexDirection: 'column', gap: 10
                 }}>
                   <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                     <div className="field" style={{ minWidth: 130 }}>
@@ -281,9 +281,9 @@ export default function Viajes() {
                       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                         {CATEGORIAS.map(c => (
                           <button key={c} type="button" onClick={() => setEditando(p => ({ ...p, categoria: c }))}
-                            style={{ padding: '5px 10px', borderRadius: 20, fontSize: 11, cursor: 'pointer', border: '1px solid', fontFamily: 'inherit',
+                            style={{ padding: '5px 10px', borderRadius: 20, fontSize: 13, cursor: 'pointer', border: '1px solid', fontFamily: 'inherit',
                               background: editando.categoria === c ? 'var(--pasto)' : 'transparent',
-                              color: editando.categoria === c ? '#F5F0E4' : 'var(--arcilla)',
+                              color: editando.categoria === c ? '#F6F4EC' : 'var(--arcilla)',
                               borderColor: editando.categoria === c ? 'var(--pasto)' : 'var(--border)' }}>
                             {c}
                           </button>
@@ -303,7 +303,7 @@ export default function Viajes() {
                     <button className="btn btn-primary btn-sm" type="submit">✓ Guardar</button>
                     <button className="btn btn-secondary btn-sm" type="button" onClick={() => setEditando(null)}>Cancelar</button>
                     <button type="button" onClick={() => handleDelete(v.id)}
-                      style={{ marginLeft: 'auto', padding: '4px 10px', borderRadius: 6, fontSize: 11, cursor: 'pointer', border: '1px solid #F0997B', background: '#FAECE7', color: '#993C1D', fontFamily: 'inherit' }}>
+                      style={{ marginLeft: 'auto', padding: '4px 10px', borderRadius: 6, fontSize: 13, cursor: 'pointer', border: '1px solid #F0997B', background: '#FAECE7', color: '#A4471B', fontFamily: 'inherit' }}>
                       🗑 Eliminar
                     </button>
                   </div>
@@ -316,30 +316,30 @@ export default function Viajes() {
                 }}>
                   <div style={{
                     width: 30, height: 30, borderRadius: '50%', flexShrink: 0,
-                    background: v.quien === 'Fer' ? 'var(--verde-light)' : '#F5EDD8',
+                    background: v.quien === 'Fer' ? 'var(--verde-light)' : '#FBEFC6',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: 11, fontWeight: 600,
+                    fontSize: 13, fontWeight: 600,
                     color: v.quien === 'Fer' ? 'var(--musgo)' : '#6B3E22'
                   }}>{v.quien}</div>
 
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                      <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--tierra)' }}>
+                      <span style={{ fontSize: 14, fontWeight: 500, color: 'var(--tierra)' }}>
                         {v.motivo || 'Visita al campo'}
                       </span>
                       <span className={`chip ${chipClass(v.categoria)}`}>{v.categoria}</span>
                     </div>
                     {v.observaciones && (
-                      <div style={{ fontSize: 12, color: 'var(--arcilla)', marginTop: 3 }}>{v.observaciones}</div>
+                      <div style={{ fontSize: 13, color: 'var(--arcilla)', marginTop: 3 }}>{v.observaciones}</div>
                     )}
-                    <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 3 }}>
+                    <div style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: 3 }}>
                       {new Date(v.fecha + 'T12:00:00').toLocaleDateString('es-AR', { day: '2-digit', month: 'short', year: 'numeric' })}
                     </div>
                   </div>
 
                   {canEdit && (
                     <button onClick={() => setEditando({ ...v })}
-                      style={{ flexShrink: 0, background: 'transparent', border: '1px solid var(--border)', borderRadius: 6, padding: '4px 10px', fontSize: 11, cursor: 'pointer', color: 'var(--arcilla)', fontFamily: 'inherit' }}>
+                      style={{ flexShrink: 0, background: 'transparent', border: '1px solid var(--border)', borderRadius: 6, padding: '4px 10px', fontSize: 13, cursor: 'pointer', color: 'var(--arcilla)', fontFamily: 'inherit' }}>
                       Editar
                     </button>
                   )}

@@ -60,7 +60,7 @@ function centroLL(coords) {
   return coords.reduce(([a, b], [x, y]) => [a + x / n, b + y / n], [0, 0])
 }
 
-const C = { highlight:'#4A7C3F', trabajo:'#2B7BB9', precaucion:'#D0342C' }
+const C = { highlight:'#2F6B2A', trabajo:'#2B7BB9', precaucion:'#D0342C' }
 
 // ── Componente principal ─────────────────────────────────────────────────────
 // Guarda todo en lng/lat, así la zona y las notas no dependen del tamaño del mapa.
@@ -196,7 +196,7 @@ const MapaLote = forwardRef(function MapaLote({
 
   const dibujando = modo === 'zona' || modo === 'precaucion'
   const colDib = modo === 'zona' ? C.trabajo : C.precaucion
-  const btn = (bg, bd, col) => ({ padding:'4px 10px', border:`1px solid ${bd}`, borderRadius:5, fontSize:11, background:bg, color:col, cursor:'pointer', fontFamily:'inherit' })
+  const btn = (bg, bd, col) => ({ padding:'4px 10px', border:`1px solid ${bd}`, borderRadius:5, fontSize:13, background:bg, color:col, cursor:'pointer', fontFamily:'inherit' })
   const haloTxt = { paintOrder:'stroke', stroke:'white', strokeWidth:3, strokeLinejoin:'round', pointerEvents:'none' }
 
   return (
@@ -215,24 +215,24 @@ const MapaLote = forwardRef(function MapaLote({
           )}
           {dibujando && (
             <>
-              <span style={{ fontSize:11, color:colDib, padding:'4px 8px', background:'#F5F5F5', borderRadius:5 }}>
+              <span style={{ fontSize:13, color:colDib, padding:'4px 8px', background:'#F5F5F5', borderRadius:5 }}>
                 {modo==='zona'?'Zona a trabajar':'Zona de precaución'}: tocá para agregar vértices ({vertices.length})
               </span>
               <button type="button" onClick={()=>setVertices(v=>v.slice(0,-1))} disabled={!vertices.length} style={btn('white','#ccc','#555')}>↶ Deshacer</button>
-              <button type="button" onClick={cerrarPoligono} disabled={vertices.length<3} style={{...btn('#EBF4E8','#9DC87A','#2E4F26'),opacity:vertices.length<3?0.5:1}}>✓ Cerrar zona</button>
+              <button type="button" onClick={cerrarPoligono} disabled={vertices.length<3} style={{...btn('#EBF4E8','#9DC87A','#1F3A1B'),opacity:vertices.length<3?0.5:1}}>✓ Cerrar zona</button>
               <button type="button" onClick={cancelarDibujo} style={btn('white','#ccc','#555')}>Cancelar</button>
             </>
           )}
           {modo === 'punto' && (
             <>
-              <span style={{ fontSize:11, color:C.precaucion, padding:'4px 8px', background:'#F5F5F5', borderRadius:5 }}>Tocá el mapa donde va la nota</span>
+              <span style={{ fontSize:13, color:C.precaucion, padding:'4px 8px', background:'#F5F5F5', borderRadius:5 }}>Tocá el mapa donde va la nota</span>
               <button type="button" onClick={cancelarDibujo} style={btn('white','#ccc','#555')}>Cancelar</button>
             </>
           )}
           {zona && modo === 'ver' && !pendiente && (
             <>
-              <span style={{ fontSize:11, color:'#1F5A87', padding:'4px 8px', background:'#E3EEF7', borderRadius:5 }}>~{zonaHa?.toFixed(1)} ha a trabajar</span>
-              <button type="button" onClick={borrarZona} style={btn('#FAECE7','#F0997B','#993C1D')}>✕ Borrar zona</button>
+              <span style={{ fontSize:13, color:'#1F5A87', padding:'4px 8px', background:'#E3EEF7', borderRadius:5 }}>~{zonaHa?.toFixed(1)} ha a trabajar</span>
+              <button type="button" onClick={borrarZona} style={btn('#FAECE7','#F0997B','#A4471B')}>✕ Borrar zona</button>
             </>
           )}
         </div>
@@ -241,20 +241,20 @@ const MapaLote = forwardRef(function MapaLote({
       {/* Texto para la anotación recién dibujada / en edición */}
       {editable && pendiente && (
         <div style={{ padding:'8px 10px', marginBottom:6, background:'#FFF6F5', border:'1px solid #E8968F', borderRadius:8 }}>
-          <div style={{ fontSize:11, fontWeight:600, color:'#A32820', marginBottom:5 }}>
+          <div style={{ fontSize:13, fontWeight:600, color:'#A32820', marginBottom:5 }}>
             {pendiente.tipo==='zona'?'⚠ ¿Qué hay en esta zona?':'📍 Texto de la nota'}
           </div>
           <div style={{ display:'flex', gap:4, flexWrap:'wrap', marginBottom:6 }}>
             {NOTAS_RAPIDAS.map(n => (
               <button type="button" key={n} onClick={()=>setTexto(t => t ? `${t} · ${n}` : n)}
-                style={{ padding:'2px 8px', borderRadius:20, fontSize:10, border:'1px solid #E8968F', background:'white', color:'#A32820', cursor:'pointer', fontFamily:'inherit' }}>{n}</button>
+                style={{ padding:'2px 8px', borderRadius:20, fontSize:12, border:'1px solid #E8968F', background:'white', color:'#A32820', cursor:'pointer', fontFamily:'inherit' }}>{n}</button>
             ))}
           </div>
           <div style={{ display:'flex', gap:6 }}>
             <input autoFocus value={texto} onChange={e=>setTexto(e.target.value)} placeholder="Ej: Ojo, soja nacida — no pisar"
               onKeyDown={e=>{ if(e.key==='Enter'){e.preventDefault();guardarPendiente()} if(e.key==='Escape'){setPendiente(null)} }}
-              style={{ flex:1, padding:'5px 8px', border:'1px solid #E8968F', borderRadius:5, fontSize:12, fontFamily:'inherit' }}/>
-            <button type="button" onClick={guardarPendiente} disabled={!texto.trim()} style={{...btn('#EBF4E8','#9DC87A','#2E4F26'),opacity:texto.trim()?1:0.5}}>✓ Guardar</button>
+              style={{ flex:1, padding:'5px 8px', border:'1px solid #E8968F', borderRadius:5, fontSize:13, fontFamily:'inherit' }}/>
+            <button type="button" onClick={guardarPendiente} disabled={!texto.trim()} style={{...btn('#EBF4E8','#9DC87A','#1F3A1B'),opacity:texto.trim()?1:0.5}}>✓ Guardar</button>
             <button type="button" onClick={()=>setPendiente(null)} style={btn('white','#ccc','#555')}>Cancelar</button>
           </div>
         </div>
@@ -264,7 +264,7 @@ const MapaLote = forwardRef(function MapaLote({
         ref={svgRef}
         width={width} height={height}
         viewBox={`0 0 ${width} ${height}`}
-        style={{ border:'1px solid #D8C9A8', borderRadius:8, background:'#f0ece4', maxWidth:'100%', height:'auto', touchAction: drag||dibujando ? 'none' : 'auto',
+        style={{ border:'1px solid #DAD5C3', borderRadius:8, background:'#f0ece4', maxWidth:'100%', height:'auto', touchAction: drag||dibujando ? 'none' : 'auto',
           cursor: modo!=='ver' ? 'crosshair' : drag ? 'grabbing' : 'default' }}
         onClick={handleSvgClick}
         onDoubleClick={handleSvgDblClick}
@@ -300,8 +300,8 @@ const MapaLote = forwardRef(function MapaLote({
           return (
             <g key={`label-${f.properties.id}`}>
               <text x={cx} y={cy-6} textAnchor="middle" fontSize={resaltado?13:10} fontWeight={resaltado?700:400}
-                fill={resaltado?'#2E4F26':'#5a7040'} style={{pointerEvents:'none'}}>{f.properties.nombre}</text>
-              <text x={cx} y={cy+8} textAnchor="middle" fontSize={resaltado?11:9} fill={resaltado?'#2E4F26':'#7a8a6a'}
+                fill={resaltado?'#1F3A1B':'#5a7040'} style={{pointerEvents:'none'}}>{f.properties.nombre}</text>
+              <text x={cx} y={cy+8} textAnchor="middle" fontSize={resaltado?11:9} fill={resaltado?'#1F3A1B':'#7a8a6a'}
                 style={{pointerEvents:'none'}}>{f.properties.area_ha} ha</text>
             </g>
           )
@@ -371,12 +371,12 @@ const MapaLote = forwardRef(function MapaLote({
       {anots.length > 0 && (
         <div style={{ marginTop:6, display:'flex', flexDirection:'column', gap:3 }}>
           {anots.map((a, i) => (
-            <div key={i} style={{ display:'flex', alignItems:'center', gap:6, fontSize:11, padding:'3px 8px', background:'#FFF6F5', border:'1px solid #F3C4BF', borderRadius:6 }}>
-              <span style={{ minWidth:18, height:18, borderRadius:9, background:C.precaucion, color:'white', fontWeight:700, fontSize:10, display:'inline-flex', alignItems:'center', justifyContent:'center' }}>{i+1}</span>
+            <div key={i} style={{ display:'flex', alignItems:'center', gap:6, fontSize:13, padding:'3px 8px', background:'#FFF6F5', border:'1px solid #F3C4BF', borderRadius:6 }}>
+              <span style={{ minWidth:18, height:18, borderRadius:9, background:C.precaucion, color:'white', fontWeight:700, fontSize:12, display:'inline-flex', alignItems:'center', justifyContent:'center' }}>{i+1}</span>
               <span style={{ flex:1, color:'#7A1F18' }}>{a.tipo==='zona'?'⚠':'📍'} {a.texto}{a.tipo==='zona'?<span style={{color:'#B0675F'}}> · ~{areaHaLngLat(a.coords).toFixed(0)} ha</span>:null}</span>
               {editable && <>
-                <button type="button" onClick={()=>editarAnot(i)} style={{ padding:'1px 6px', border:'1px solid #E8968F', borderRadius:4, background:'white', fontSize:10, cursor:'pointer', color:'#A32820' }}>✏</button>
-                <button type="button" onClick={()=>borrarAnot(i)} style={{ padding:'1px 6px', border:'1px solid #E8968F', borderRadius:4, background:'white', fontSize:10, cursor:'pointer', color:'#A32820' }}>✕</button>
+                <button type="button" onClick={()=>editarAnot(i)} style={{ padding:'1px 6px', border:'1px solid #E8968F', borderRadius:4, background:'white', fontSize:12, cursor:'pointer', color:'#A32820' }}>✏</button>
+                <button type="button" onClick={()=>borrarAnot(i)} style={{ padding:'1px 6px', border:'1px solid #E8968F', borderRadius:4, background:'white', fontSize:12, cursor:'pointer', color:'#A32820' }}>✕</button>
               </>}
             </div>
           ))}

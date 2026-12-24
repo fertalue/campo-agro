@@ -21,27 +21,27 @@ function fmtFecha(f) {
 
 const CHIP = { 'Fer':'chip-green', 'Leo':'chip-amber', 'ambos':'chip-sky' }
 const PROD_COLORS = {
-  'Soja':   '#4A7C3F', 'Maíz': '#C8A96E', 'Trigo': '#A0714F',
-  'Girasol':'#EF9F27', 'Sorgo':'#7A9EAD', 'Soja semilla':'#6A9E58',
+  'Soja':'#3F7A34',  'Maíz':'#E98A2E',  'Trigo':'#E3B23C', 
+  'Girasol':'#EF9F27', 'Sorgo':'#3F86A5', 'Soja semilla':'#8CC270',
 }
 
 const CSS = `
-.ct-chip{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500;}
-.chip-green{background:#EBF4E8;color:#2E4F26;}
-.chip-amber{background:#F5EDD8;color:#6B3E22;}
-.chip-sky{background:#E4F0F4;color:#2C5A6A;}
-.chip-muted{background:#EFECE4;color:#7A6040;}
-.ct-stat{background:#FDFAF4;border:1px solid #D8C9A8;border-radius:10px;padding:12px 14px;}
-.ct-sl{font-size:10px;color:#A08060;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px;}
-.ct-sv{font-size:18px;font-weight:600;color:#3B2E1E;line-height:1;}
-.ct-ss{font-size:11px;color:#A08060;margin-top:4px;}
-.ct-bar{height:3px;background:#E8D5A3;border-radius:2px;margin-top:8px;}
+.ct-chip{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:13px;font-weight:500;}
+.chip-green{background:#EBF4E8;color:#1F3A1B;}
+.chip-amber{background:#FBEFC6;color:#6B3E22;}
+.chip-sky{background:#E4F0F4;color:#24586F;}
+.chip-muted{background:#EFECE4;color:#5E5A48;}
+.ct-stat{background:#FFFFFF;border:1px solid #DAD5C3;border-radius:10px;padding:12px 14px;}
+.ct-sl{font-size:12px;color:#5E5A48;font-weight:500;letter-spacing:0;text-transform:none;margin-bottom:5px;}
+.ct-sv{font-size:18px;font-weight:600;color:#26251C;line-height:1;}
+.ct-ss{font-size:13px;color:#5E5A48;margin-top:4px;}
+.ct-bar{height:3px;background:#EAE5D5;border-radius:2px;margin-top:8px;}
 .ct-fill{height:3px;border-radius:2px;}
-.ct-tbl{width:100%;border-collapse:collapse;font-size:12px;}
-.ct-tbl th{text-align:left;padding:7px 10px;font-size:10px;font-weight:600;color:#A08060;letter-spacing:.05em;text-transform:uppercase;border-bottom:1px solid #D8C9A8;}
-.ct-tbl td{padding:10px 10px;border-bottom:1px solid #EDE0C8;color:#3B2E1E;vertical-align:middle;}
+.ct-tbl{width:100%;border-collapse:collapse;font-size:13px;}
+.ct-tbl th{text-align:left;padding:7px 10px;font-size:12px;font-weight:600;color:#5E5A48;letter-spacing:0;text-transform:none;border-bottom:1px solid #DAD5C3;}
+.ct-tbl td{padding:10px 10px;border-bottom:1px solid #E9E4D4;color:#26251C;vertical-align:middle;}
 .ct-tbl tr:last-child td{border-bottom:none;}
-.ct-tbl tr:hover td{background:#FDFAF0;}
+.ct-tbl tr:hover td{background:#F9F7F0;}
 .ct-prod-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;flex-shrink:0;}
 `
 
@@ -146,7 +146,7 @@ export default function Contratos() {
       <div className="flex-between mb-2">
         <div>
           <h2>Contratos</h2>
-          <p style={{ fontSize: 12, color: 'var(--arcilla)', marginTop: 2 }}>
+          <p style={{ fontSize: 13, color: 'var(--arcilla)', marginTop: 2 }}>
             {filtered.length} contratos · {fmtNum(totalVol)} tn · {fmtUSD(totalMonto, 0)}
           </p>
         </div>
@@ -160,7 +160,7 @@ export default function Contratos() {
 
       {/* Form */}
       {showForm && (
-        <div className="card mb-3" style={{ background: '#F9F6EE', borderColor: 'var(--paja)' }}>
+        <div className="card mb-3" style={{ background: '#F9F7F0', borderColor: 'var(--paja)' }}>
           <h3 style={{ marginBottom: 16 }}>Nuevo contrato</h3>
           <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div className="grid-2">
@@ -197,7 +197,7 @@ export default function Contratos() {
             {/* Monto calculado */}
             {monto > 0 && (
               <div style={{ background: 'var(--verde-light)', border: '1px solid var(--brote)', borderRadius: 8, padding: '10px 14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: 12, color: 'var(--musgo)' }}>Monto total calculado</span>
+                <span style={{ fontSize: 13, color: 'var(--musgo)' }}>Monto total calculado</span>
                 <span style={{ fontSize: 18, fontWeight: 600, color: 'var(--musgo)' }}>
                   {form.moneda === 'USD' ? 'U$S ' : '$ '}{fmtNum(monto, 0)}
                 </span>
@@ -211,10 +211,10 @@ export default function Contratos() {
                 <div style={{ display: 'flex', gap: 6 }}>
                   {['Fer','Leo','ambos'].map(o => (
                     <button key={o} type="button" onClick={() => f('a_nombre', o)} style={{
-                      flex: 1, padding: '8px 4px', borderRadius: 6, fontSize: 12, cursor: 'pointer',
+                      flex: 1, padding: '8px 4px', borderRadius: 6, fontSize: 13, cursor: 'pointer',
                       border: '1px solid', fontFamily: 'inherit',
                       background: form.a_nombre === o ? 'var(--pasto)' : 'transparent',
-                      color: form.a_nombre === o ? '#F5F0E4' : 'var(--arcilla)',
+                      color: form.a_nombre === o ? '#F6F4EC' : 'var(--arcilla)',
                       borderColor: form.a_nombre === o ? 'var(--pasto)' : 'var(--border)',
                     }}>{o}</button>
                   ))}
@@ -246,17 +246,17 @@ export default function Contratos() {
           ['fNombre',   setFNombre,   fNombre,   ['Todos','Fer','Leo','ambos']]
         ].map(([key, setter, val, opts]) => (
           <select key={key} value={val} onChange={e => setter(e.target.value)}
-            style={{ padding: '6px 8px', border: '1px solid #D8C9A8', borderRadius: 6, fontSize: 12, background: '#F5F0E4', color: '#3B2E1E', fontFamily: 'inherit' }}>
+            style={{ padding: '6px 8px', border: '1px solid #DAD5C3', borderRadius: 6, fontSize: 13, background: '#F6F4EC', color: '#26251C', fontFamily: 'inherit' }}>
             {opts.map(o => <option key={o}>{o}</option>)}
           </select>
         ))}
         <div style={{ marginLeft: 'auto', display: 'flex', gap: 4 }}>
           {[['tabla','Tabla'],['resumen','Resumen']].map(([id,lbl]) => (
             <button key={id} onClick={() => setVista(id)} style={{
-              padding: '6px 12px', borderRadius: 6, fontSize: 12, cursor: 'pointer',
+              padding: '6px 12px', borderRadius: 6, fontSize: 13, cursor: 'pointer',
               border: '1px solid', fontFamily: 'inherit',
               background: vista === id ? 'var(--pasto)' : 'transparent',
-              color: vista === id ? '#F5F0E4' : 'var(--arcilla)',
+              color: vista === id ? '#F6F4EC' : 'var(--arcilla)',
               borderColor: vista === id ? 'var(--pasto)' : 'var(--border)',
             }}>{lbl}</button>
           ))}
@@ -266,10 +266,10 @@ export default function Contratos() {
       {/* Stats */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,minmax(0,1fr))', gap: 10, marginBottom: 16 }}>
         {[
-          ['Volumen total', `${fmtNum(totalVol)} tn`, `${filtered.length} contratos`, '#4A7C3F'],
-          ['Precio medio', fmtUSD(precioMedio), 'por tonelada', '#7A9EAD'],
-          ['Monto total', fmtUSD(totalMonto, 0), 'todos los contratos', '#A0714F'],
-          ['Fer / Leo', `${fmtNum(byNombre['Fer']?.vol||0)} / ${fmtNum(byNombre['Leo']?.vol||0)} tn`, 'distribución', '#C8A96E'],
+          ['Volumen total', `${fmtNum(totalVol)} tn`, `${filtered.length} contratos`, '#2F6B2A'],
+          ['Precio medio', fmtUSD(precioMedio), 'por tonelada', '#3F86A5'],
+          ['Monto total', fmtUSD(totalMonto, 0), 'todos los contratos', '#5E5A48'],
+          ['Fer / Leo', `${fmtNum(byNombre['Fer']?.vol||0)} / ${fmtNum(byNombre['Leo']?.vol||0)} tn`, 'distribución', '#E3B23C'],
         ].map(([l,v,s,col]) => (
           <div className="ct-stat" key={l}>
             <div className="ct-sl">{l}</div>
@@ -286,21 +286,21 @@ export default function Contratos() {
           {/* Por producto */}
           <div className="card">
             <h3 style={{ marginBottom: 14, fontSize: 14 }}>Por producto</h3>
-            {prodList.length === 0 ? <div style={{ fontSize: 13, color: 'var(--arcilla)' }}>Sin datos</div>
+            {prodList.length === 0 ? <div style={{ fontSize: 14, color: 'var(--arcilla)' }}>Sin datos</div>
             : prodList.map(([prod, data]) => (
               <div key={prod} style={{ marginBottom: 10 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                     <div className="ct-prod-dot" style={{ background: PROD_COLORS[prod] || '#888' }} />
-                    <span style={{ fontSize: 13, fontWeight: 500 }}>{prod}</span>
-                    <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>({data.count} cont.)</span>
+                    <span style={{ fontSize: 14, fontWeight: 500 }}>{prod}</span>
+                    <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>({data.count} cont.)</span>
                   </div>
                   <div style={{ textAlign: 'right' }}>
-                    <span style={{ fontSize: 13, fontWeight: 600 }}>{fmtNum(data.vol)} tn</span>
-                    <span style={{ fontSize: 11, color: 'var(--text-muted)', marginLeft: 8 }}>{fmtUSD(data.monto, 0)}</span>
+                    <span style={{ fontSize: 14, fontWeight: 600 }}>{fmtNum(data.vol)} tn</span>
+                    <span style={{ fontSize: 13, color: 'var(--text-muted)', marginLeft: 8 }}>{fmtUSD(data.monto, 0)}</span>
                   </div>
                 </div>
-                <div style={{ height: 8, background: '#E8D5A3', borderRadius: 4, overflow: 'hidden' }}>
+                <div style={{ height: 8, background: '#EAE5D5', borderRadius: 4, overflow: 'hidden' }}>
                   <div style={{ height: 8, borderRadius: 4, background: PROD_COLORS[prod] || '#888', width: `${data.vol/maxVol*100}%`, transition: 'width .4s' }} />
                 </div>
               </div>
@@ -311,17 +311,17 @@ export default function Contratos() {
           <div className="card">
             <h3 style={{ marginBottom: 14, fontSize: 14 }}>Fer vs Leo</h3>
             {Object.entries(byNombre).map(([nombre, data]) => (
-              <div key={nombre} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 0', borderBottom: '1px solid #EDE0C8' }}>
-                <div style={{ width: 36, height: 36, borderRadius: '50%', background: nombre === 'Fer' ? '#EBF4E8' : nombre === 'Leo' ? '#F5EDD8' : '#E4F0F4', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 600, color: nombre === 'Fer' ? '#2E4F26' : nombre === 'Leo' ? '#6B3E22' : '#2C5A6A', flexShrink: 0 }}>
+              <div key={nombre} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 0', borderBottom: '1px solid #E9E4D4' }}>
+                <div style={{ width: 36, height: 36, borderRadius: '50%', background: nombre === 'Fer' ? '#EBF4E8' : nombre === 'Leo' ? '#FBEFC6' : '#E4F0F4', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 600, color: nombre === 'Fer' ? '#1F3A1B' : nombre === 'Leo' ? '#6B3E22' : '#24586F', flexShrink: 0 }}>
                   {nombre.slice(0,3)}
                 </div>
                 <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: 13, fontWeight: 500 }}>{nombre}</div>
-                  <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{fmtUSD(data.monto, 0)}</div>
+                  <div style={{ fontSize: 14, fontWeight: 500 }}>{nombre}</div>
+                  <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>{fmtUSD(data.monto, 0)}</div>
                 </div>
                 <div style={{ textAlign: 'right' }}>
                   <div style={{ fontSize: 16, fontWeight: 600 }}>{fmtNum(data.vol)} tn</div>
-                  <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>
+                  <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>
                     {totalVol > 0 ? Math.round(data.vol/totalVol*100) : 0}%
                   </div>
                 </div>
@@ -335,9 +335,9 @@ export default function Contratos() {
       {vista === 'tabla' && (
         <div className="card" style={{ padding: 0, overflowX: 'auto' }}>
           {loading ? (
-            <div style={{ padding: 32, textAlign: 'center', fontSize: 13, color: 'var(--arcilla)' }}>Cargando...</div>
+            <div style={{ padding: 32, textAlign: 'center', fontSize: 14, color: 'var(--arcilla)' }}>Cargando...</div>
           ) : filtered.length === 0 ? (
-            <div style={{ padding: 32, textAlign: 'center', fontSize: 13, color: 'var(--arcilla)' }}>Sin contratos con estos filtros</div>
+            <div style={{ padding: 32, textAlign: 'center', fontSize: 14, color: 'var(--arcilla)' }}>Sin contratos con estos filtros</div>
           ) : (
             <table className="ct-tbl">
               <thead>
@@ -372,14 +372,14 @@ export default function Contratos() {
                     <td>
                       <span className={`ct-chip ${CHIP[c.a_nombre]||'chip-muted'}`}>{c.a_nombre}</span>
                     </td>
-                    <td style={{ fontSize: 11, color: 'var(--text-muted)', maxWidth: 120, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                    <td style={{ fontSize: 13, color: 'var(--text-muted)', maxWidth: 120, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
                       title={c.observaciones}>{c.observaciones || '—'}</td>
                   </tr>
                 ))}
               </tbody>
               <tfoot>
-                <tr style={{ background: '#F5F0E4', fontWeight: 600 }}>
-                  <td colSpan={4} style={{ padding: '10px 10px', fontSize: 11, color: 'var(--text-muted)' }}>
+                <tr style={{ background: '#F6F4EC', fontWeight: 600 }}>
+                  <td colSpan={4} style={{ padding: '10px 10px', fontSize: 13, color: 'var(--text-muted)' }}>
                     {filtered.length} contratos
                   </td>
                   <td style={{ padding: '10px 10px', fontFamily: 'monospace' }}>{fmtNum(totalVol)} tn</td>

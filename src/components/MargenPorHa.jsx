@@ -1,9 +1,12 @@
 import { useState, useEffect, useMemo } from 'react'
 import { supabase } from '../lib/supabase'
+import { cargarMargen } from '../lib/costosCultivo'
+import { cultivoInfo, mayuscula } from '../lib/colores'
+import ReporteMargen from './ReporteMargen'
 import { calcularMargen, supuestoDe } from '../lib/margen'
 
-const COLOR = { ingreso: '#2F6B2A', costo: '#D08A3C', detalle: '#E3B27C', resultado: '#2F6B2A', perdida: '#A32D2D' }
-const RAYADO = c => `repeating-linear-gradient(45deg, ${c} 0 3px, #FDFAF4 3px 6px)`
+const COLOR = { ingreso: '#1F3A1B', costo: '#BFB595', detalle: '#D6CEB5', resultado: '#8FA584', margen: '#F2C230', perdida: '#A32D2D' }
+const RAYADO = c => `repeating-linear-gradient(45deg, ${c} 0 3px, #FFFFFF 3px 6px)`
 const num = v => parseFloat(v) || 0
 const fmt = (n, d = 0) => n == null || !isFinite(n) ? '—' : (Math.abs(n) < 0.5 && !d ? 0 : n).toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d })
 
@@ -23,16 +26,6 @@ const CAMPOS_CAMP = [
   ['amort_anios', 'Años de amortización'], ['ganancias_pct', 'Ganancias, tasa efectiva (%)'],
 ]
 const GENERALES_PRESUP = ['Generales', 'Administración', 'Mantenimiento', 'Financieros']
-
-async function traerTodo(armar) {
-  const out = []
-  for (let desde = 0; ; desde += 1000) {
-    const { data, error } = await armar().range(desde, desde + 999)
-    if (error) throw error
-    out.push(...data)
-    if (data.length < 1000) return out
-  }
-}
 
 // Arma los renglones de la cascada (USD/ha). Cada costo baja desde el acumulado anterior.
 function renglones(r, abiertos) {
@@ -77,7 +70,7 @@ function renglones(r, abiertos) {
   return out
 }
 
-export default function MargenPorHa({ camp, ciclos, matriz, categorias, generales, canEdit, onGuardado }) {
+export default function MargenPorHa({ camp, ciclos, matriz, categorias, generales, canEdit, onGuardado, sinConfirmar, onRevisar }) {
   const [d, setD] = useState(null)
   const [error, setError] = useState('')
   const [sel, setSel] = useState('Total')
@@ -88,19 +81,11 @@ export default function MargenPorHa({ camp, ciclos, matriz, categorias, generale
   const [form, setForm] = useState({})
   const [guardando, setGuardando] = useState(false)
   const [hover, setHover] = useState(null)
+  const [reporte, setReporte] = useState(false)
 
   async function cargar() {
     try {
-      const [contratos, cosechas, viajes, estructura, asig, supuestos, presupuesto] = await Promise.all([
-        traerTodo(() => supabase.from('contratos').select('id,campanha,producto,volumen,unidad,precio,moneda,tipo_cambio,t_alquiler,ajuste_usd_t').order('id')),
-        traerTodo(() => supabase.from('granos_cosecha').select('id,campanha,grano,neto_romaneo,kg_alquiler,kg_fer,kg_leo,ciclo_id').order('id')),
-        traerTodo(() => supabase.from('granos_viajes').select('id,campanha,grano,tipo,neto_romaneo,kg_descargados,neto').eq('tipo', 'Venta').order('id')),
-        traerTodo(() => supabase.from('costos').select('id,fecha,centro_costos,concepto,precio_total_sin_iva').in('centro_costos', ['Administrativo', 'Mantenimiento de infraestructura', 'Producción', 'Inversiones / infraestructura']).order('id')),
-        traerTodo(() => supabase.from('costos_asignacion').select('costo_id,categoria,destino').eq('destino', 'fuera').order('costo_id')),
-        traerTodo(() => supabase.from('margen_supuestos').select('*').order('campanha').order('grano')),
-        traerTodo(() => supabase.from('presupuesto_costos').select('*').order('campanha').order('grano').order('categoria')),
-      ])
-      setD({ contratos, cosechas, viajes, estructura, asig, supuestos, presupuesto })
+      setD(await cargarMargen())
       setError('')
     } catch (e) {
       setError('No se pudo calcular el margen: ' + (e.message || e))
@@ -123,6 +108,11 @@ export default function MargenPorHa({ camp, ciclos, matriz, categorias, generale
   const alternar = id => setAbiertos(a => ({ ...a, [id]: !a[id] }))
   const todoAbierto = abiertos.prod && abiertos['prod/Generales']
   const conFalta = filas.some(f => f.falta > 0.05)
+  const terminada = ciclos.length > 0 && ciclos.every(c => c.cosecha_terminada)
+  const netoSel = filas.find(f => f.id === 'neto')?.valor
+  const quien = actual === 'Total' ? `La ${camp}` : r.cultivos.includes(actual) ? mayuscula(cultivoInfo(actual).en) : actual.replace(' · ', ', ')
+  const titular = datos.ingreso == null ? `Costos de la ${camp}` : `${quien} ${terminada ? 'dejó' : 'proyecta'} ${fmt(netoSel)} USD por hectárea`
+  const rubros = [...datos.detalle].filter(x => x.usd > 0.5).sort((a, b) => b.usd - a.usd)
 
   // Tabla: mismos renglones para cada columna (se une por id, porque no todas tienen las mismas categorías)
   const tablas = Object.fromEntries(opciones.map(o => [o, Object.fromEntries(renglones(r.grupo[o], abiertos).map(f => [f.id, f]))]))
@@ -164,7 +154,7 @@ export default function MargenPorHa({ camp, ciclos, matriz, categorias, generale
     setGuardando(false)
   }
 
-  const inp = { width: 84, padding: '4px 6px', border: '1px solid #D8C9A8', borderRadius: 5, fontSize: 12, textAlign: 'right', background: '#FFF', color: '#3B2E1E', fontFamily: 'inherit' }
+  const inp = { width: 84, padding: '4px 6px', border: '1px solid #DAD5C3', borderRadius: 5, fontSize: 13, textAlign: 'right', background: '#FFF', color: '#26251C', fontFamily: 'inherit' }
   const campo = (k, etiqueta, gris) => (
     <input type="number" min="0" step="any" style={inp} disabled={!canEdit} aria-label={etiqueta}
       value={form[k] ?? guardado(k) ?? ''} placeholder={gris ?? ''} onChange={e => setForm(f => ({ ...f, [k]: e.target.value }))} />
@@ -179,7 +169,7 @@ export default function MargenPorHa({ camp, ciclos, matriz, categorias, generale
         ? <button type="button" aria-expanded={!!abiertos[f.id]} onClick={() => alternar(f.id)}
             style={{ border: 'none', background: 'none', padding: '4px 0', font: 'inherit', color: 'inherit', cursor: 'pointer', textAlign: 'left' }}>
             <span aria-hidden="true" style={{ display: 'inline-block', width: 14, color: '#6B3E22' }}>{abiertos[f.id] ? '▾' : '▸'}</span>
-            <span style={{ textDecoration: 'underline', textDecorationColor: '#C8A96E', textUnderlineOffset: 3 }}>{f.nombre}</span>
+            <span style={{ textDecoration: 'underline', textDecorationColor: '#E3B23C', textUnderlineOffset: 3 }}>{f.nombre}</span>
           </button>
         : f.nombre}
     </span>
@@ -200,28 +190,39 @@ export default function MargenPorHa({ camp, ciclos, matriz, categorias, generale
 
   return (
     <>
+      {reporte && <ReporteMargen camp={camp} ciclos={ciclos} r={r} onCerrar={() => setReporte(false)} />}
       {error && <div className="c-panel" style={{ color: '#A32D2D' }}>{error}</div>}
-      <div className="c-panel">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
-          <div className="c-pt" style={{ marginBottom: 0 }}>Margen por hectárea {camp} · USD/ha, sin IVA</div>
-          <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-            {r.hayPresupuesto && (
-              <div className="iva-tog">
-                <button className={`iva-b${proyectar ? ' on' : ''}`} onClick={() => setProyectar(true)}>Proyectado</button>
-                <button className={`iva-b${!proyectar ? ' on' : ''}`} onClick={() => setProyectar(false)}>Solo cargado</button>
-              </div>
-            )}
-            <div className="iva-tog">
-              <button className={`iva-b${!porLote ? ' on' : ''}`} onClick={() => setPorLote(false)}>Por cultivo</button>
-              <button className={`iva-b${porLote ? ' on' : ''}`} onClick={() => setPorLote(true)}>Por lote</button>
-            </div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '14px 28px', margin: '6px 0 16px' }}>
+        <div>
+          <h2 style={{ fontSize: 'clamp(30px, 4vw, 44px)', lineHeight: 1.02 }}>{titular}</h2>
+          <p style={{ margin: '6px 0 0', fontSize: 16, color: 'var(--text-muted)' }}>{datos.ingreso == null ? 'USD por hectárea, sin IVA' : `Margen neto en ${fmt(datos.ha)} ha: USD ${fmt(netoSel * datos.ha)}, sin IVA`}</p>
+        </div>
+        {r.grupo.Total.ingreso != null && <button className="btn btn-primary" onClick={() => setReporte(true)}>Armar reporte</button>}
+      </div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px 22px', marginBottom: 14 }}>
+        <div className="iva-tog" style={{ flexWrap: 'wrap' }}>
+          {opciones.map(o => <button key={o} className={`iva-b${actual === o ? ' on' : ''}`} onClick={() => setSel(o)}>{o === 'Total' ? 'Todo el campo' : o}</button>)}
+        </div>
+        <div className="iva-tog">
+          <button className={`iva-b${!porLote ? ' on' : ''}`} onClick={() => setPorLote(false)}>Por cultivo</button>
+          <button className={`iva-b${porLote ? ' on' : ''}`} onClick={() => setPorLote(true)}>Por lote</button>
+        </div>
+        {r.hayPresupuesto && !terminada && (
+          <div className="iva-tog">
+            <button className={`iva-b${proyectar ? ' on' : ''}`} onClick={() => setProyectar(true)}>Proyectado</button>
+            <button className={`iva-b${!proyectar ? ' on' : ''}`} onClick={() => setProyectar(false)}>Solo cargado</button>
           </div>
+        )}
+      </div>
+      {sinConfirmar > 0 && (
+        <div style={{ background: 'var(--aviso)', borderRadius: 8, padding: '12px 16px', marginBottom: 14, fontSize: 15 }}>
+          Faltan confirmar <strong style={{ fontWeight: 600 }}>{sinConfirmar} facturas</strong>. Hasta entonces estos números pueden cambiar.{' '}
+          <button onClick={onRevisar} style={{ background: 'none', border: 'none', padding: 0, font: 'inherit', fontWeight: 600, color: 'var(--pasto)', textDecoration: 'underline', cursor: 'pointer' }}>Revisarlas</button>
         </div>
-        <div className="iva-tog" style={{ flexWrap: 'wrap', marginBottom: 10 }}>
-          {opciones.map(o => <button key={o} className={`iva-b${actual === o ? ' on' : ''}`} onClick={() => setSel(o)}>{o}</button>)}
-        </div>
+      )}
+      <div className="c-panel" style={{ padding: '20px 22px' }}>
         {datos.ingreso == null && (
-          <div style={{ fontSize: 12, color: '#6B3E22', background: '#F5EDD8', borderRadius: 6, padding: '8px 10px', marginBottom: 10 }}>
+          <div style={{ fontSize: 13, color: '#6B3E22', background: '#FBEFC6', borderRadius: 6, padding: '8px 10px', marginBottom: 10 }}>
             Falta el ingreso ({r.faltan.join(', ').toLowerCase()}): se ven solo los costos. Para ver el margen, cargá el rinde y el precio esperados en Supuestos.
           </div>
         )}
@@ -230,7 +231,7 @@ export default function MargenPorHa({ camp, ciclos, matriz, categorias, generale
             {todoAbierto ? 'Cerrar detalle' : 'Desplegar costos'}
           </button>
           {conFalta && (
-            <span style={{ fontSize: 11, color: '#6B3E22', display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+            <span style={{ fontSize: 13, color: '#6B3E22', display: 'flex', gap: 12, flexWrap: 'wrap' }}>
               <span><span style={{ display: 'inline-block', width: 12, height: 10, background: COLOR.costo, borderRadius: 2, marginRight: 4 }} />Gastado</span>
               <span><span style={{ display: 'inline-block', width: 12, height: 10, background: RAYADO(COLOR.costo), border: `1px solid ${COLOR.costo}`, borderRadius: 2, marginRight: 4 }} />Falta, según presupuesto</span>
             </span>
@@ -238,41 +239,55 @@ export default function MargenPorHa({ camp, ciclos, matriz, categorias, generale
         </div>
         {filas.map(f => {
           const a = x(Math.min(f.desde, f.hasta)), b = x(Math.max(f.desde, f.hasta))
-          const color = f.tipo === 'resultado' && datos.ingreso == null ? COLOR.costo : f.tipo === 'resultado' && f.valor < 0 ? COLOR.perdida : COLOR[f.tipo]
+          const color = f.tipo === 'resultado' && datos.ingreso == null ? COLOR.costo : f.tipo === 'resultado' && f.valor < 0 ? COLOR.perdida : f.id === 'neto' || f.id === 'final' ? COLOR.margen : COLOR[f.tipo]
+          const fuerte = f.tipo === 'resultado' || f.tipo === 'ingreso'
           const parteFalta = f.falta > 0.05 && f.valor ? Math.min(1, f.falta / Math.abs(f.valor)) : 0
-          const barra = { position: 'absolute', top: f.nivel ? 9 : 6, height: f.nivel ? 10 : 16, borderRadius: 3 }
+          const barra = { position: 'absolute', top: f.nivel ? 11 : 5, height: f.nivel ? 12 : 26, borderRadius: 3 }
           const anchoFalta = (b - a) * parteFalta
           const izqFalta = datos.ingreso == null ? b - anchoFalta : a
           return (
             <div key={f.id} onMouseEnter={() => setHover(f.id)} onMouseLeave={() => setHover(null)}
-              style={{ display: 'grid', gridTemplateColumns: 'clamp(118px, 28%, 210px) 1fr 48px', gap: 8, alignItems: 'center', minHeight: 28, fontSize: 12, color: '#3B2E1E', borderTop: f.tipo === 'resultado' ? '1px solid #EDE0C8' : 'none', background: hover === f.id ? '#F5F0E4' : 'transparent' }}>
+              style={{ display: 'grid', gridTemplateColumns: 'clamp(118px, 28%, 230px) 1fr 58px', gap: 10, alignItems: 'center', minHeight: 36, fontSize: 15, color: '#26251C', borderTop: f.tipo === 'resultado' ? '1px solid #E9E4D4' : 'none', background: hover === f.id ? '#F6F4EC' : 'transparent' }}>
               <div>{nombreFila(f)}</div>
-              <div style={{ position: 'relative', height: 28 }}>
-                <div style={{ position: 'absolute', left: `${x(0)}%`, top: 0, bottom: 0, width: 1, background: '#D8C9A8' }} />
+              <div style={{ position: 'relative', height: 36 }}>
+                <div style={{ position: 'absolute', left: `${x(0)}%`, top: 0, bottom: 0, width: 1, background: '#DAD5C3' }} />
                 {parteFalta < 1 && <div style={{ ...barra, left: `${datos.ingreso == null ? a : a + anchoFalta}%`, width: `max(2px, ${b - a - anchoFalta}%)`, background: color }} />}
                 {parteFalta > 0 && <div style={{ ...barra, left: `${izqFalta}%`, width: `max(2px, ${anchoFalta}%)`, background: RAYADO(color), border: `1px solid ${color}`, boxSizing: 'border-box' }} />}
                 {hover === f.id && (
-                  <div style={{ position: 'absolute', right: 0, top: -24, zIndex: 5, background: '#3B2E1E', color: '#F5F0E4', fontSize: 11, padding: '4px 8px', borderRadius: 5, whiteSpace: 'nowrap', pointerEvents: 'none' }}>
+                  <div style={{ position: 'absolute', right: 0, top: -24, zIndex: 5, background: '#26251C', color: '#F6F4EC', fontSize: 13, padding: '4px 8px', borderRadius: 5, whiteSpace: 'nowrap', pointerEvents: 'none' }}>
                     {fmt(f.valor, 1)} USD/ha · {fmt(f.valor * datos.ha)} USD{parteFalta ? ` · falta ${fmt(f.falta, 1)}` : ''}{datos.ingreso ? ` · ${fmt(Math.abs(f.valor) / datos.ingreso * 100, 1)}% del ingreso` : ''}
                   </div>
                 )}
               </div>
-              <div style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums', fontWeight: f.tipo === 'resultado' || f.tipo === 'ingreso' ? 600 : 400 }}>{fmt(f.valor)}</div>
+              <div style={{ textAlign: 'right', ...(f.nivel ? {} : { fontFamily: 'var(--titulo)', fontWeight: 600, lineHeight: 1 }), fontSize: f.id === 'neto' ? 32 : f.nivel ? 15 : fuerte ? 24 : 21 }}>{fmt(f.valor)}</div>
             </div>
           )
         })}
       </div>
 
+      {rubros.length > 0 && (
+        <div className="c-panel">
+          <div className="c-pt">En qué se va la producción</div>
+          {rubros.map(x => (
+            <div key={x.nombre} style={{ display: 'grid', gridTemplateColumns: 'clamp(118px, 28%, 190px) 1fr 44px', gap: 12, alignItems: 'center', minHeight: 30, fontSize: 15 }}>
+              <span>{x.nombre}</span>
+              <div style={{ height: 16, background: '#EAE5D5', borderRadius: 3 }}><div style={{ height: 16, width: `${x.usd / rubros[0].usd * 100}%`, background: '#8A7F5F', borderRadius: 3 }} /></div>
+              <strong style={{ fontWeight: 600, textAlign: 'right' }}>{fmt(x.usd)}</strong>
+            </div>
+          ))}
+        </div>
+      )}
+
       <div className="c-panel" style={{ overflowX: 'auto' }}>
         <div className="c-pt">Comparación por {porLote ? 'lote' : 'cultivo'} · USD/ha</div>
         <table className="c-tbl">
-          <thead><tr><th></th>{opciones.map(o => <th key={o} style={der}>{o}<br />{fmt(r.grupo[o].ha)} ha</th>)}</tr></thead>
+          <thead><tr><th></th>{opciones.map(o => <th key={o} style={der}>{o !== 'Total' && <span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 3, background: cultivoInfo(o.split(' · ').pop()).color, marginRight: 6 }} />}{o}<br />{fmt(r.grupo[o].ha)} ha</th>)}</tr></thead>
           <tbody>
             <tr><td>Rinde (t/ha)</td>{opciones.map(o => <td key={o} style={der}>{r.grupo[o].rinde ? fmt(r.grupo[o].rinde, 2) : '—'}</td>)}</tr>
             <tr><td>Rinde de indiferencia (t/ha)</td>{opciones.map(o => <td key={o} style={der}>{r.grupo[o].indiferencia ? fmt(r.grupo[o].indiferencia, 2) : '—'}</td>)}</tr>
             <tr><td>Precio promedio (USD/t)</td>{opciones.map(o => <td key={o} style={der}>{r.grupo[o].precio ? fmt(r.grupo[o].precio, 1) : '—'}</td>)}</tr>
             {filasTabla.map(f => (
-              <tr key={f.id} style={f.tipo === 'resultado' ? { background: '#EDE0C8', fontWeight: 600 } : undefined}>
+              <tr key={f.id} style={f.tipo === 'resultado' ? { background: '#E9E4D4', fontWeight: 600 } : undefined}>
                 <td>{nombreFila(f)}</td>
                 {opciones.map(o => {
                   const t = tablas[o][f.id]
@@ -294,7 +309,7 @@ export default function MargenPorHa({ camp, ciclos, matriz, categorias, generale
             <table className="c-tbl">
               <thead><tr><th></th><th style={der}>USD/ha</th><th style={der}>USD</th></tr></thead>
               <tbody>{caja.map(([l, v], i) => (
-                <tr key={l} style={i === 3 ? { background: '#EDE0C8', fontWeight: 600 } : undefined}>
+                <tr key={l} style={i === 3 ? { background: '#E9E4D4', fontWeight: 600 } : undefined}>
                   <td>{l}</td><td style={der}>{fmt(v)}</td><td style={der}>{fmt(v * t.ha)}</td>
                 </tr>
               ))}</tbody>
@@ -325,7 +340,7 @@ export default function MargenPorHa({ camp, ciclos, matriz, categorias, generale
               })}</tbody>
             </table>
           </div>
-          <div style={{ fontSize: 11, color: '#7A5C3E', margin: '6px 0 12px' }}>Hasta tildar "Cosecha terminada", lo que falta cosechar se completa con el rinde esperado.</div>
+          <div style={{ fontSize: 13, color: '#5E5A48', margin: '6px 0 12px' }}>Hasta tildar "Cosecha terminada", lo que falta cosechar se completa con el rinde esperado.</div>
           <div style={{ overflowX: 'auto' }}>
             <table className="c-tbl">
               <thead><tr><th>Grano</th>{CAMPOS_GRANO.map(([c, l]) => <th key={c}>{l}</th>)}</tr></thead>
@@ -333,13 +348,13 @@ export default function MargenPorHa({ camp, ciclos, matriz, categorias, generale
             </table>
           </div>
           <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', margin: '10px 0' }}>
-            {CAMPOS_CAMP.map(([c, l]) => <label key={c} style={{ fontSize: 12 }}>{l}<br />{campo(`sup|*|${c}`, l, heredado('*', c))}</label>)}
+            {CAMPOS_CAMP.map(([c, l]) => <label key={c} style={{ fontSize: 13 }}>{l}<br />{campo(`sup|*|${c}`, l, heredado('*', c))}</label>)}
           </div>
-          <div style={{ fontSize: 11, color: '#7A5C3E', marginBottom: 8 }}>En gris, lo que se toma de la campaña anterior.</div>
+          <div style={{ fontSize: 13, color: '#5E5A48', marginBottom: 8 }}>En gris, lo que se toma de la campaña anterior.</div>
           {botonGuardar}
         </>}
         {panel === 'pre' && <>
-          <div style={{ fontSize: 12, color: '#3B2E1E', margin: '10px 0' }}>Gasto total que esperás en la campaña, en USD/ha. Mientras lo gastado sea menor, el margen proyectado cuenta la diferencia; si ya lo pasó, cuenta lo gastado.</div>
+          <div style={{ fontSize: 13, color: '#26251C', margin: '10px 0' }}>Gasto total que esperás en la campaña, en USD/ha. Mientras lo gastado sea menor, el margen proyectado cuenta la diferencia; si ya lo pasó, cuenta lo gastado.</div>
           <div style={{ overflowX: 'auto' }}>
             <table className="c-tbl">
               <thead>
@@ -363,7 +378,7 @@ export default function MargenPorHa({ camp, ciclos, matriz, categorias, generale
           <div style={{ marginTop: 10 }}>{botonGuardar}</div>
         </>}
       </div>
-      <div style={{ fontSize: 11, color: '#7A5C3E', lineHeight: 1.7 }}>
+      <div style={{ fontSize: 13, color: '#5E5A48', lineHeight: 1.7 }}>
         El ingreso es la cosecha por el precio promedio de lo propio; lo que queda sin entregar va al precio de Supuestos.<br />
         Los gastos comerciales son teóricos: valores generales por tonelada propia que se vende, sin importar en qué campaña se vendió o se facturó.<br />
         Administración, mantenimiento y financieros salen de Costos por fecha de factura (1 de julio a 30 de junio) y se reparten por hectárea.<br />

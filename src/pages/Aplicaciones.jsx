@@ -206,10 +206,10 @@ function FormAplicacion({ aplic, productosAlmacen, movimientosAlm, stockActual, 
     setSaving(false); onSave()
   }
 
-  const si = {padding:'7px 10px',border:'1px solid #D8C9A8',borderRadius:7,fontSize:13,fontFamily:'inherit',width:'100%',background:'#FDFAF4'}
+  const si = {padding:'7px 10px',border:'1px solid #DAD5C3',borderRadius:7,fontSize:14,fontFamily:'inherit',width:'100%',background:'#FFFFFF'}
 
   return (
-    <div className="card mb-3" style={{background:'#F9F6EE',borderColor:'var(--paja)'}}>
+    <div className="card mb-3" style={{background:'#F9F7F0',borderColor:'var(--paja)'}}>
       <h3 style={{marginBottom:14}}>{isEdit ? 'Editar orden' : 'Nueva orden de aplicación'}</h3>
       <form onSubmit={save} style={{display:'flex',flexDirection:'column',gap:14}}>
         {/* Datos generales */}
@@ -223,16 +223,16 @@ function FormAplicacion({ aplic, productosAlmacen, movimientosAlm, stockActual, 
                 const on = lotesSel.includes(l.id)
                 return (
                   <button type="button" key={l.id} onClick={()=>toggleLote(l.id)}
-                    style={{padding:'3px 10px',borderRadius:20,fontSize:11,cursor:'pointer',border:'1px solid',fontFamily:'inherit',
-                      background:on?'#EBF4E8':'white',borderColor:on?'var(--pasto)':'#D8C9A8',
-                      color:on?'#2E4F26':'var(--arcilla)',fontWeight:on?600:400}}>
+                    style={{padding:'3px 10px',borderRadius:20,fontSize:13,cursor:'pointer',border:'1px solid',fontFamily:'inherit',
+                      background:on?'#EBF4E8':'white',borderColor:on?'var(--pasto)':'#DAD5C3',
+                      color:on?'#1F3A1B':'var(--arcilla)',fontWeight:on?600:400}}>
                     {l.nombre} · {l.area_ha} ha
                   </button>
                 )
               })}
             </div>
             <input style={si} value={form.lote} onChange={e=>f('lote',e.target.value)} placeholder="Elegí lotes arriba o escribí (ej: Lote 2 (parte sur))"/>
-            <div style={{fontSize:10,color:'var(--text-muted)',marginTop:3}}>Catálogo: Lotes campaña {form.catalogo_lotes}</div>
+            <div style={{fontSize:12,color:'var(--text-muted)',marginTop:3}}>Catálogo: Lotes campaña {form.catalogo_lotes}</div>
           </div>
         </div>
         <div className="grid-2">
@@ -250,9 +250,9 @@ function FormAplicacion({ aplic, productosAlmacen, movimientosAlm, stockActual, 
           <div style={{display:'flex',gap:8}}>
             {TIPOS_APLIC.map(t=>(
               <button key={t.id} type="button" onClick={()=>f('tipo_aplicacion',t.id)}
-                style={{flex:1,padding:'8px',borderRadius:8,fontSize:13,cursor:'pointer',border:'1px solid',fontFamily:'inherit',
+                style={{flex:1,padding:'8px',borderRadius:8,fontSize:14,cursor:'pointer',border:'1px solid',fontFamily:'inherit',
                   background:form.tipo_aplicacion===t.id?'var(--tierra)':'transparent',
-                  color:form.tipo_aplicacion===t.id?'#F5F0E4':'var(--arcilla)',
+                  color:form.tipo_aplicacion===t.id?'#F6F4EC':'var(--arcilla)',
                   borderColor:form.tipo_aplicacion===t.id?'var(--tierra)':'var(--border)'}}>
                 {t.label}
               </button>
@@ -280,10 +280,10 @@ function FormAplicacion({ aplic, productosAlmacen, movimientosAlm, stockActual, 
             <div style={{display:'flex',gap:8}}>
               {CULTIVOS.map(c=>(
                 <button key={c} type="button" onClick={()=>f('cultivo_actual',c)}
-                  style={{flex:1,padding:'7px',borderRadius:7,fontSize:12,cursor:'pointer',border:'1px solid',fontFamily:'inherit',
-                    background:form.cultivo_actual===c?'#4A7C3F':'transparent',
-                    color:form.cultivo_actual===c?'#F5F0E4':'var(--arcilla)',
-                    borderColor:form.cultivo_actual===c?'#4A7C3F':'var(--border)'}}>
+                  style={{flex:1,padding:'7px',borderRadius:7,fontSize:13,cursor:'pointer',border:'1px solid',fontFamily:'inherit',
+                    background:form.cultivo_actual===c?'#2F6B2A':'transparent',
+                    color:form.cultivo_actual===c?'#F6F4EC':'var(--arcilla)',
+                    borderColor:form.cultivo_actual===c?'#2F6B2A':'var(--border)'}}>
                   {c}
                 </button>
               ))}
@@ -293,11 +293,11 @@ function FormAplicacion({ aplic, productosAlmacen, movimientosAlm, stockActual, 
         )}
 
         {/* Productos */}
-        <div style={{background:'#F0F6FA',border:'1px solid #7A9EAD',borderRadius:10,padding:'14px 16px'}}>
+        <div style={{background:'#F0F6FA',border:'1px solid #3F86A5',borderRadius:10,padding:'14px 16px'}}>
           <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:12}}>
-            <div style={{fontSize:12,fontWeight:600,color:'#2C5A6A',textTransform:'uppercase',letterSpacing:'0.05em'}}>Productos — orden de aplicación</div>
+            <div style={{fontSize:13,fontWeight:600,color:'#24586F',textTransform: 'none',letterSpacing: 0}}>Productos — orden de aplicación</div>
             <button type="button" onClick={addProd}
-              style={{padding:'4px 12px',background:'white',border:'1px solid #7A9EAD',borderRadius:6,fontSize:12,cursor:'pointer',color:'#2C5A6A',fontFamily:'inherit'}}>
+              style={{padding:'4px 12px',background:'white',border:'1px solid #3F86A5',borderRadius:6,fontSize:13,cursor:'pointer',color:'#24586F',fontFamily:'inherit'}}>
               + Agregar producto
             </button>
           </div>
@@ -315,15 +315,15 @@ function FormAplicacion({ aplic, productosAlmacen, movimientosAlm, stockActual, 
                 <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:6}}>
                   <div style={{display:'flex',flexDirection:'column',gap:1,flexShrink:0}}>
                     <button type="button" onClick={()=>moverOrden(origIdx,-1)} disabled={sortedIdx===0}
-                      style={{width:20,height:14,border:'1px solid #B8D0D8',borderRadius:3,background:'#F5F5F5',cursor:'pointer',fontSize:9,lineHeight:1,padding:0}}>▲</button>
+                      style={{width:20,height:14,border:'1px solid #B8D0D8',borderRadius:3,background:'#F5F5F5',cursor:'pointer',fontSize:12,lineHeight:1,padding:0}}>▲</button>
                     <button type="button" onClick={()=>moverOrden(origIdx,1)} disabled={sortedIdx===prodsSorted.length-1}
-                      style={{width:20,height:14,border:'1px solid #B8D0D8',borderRadius:3,background:'#F5F5F5',cursor:'pointer',fontSize:9,lineHeight:1,padding:0}}>▼</button>
+                      style={{width:20,height:14,border:'1px solid #B8D0D8',borderRadius:3,background:'#F5F5F5',cursor:'pointer',fontSize:12,lineHeight:1,padding:0}}>▼</button>
                   </div>
-                  <div style={{width:24,height:24,borderRadius:'50%',background:'#2C5A6A',color:'white',display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,fontWeight:700,flexShrink:0}}>
+                  <div style={{width:24,height:24,borderRadius:'50%',background:'#24586F',color:'white',display:'flex',alignItems:'center',justifyContent:'center',fontSize:13,fontWeight:700,flexShrink:0}}>
                     {sortedIdx+1}
                   </div>
                   <select value={p.producto_id} onChange={e=>updateProd(origIdx,'producto_id',e.target.value)}
-                    style={{flex:1,padding:'5px',border:'1px solid #B8D0D8',borderRadius:6,fontSize:12,fontFamily:'inherit',background:'#FDFAF4'}}>
+                    style={{flex:1,padding:'5px',border:'1px solid #B8D0D8',borderRadius:6,fontSize:13,fontFamily:'inherit',background:'#FFFFFF'}}>
                     <option value="">— Del catálogo —</option>
                     {productosAlmacen.map(prod=>{
                       const st = stockDisponible({producto:prod.producto, marca:prod.marca, producto_id:prod.id})
@@ -336,57 +336,57 @@ function FormAplicacion({ aplic, productosAlmacen, movimientosAlm, stockActual, 
                     })}
                   </select>
                   <button type="button" onClick={()=>removeProd(origIdx)} disabled={prods.length===1}
-                    style={{padding:'5px 8px',background:'#FAECE7',border:'1px solid #F0997B',borderRadius:6,fontSize:11,cursor:'pointer',color:'#993C1D',fontFamily:'inherit',flexShrink:0}}>✕</button>
+                    style={{padding:'5px 8px',background:'#FAECE7',border:'1px solid #F0997B',borderRadius:6,fontSize:13,cursor:'pointer',color:'#A4471B',fontFamily:'inherit',flexShrink:0}}>✕</button>
                 </div>
 
                 <div style={{display:'flex',gap:6,marginBottom:4}}>
                   <input value={p.producto} onChange={e=>updateProd(origIdx,'producto',e.target.value)}
                     placeholder="Principio activo" required
-                    style={{flex:2,padding:'5px 7px',border:'1px solid #B8D0D8',borderRadius:5,fontSize:12,fontFamily:'inherit'}}/>
+                    style={{flex:2,padding:'5px 7px',border:'1px solid #B8D0D8',borderRadius:5,fontSize:13,fontFamily:'inherit'}}/>
                   <input value={p.marca} onChange={e=>updateProd(origIdx,'marca',e.target.value)}
                     placeholder="Marca"
-                    style={{flex:1,padding:'5px 7px',border:'1px solid #B8D0D8',borderRadius:5,fontSize:12,fontFamily:'inherit'}}/>
+                    style={{flex:1,padding:'5px 7px',border:'1px solid #B8D0D8',borderRadius:5,fontSize:13,fontFamily:'inherit'}}/>
                   <input type="number" step="0.001" value={p.cantidad_ha} onChange={e=>updateProd(origIdx,'cantidad_ha',e.target.value)}
                     placeholder="Dosis/ha"
-                    style={{width:80,padding:'5px 7px',border:'1px solid #B8D0D8',borderRadius:5,fontSize:12,fontFamily:'inherit'}}/>
+                    style={{width:80,padding:'5px 7px',border:'1px solid #B8D0D8',borderRadius:5,fontSize:13,fontFamily:'inherit'}}/>
                   <select value={p.unidad} onChange={e=>updateProd(origIdx,'unidad',e.target.value)}
-                    style={{width:64,padding:'5px',border:'1px solid #B8D0D8',borderRadius:5,fontSize:12,fontFamily:'inherit'}}>
+                    style={{width:64,padding:'5px',border:'1px solid #B8D0D8',borderRadius:5,fontSize:13,fontFamily:'inherit'}}>
                     {UNIDADES.map(u=><option key={u}>{u}</option>)}
                   </select>
                   <div style={{display:'flex',alignItems:'center',gap:3,flexShrink:0}}>
-                    <span style={{fontSize:10,color:'#7A9EAD',whiteSpace:'nowrap'}}>EIQ:</span>
+                    <span style={{fontSize:12,color:'#3F86A5',whiteSpace:'nowrap'}}>EIQ:</span>
                     <input type="number" step="0.1" value={p.eiq} onChange={e=>updateProd(origIdx,'eiq',e.target.value)}
                       placeholder="—"
-                      style={{width:52,padding:'5px 6px',border:'1px solid #B8D0D8',borderRadius:5,fontSize:12,fontFamily:'inherit',background:'#E4F0F4'}}/>
+                      style={{width:52,padding:'5px 6px',border:'1px solid #B8D0D8',borderRadius:5,fontSize:13,fontFamily:'inherit',background:'#E4F0F4'}}/>
                   </div>
                 </div>
 
                 {/* Info calculada */}
                 <div style={{display:'flex',gap:12,marginTop:4,flexWrap:'wrap'}}>
                   {superficieN > 0 && p.cantidad_ha && (
-                    <span style={{fontSize:11,color:'#2C5A6A'}}>
+                    <span style={{fontSize:13,color:'#24586F'}}>
                       Total: <strong>{(superficieN*parseFloat(p.cantidad_ha)).toFixed(1)} {p.unidad}</strong>
                     </span>
                   )}
                   {p.producto && (() => {
-                    if (stockDisp == null) return <span style={{fontSize:11,color:'var(--text-muted)'}}>Sin registro en almacén</span>
+                    if (stockDisp == null) return <span style={{fontSize:13,color:'var(--text-muted)'}}>Sin registro en almacén</span>
                     const necesita = superficieN > 0 && p.cantidad_ha ? superficieN*parseFloat(p.cantidad_ha) : null
-                    if (necesita == null) return <span style={{fontSize:11,color:'#2C5A6A'}}>En stock: <strong>{stockDisp.toFixed(1)} {p.unidad}</strong></span>
+                    if (necesita == null) return <span style={{fontSize:13,color:'#24586F'}}>En stock: <strong>{stockDisp.toFixed(1)} {p.unidad}</strong></span>
                     const falta = necesita - stockDisp
                     return falta > 0.001
-                      ? <span style={{fontSize:11,color:'#993C1D',fontWeight:600,background:'#FAECE7',borderRadius:20,padding:'1px 9px'}}>⚠ En stock {stockDisp.toFixed(1)} {p.unidad} · comprar {falta.toFixed(1)} {p.unidad}</span>
-                      : <span style={{fontSize:11,color:'#2E4F26',background:'#EBF4E8',borderRadius:20,padding:'1px 9px'}}>✓ Stock suficiente ({stockDisp.toFixed(1)} {p.unidad})</span>
+                      ? <span style={{fontSize:13,color:'#A4471B',fontWeight:600,background:'#FAECE7',borderRadius:20,padding:'1px 9px'}}>⚠ En stock {stockDisp.toFixed(1)} {p.unidad} · comprar {falta.toFixed(1)} {p.unidad}</span>
+                      : <span style={{fontSize:13,color:'#1F3A1B',background:'#EBF4E8',borderRadius:20,padding:'1px 9px'}}>✓ Stock suficiente ({stockDisp.toFixed(1)} {p.unidad})</span>
                   })()}
                   {precio ? (
-                    <span style={{fontSize:11,color:'#2E4F26'}}>
+                    <span style={{fontSize:13,color:'#1F3A1B'}}>
                       Precio almacén: U$S {precio.toFixed(3)}/{p.unidad}
                       {costoProdHa && <> · <strong>U$S {costoProdHa.toFixed(2)}/ha</strong></>}
                     </span>
                   ) : p.producto ? (
-                    <span style={{fontSize:11,color:'#993C1D'}}>Sin precio en almacén</span>
+                    <span style={{fontSize:13,color:'#A4471B'}}>Sin precio en almacén</span>
                   ) : null}
                   {eiqProdHa && (
-                    <span style={{fontSize:11,color:'#2C5A6A'}}>EIQ/ha: {eiqProdHa.toFixed(2)}</span>
+                    <span style={{fontSize:13,color:'#24586F'}}>EIQ/ha: {eiqProdHa.toFixed(2)}</span>
                   )}
                 </div>
               </div>
@@ -397,29 +397,29 @@ function FormAplicacion({ aplic, productosAlmacen, movimientosAlm, stockActual, 
           {prods.some(p=>p.producto) && (
             <div style={{marginTop:12,display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:8}}>
               <div style={{background:'#EBF4E8',borderRadius:8,padding:'8px 12px'}}>
-                <div style={{fontSize:10,color:'#2E4F26',textTransform:'uppercase',fontWeight:600,marginBottom:2}}>Costo productos/ha</div>
-                <div style={{fontSize:15,fontWeight:700,color:'#2E4F26'}}>
+                <div style={{fontSize:12,color:'#1F3A1B',textTransform: 'none',fontWeight:600,marginBottom:2}}>Costo productos/ha</div>
+                <div style={{fontSize:15,fontWeight:700,color:'#1F3A1B'}}>
                   {costoHaProductos > 0 ? 'U$S '+costoHaProductos.toFixed(2) : '—'}
                 </div>
               </div>
               <div style={{background:'#EFECE4',borderRadius:8,padding:'8px 12px'}}>
-                <div style={{fontSize:10,color:'#6B3E22',textTransform:'uppercase',fontWeight:600,marginBottom:2}}>Costo labor/ha</div>
+                <div style={{fontSize:12,color:'#6B3E22',textTransform: 'none',fontWeight:600,marginBottom:2}}>Costo labor/ha</div>
                 <div style={{fontSize:15,fontWeight:700,color:'#6B3E22'}}>
                   {costoAplicacion > 0 ? 'U$S '+costoAplicacion.toFixed(2) : '—'}
                 </div>
               </div>
               <div style={{background:'#E4F0F4',borderRadius:8,padding:'8px 12px'}}>
-                <div style={{fontSize:10,color:'#2C5A6A',textTransform:'uppercase',fontWeight:600,marginBottom:2}}>EIQ total lote</div>
-                <div style={{fontSize:15,fontWeight:700,color:'#2C5A6A'}}>
+                <div style={{fontSize:12,color:'#24586F',textTransform: 'none',fontWeight:600,marginBottom:2}}>EIQ total lote</div>
+                <div style={{fontSize:15,fontWeight:700,color:'#24586F'}}>
                   {eiqTotal > 0 ? eiqTotal.toFixed(0) : '—'}
                 </div>
                 {eiqTotal > 0 && superficieN > 0 && (
-                  <div style={{fontSize:10,color:'var(--text-muted)'}}>({(eiqTotal/superficieN).toFixed(1)}/ha)</div>
+                  <div style={{fontSize:12,color:'var(--text-muted)'}}>({(eiqTotal/superficieN).toFixed(1)}/ha)</div>
                 )}
               </div>
               {costoTotalHa > 0 && superficieN > 0 && (
-                <div style={{gridColumn:'1/-1',background:'#F5EDD8',borderRadius:8,padding:'8px 12px',display:'flex',justifyContent:'space-between'}}>
-                  <span style={{fontSize:11,color:'#6B3E22',fontWeight:600}}>COSTO TOTAL/HA (productos + labor)</span>
+                <div style={{gridColumn:'1/-1',background:'#FBEFC6',borderRadius:8,padding:'8px 12px',display:'flex',justifyContent:'space-between'}}>
+                  <span style={{fontSize:13,color:'#6B3E22',fontWeight:600}}>COSTO TOTAL/HA (productos + labor)</span>
                   <span style={{fontSize:15,fontWeight:700,color:'#6B3E22'}}>U$S {costoTotalHa.toFixed(2)}/ha · Total: U$S {(costoTotalHa*superficieN).toFixed(0)}</span>
                 </div>
               )}
@@ -429,7 +429,7 @@ function FormAplicacion({ aplic, productosAlmacen, movimientosAlm, stockActual, 
 
         {/* Mapa: zona a trabajar + precauciones, e indicaciones para el maquinista */}
         <div style={{background:'#FFF8F6',border:'1px solid #F3C4BF',borderRadius:10,padding:'12px 14px'}}>
-          <div style={{fontSize:12,fontWeight:600,color:'#A32820',textTransform:'uppercase',letterSpacing:'0.05em',marginBottom:8}}>Zona a trabajar, precauciones e indicaciones</div>
+          <div style={{fontSize:13,fontWeight:600,color:'#A32820',textTransform: 'none',letterSpacing: 0,marginBottom:8}}>Zona a trabajar, precauciones e indicaciones</div>
           {lotesSel.length > 0 ? (
             <MapaLote key={form.lote+'|'+form.catalogo_lotes}
               lotesResaltados={lotesSel} catalogo={form.catalogo_lotes} editable
@@ -437,11 +437,11 @@ function FormAplicacion({ aplic, productosAlmacen, movimientosAlm, stockActual, 
               onChange={({zona, anotaciones})=>setForm(p=>({...p, zona_trabajo:zona, anotaciones_mapa:anotaciones}))}
               width={Math.min(640, typeof window!=='undefined'?window.innerWidth-80:640)} height={280}/>
           ) : (
-            <div style={{fontSize:11,color:'var(--text-muted)',padding:'8px 0'}}>Elegí un lote arriba para dibujar la zona a trabajar y marcar precauciones en el mapa.</div>
+            <div style={{fontSize:13,color:'var(--text-muted)',padding:'8px 0'}}>Elegí un lote arriba para dibujar la zona a trabajar y marcar precauciones en el mapa.</div>
           )}
           {zonaHaForm > 0 && Math.abs(zonaHaForm - (parseFloat(form.superficie_ha)||0)) >= 1 && (
             <button type="button" onClick={()=>f('superficie_ha', String(Math.round(zonaHaForm)))}
-              style={{marginTop:6,padding:'4px 10px',border:'1px solid #7FA9CC',borderRadius:5,fontSize:11,background:'#E3EEF7',color:'#1F5A87',cursor:'pointer',fontFamily:'inherit'}}>
+              style={{marginTop:6,padding:'4px 10px',border:'1px solid #7FA9CC',borderRadius:5,fontSize:13,background:'#E3EEF7',color:'#1F5A87',cursor:'pointer',fontFamily:'inherit'}}>
               Usar ~{Math.round(zonaHaForm)} ha de la zona como superficie
             </button>
           )}
@@ -473,10 +473,10 @@ function bloqueIndicacionesHTML(aplic) {
   const zonaHa = Array.isArray(aplic.zona_trabajo) && aplic.zona_trabajo.length >= 3 ? areaHaLngLat(aplic.zona_trabajo) : 0
   if (!aplic.indicaciones && !anots.length && !zonaHa) return ''
   return `<div style="margin-bottom:14px;padding:10px 12px;background:#FFF4E5;border:2px solid #D0342C;border-radius:6px">
-  <div style="font-size:12px;font-weight:800;color:#A32820;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em">⚠ Indicaciones y precauciones</div>
-  ${zonaHa ? `<div style="font-size:12px;margin-bottom:4px"><strong style="color:#1F5A87">■ Zona a trabajar:</strong> ~${zonaHa.toFixed(0)} ha (en azul en el mapa)</div>` : ''}
-  ${anots.map((x,i)=>`<div style="font-size:12px;margin-bottom:3px"><span style="display:inline-block;width:18px;height:18px;line-height:18px;border-radius:9px;background:#D0342C;color:white;text-align:center;font-weight:700;font-size:10px;margin-right:6px">${i+1}</span>${x.tipo==='zona'?'Zona':'Punto'}: <strong>${escHtml(x.texto)}</strong></div>`).join('')}
-  ${aplic.indicaciones ? `<div style="font-size:12px;margin-top:6px;white-space:pre-wrap;line-height:1.45">${escHtml(aplic.indicaciones)}</div>` : ''}
+  <div style="font-size:13px;font-weight:800;color:#A32820;margin-bottom:6px;text-transform:none;letter-spacing:0">⚠ Indicaciones y precauciones</div>
+  ${zonaHa ? `<div style="font-size:13px;margin-bottom:4px"><strong style="color:#1F5A87">■ Zona a trabajar:</strong> ~${zonaHa.toFixed(0)} ha (en azul en el mapa)</div>` : ''}
+  ${anots.map((x,i)=>`<div style="font-size:13px;margin-bottom:3px"><span style="display:inline-block;width:18px;height:18px;line-height:18px;border-radius:9px;background:#D0342C;color:white;text-align:center;font-weight:700;font-size:12px;margin-right:6px">${i+1}</span>${x.tipo==='zona'?'Zona':'Punto'}: <strong>${escHtml(x.texto)}</strong></div>`).join('')}
+  ${aplic.indicaciones ? `<div style="font-size:13px;margin-top:6px;white-space:pre-wrap;line-height:1.45">${escHtml(aplic.indicaciones)}</div>` : ''}
 </div>`
 }
 
@@ -651,36 +651,36 @@ function generarPDFMaquinista(aplic, prods, tancadas, mapImg, gruposPlan) {
 
   const tanRows = tancadas.filter(t => parseFloat(t.ha)>0)
   const tablaHtml = tanRows.length > 0 ? `
-    <table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:11px">
+    <table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:13px">
       <thead>
-        <tr style="background:#2E4F26;color:white">
+        <tr style="background:#1F3A1B;color:white">
           <th style="padding:6px 8px;text-align:left">Producto / Marca</th>
           <th style="padding:6px 8px;text-align:center">Dosis/ha</th>
-          ${tanRows.map((t,i)=>`<th style="padding:6px 8px;text-align:right">Tancada ${i+1}<br><span style="font-weight:400;font-size:9px">${parseFloat(t.ha).toFixed(1)} ha</span></th>`).join('')}
+          ${tanRows.map((t,i)=>`<th style="padding:6px 8px;text-align:right">Tancada ${i+1}<br><span style="font-weight:400;font-size:12px">${parseFloat(t.ha).toFixed(1)} ha</span></th>`).join('')}
           <th style="padding:6px 8px;text-align:right">TOTAL</th>
         </tr>
       </thead>
       <tbody>
-        ${(gruposPlan || planificarTancadas(prods, tanRows)).map(g => `<tr style="border-bottom:1px solid #E8D5A3;vertical-align:top">
-            <td style="padding:6px 8px;font-weight:500">${g.producto}${(!g.multi && g.brands[0]?.marca)?' <span style="color:#8B6A4A;font-size:10px">'+g.brands[0].marca+'</span>':''}</td>
+        ${(gruposPlan || planificarTancadas(prods, tanRows)).map(g => `<tr style="border-bottom:1px solid #EAE5D5;vertical-align:top">
+            <td style="padding:6px 8px;font-weight:500">${g.producto}${(!g.multi && g.brands[0]?.marca)?' <span style="color:#6B6450;font-size:12px">'+g.brands[0].marca+'</span>':''}</td>
             <td style="padding:6px 8px;text-align:center;color:#555">${g.dosisTotal.toFixed(3)} ${g.unidad}/ha</td>
             ${g.porTancada.map(parts => `<td style="padding:6px 8px;text-align:right;font-weight:600">${
               parts.length===0 ? '—'
               : g.multi
-                ? parts.map(x=>`<div><strong>${x.qty.toFixed(1)}</strong> ${g.unidad} <span style="color:#8B6A4A;font-size:9px">${x.marca||'—'}</span></div>`).join('')
+                ? parts.map(x=>`<div><strong>${x.qty.toFixed(1)}</strong> ${g.unidad} <span style="color:#6B6450;font-size:12px">${x.marca||'—'}</span></div>`).join('')
                 : parts[0].qty.toFixed(1)+' '+g.unidad
             }</td>`).join('')}
-            <td style="padding:6px 8px;text-align:right;font-weight:700;color:#2E4F26">${g.totalQty.toFixed(1)} ${g.unidad}</td>
+            <td style="padding:6px 8px;text-align:right;font-weight:700;color:#1F3A1B">${g.totalQty.toFixed(1)} ${g.unidad}</td>
           </tr>`).join('')}
-        <tr style="background:#F5F0E8;font-weight:700">
+        <tr style="background:#F6F4EC;font-weight:700">
           <td colspan="2" style="padding:6px 8px">Superficie / tancada</td>
           ${tanRows.map(t=>`<td style="padding:6px 8px;text-align:right">${parseFloat(t.ha).toFixed(1)} ha</td>`).join('')}
           <td style="padding:6px 8px;text-align:right">${tanRows.reduce((s,t)=>s+parseFloat(t.ha),0).toFixed(1)} ha</td>
         </tr>
       </tbody>
     </table>` : `
-    <table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:11px">
-      <thead><tr style="background:#2E4F26;color:white">
+    <table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:13px">
+      <thead><tr style="background:#1F3A1B;color:white">
         <th style="padding:6px 8px;text-align:left">#</th>
         <th style="padding:6px 8px">Producto</th>
         <th style="padding:6px 8px">Marca</th>
@@ -690,10 +690,10 @@ function generarPDFMaquinista(aplic, prods, tancadas, mapImg, gruposPlan) {
       <tbody>
         ${prodsSorted.map((p,i)=>{
           const dosis = parseFloat(p.cantidad_ha)||0
-          return `<tr style="border-bottom:1px solid #E8D5A3">
+          return `<tr style="border-bottom:1px solid #EAE5D5">
             <td style="padding:6px 8px"><strong>${i+1}</strong></td>
             <td style="padding:6px 8px;font-weight:500">${p.producto}</td>
-            <td style="padding:6px 8px;color:#8B6A4A">${p.marca||'—'}</td>
+            <td style="padding:6px 8px;color:#6B6450">${p.marca||'—'}</td>
             <td style="padding:6px 8px;text-align:right">${dosis.toFixed(3)} ${p.unidad}/ha</td>
             <td style="padding:6px 8px;text-align:right;font-weight:700">${(dosis*sup).toFixed(1)} ${p.unidad}</td>
           </tr>`
@@ -748,7 +748,7 @@ function DividirProducto({ prod, sup, ordenId, ordenFecha, descontado, quien, on
   const [marca2, setMarca2] = useState('')
   const [cant2,  setCant2]  = useState(0)
   const [saving, setSaving] = useState(false)
-  const si = {padding:'5px 8px',border:'1px solid #7A9EAD',borderRadius:5,fontSize:12,fontFamily:'inherit',background:'white'}
+  const si = {padding:'5px 8px',border:'1px solid #3F86A5',borderRadius:5,fontSize:13,fontFamily:'inherit',background:'white'}
   const suma = parseFloat(cant1||0) + parseFloat(cant2||0)
   const ok   = Math.abs(suma - total) < 0.01
 
@@ -792,42 +792,42 @@ function DividirProducto({ prod, sup, ordenId, ordenFecha, descontado, quien, on
   }
 
   return (
-    <div style={{marginTop:8,padding:'10px 12px',background:'#E4F0F4',borderRadius:8,border:'1px solid #7A9EAD'}}>
-      <div style={{fontSize:10,fontWeight:600,color:'#2C5A6A',textTransform:'uppercase',marginBottom:8}}>
+    <div style={{marginTop:8,padding:'10px 12px',background:'#E4F0F4',borderRadius:8,border:'1px solid #3F86A5'}}>
+      <div style={{fontSize:12,fontWeight:600,color:'#24586F',textTransform: 'none',marginBottom:8}}>
         ✂ Dividir {prod.producto} — Total: {total} {prod.unidad}
-        {descontado && <span style={{marginLeft:8,color:'#993C1D',fontSize:9}}>⚠ actualiza almacén automáticamente</span>}
+        {descontado && <span style={{marginLeft:8,color:'#A4471B',fontSize:12}}>⚠ actualiza almacén automáticamente</span>}
       </div>
       <div style={{display:'flex',gap:10,flexWrap:'wrap',alignItems:'flex-end',marginBottom:6}}>
         <div>
-          <div style={{fontSize:9,color:'#2C5A6A',marginBottom:2}}>Marca 1</div>
+          <div style={{fontSize:12,color:'#24586F',marginBottom:2}}>Marca 1</div>
           <input value={marca1} onChange={e=>setMarca1(e.target.value)} style={{...si,width:110}} placeholder='Ej: TRASPECT'/>
         </div>
         <div>
-          <div style={{fontSize:9,color:'#2C5A6A',marginBottom:2}}>Cant. 1 ({prod.unidad})</div>
+          <div style={{fontSize:12,color:'#24586F',marginBottom:2}}>Cant. 1 ({prod.unidad})</div>
           <input type='number' step='0.1' value={cant1} onChange={e=>setCant1(e.target.value)} style={{...si,width:80}}/>
         </div>
-        <div style={{alignSelf:'center',fontSize:13,color:'var(--text-muted)',paddingBottom:2}}>+</div>
+        <div style={{alignSelf:'center',fontSize:14,color:'var(--text-muted)',paddingBottom:2}}>+</div>
         <div>
-          <div style={{fontSize:9,color:'#2C5A6A',marginBottom:2}}>Marca 2</div>
+          <div style={{fontSize:12,color:'#24586F',marginBottom:2}}>Marca 2</div>
           <input value={marca2} onChange={e=>setMarca2(e.target.value)} style={{...si,width:110}} placeholder='Ej: SELECT'/>
         </div>
         <div>
-          <div style={{fontSize:9,color:'#2C5A6A',marginBottom:2}}>Cant. 2 ({prod.unidad})</div>
+          <div style={{fontSize:12,color:'#24586F',marginBottom:2}}>Cant. 2 ({prod.unidad})</div>
           <input type='number' step='0.1' value={cant2} onChange={e=>setCant2(e.target.value)} style={{...si,width:80}}/>
         </div>
         <div style={{alignSelf:'center',paddingBottom:2}}>
-          <div style={{fontSize:11,fontWeight:700,color:ok?'#2E4F26':'#993C1D'}}>{suma.toFixed(1)} / {total} {prod.unidad}</div>
-          {!ok&&<div style={{fontSize:9,color:'#993C1D'}}>deben sumar {total}</div>}
+          <div style={{fontSize:13,fontWeight:700,color:ok?'#1F3A1B':'#A4471B'}}>{suma.toFixed(1)} / {total} {prod.unidad}</div>
+          {!ok&&<div style={{fontSize:12,color:'#A4471B'}}>deben sumar {total}</div>}
         </div>
       </div>
-      {sup>0&&<div style={{fontSize:10,color:'var(--text-muted)',marginBottom:8}}>
+      {sup>0&&<div style={{fontSize:12,color:'var(--text-muted)',marginBottom:8}}>
         Dosis: {cant1&&sup?(parseFloat(cant1)/sup).toFixed(4):0} / {cant2&&sup?(parseFloat(cant2)/sup).toFixed(4):0} {prod.unidad}/ha
       </div>}
       <div style={{display:'flex',gap:6}}>
-        <button onClick={save} disabled={saving||!ok} style={{padding:'5px 12px',background:'var(--pasto)',color:'white',border:'none',borderRadius:5,fontSize:11,cursor:'pointer',fontFamily:'inherit'}}>
+        <button onClick={save} disabled={saving||!ok} style={{padding:'5px 12px',background:'var(--pasto)',color:'white',border:'none',borderRadius:5,fontSize:13,cursor:'pointer',fontFamily:'inherit'}}>
           {saving?'Guardando...':'✂ Confirmar división'}
         </button>
-        <button onClick={onCancel} style={{padding:'5px 10px',background:'transparent',border:'1px solid var(--border)',borderRadius:5,fontSize:11,cursor:'pointer',fontFamily:'inherit'}}>
+        <button onClick={onCancel} style={{padding:'5px 10px',background:'transparent',border:'1px solid var(--border)',borderRadius:5,fontSize:13,cursor:'pointer',fontFamily:'inherit'}}>
           Cancelar
         </button>
       </div>
@@ -845,7 +845,7 @@ function RepartirMarcas({ prod, productosAlm, onSave, onCancel }) {
   const [rows, setRows] = useState(init)
   const [saving, setSaving] = useState(false)
   const [otra, setOtra] = useState({})   // filas en modo "escribir marca nueva"
-  const si = {padding:'5px 8px',border:'1px solid #7A9EAD',borderRadius:5,fontSize:12,fontFamily:'inherit',background:'white'}
+  const si = {padding:'5px 8px',border:'1px solid #3F86A5',borderRadius:5,fontSize:13,fontFamily:'inherit',background:'white'}
   const norm = s => (s||'').toString().trim().toLowerCase().replace(/\s+/g,'')
   const marcasUnicas = [...new Set((productosAlm||[]).filter(x=>norm(x.producto)===norm(prod.producto)).map(x=>x.marca).filter(Boolean))]
   const suma = rows.reduce((s,r)=>s+(parseFloat(r.cantidad)||0),0)
@@ -869,8 +869,8 @@ function RepartirMarcas({ prod, productosAlm, onSave, onCancel }) {
   }
 
   return (
-    <div style={{marginTop:8,padding:'10px 12px',background:'#E4F0F4',borderRadius:8,border:'1px solid #7A9EAD'}}>
-      <div style={{fontSize:10,fontWeight:600,color:'#2C5A6A',textTransform:'uppercase',marginBottom:8}}>
+    <div style={{marginTop:8,padding:'10px 12px',background:'#E4F0F4',borderRadius:8,border:'1px solid #3F86A5'}}>
+      <div style={{fontSize:12,fontWeight:600,color:'#24586F',textTransform: 'none',marginBottom:8}}>
         Repartir {prod.producto} por marca — Total: {total} {prod.unidad}
       </div>
       {rows.map((r,i)=>{
@@ -889,20 +889,20 @@ function RepartirMarcas({ prod, productosAlm, onSave, onCancel }) {
           </select>
           {isOtra && <input value={r.marca} onChange={e=>upd(i,'marca',e.target.value)} style={{...si,width:130}} placeholder="Marca nueva" autoFocus/>}
           <input type="number" step="0.1" value={r.cantidad} onChange={e=>upd(i,'cantidad',e.target.value)} style={{...si,width:90}}/>
-          <span style={{fontSize:11,color:'var(--text-muted)'}}>{prod.unidad}</span>
-          {rows.length>1&&<button onClick={()=>del(i)} style={{padding:'3px 7px',background:'#FAECE7',border:'1px solid #F0997B',borderRadius:5,fontSize:11,cursor:'pointer',color:'#993C1D'}}>✕</button>}
+          <span style={{fontSize:13,color:'var(--text-muted)'}}>{prod.unidad}</span>
+          {rows.length>1&&<button onClick={()=>del(i)} style={{padding:'3px 7px',background:'#FAECE7',border:'1px solid #F0997B',borderRadius:5,fontSize:13,cursor:'pointer',color:'#A4471B'}}>✕</button>}
         </div>
         )
       })}
-      <button onClick={add} style={{padding:'3px 9px',background:'transparent',border:'1px dashed #7A9EAD',borderRadius:5,fontSize:11,cursor:'pointer',color:'#2C5A6A',fontFamily:'inherit',marginBottom:8}}>+ Agregar marca</button>
-      <div style={{fontSize:11,fontWeight:700,color:sumaOk?'#2E4F26':'#993C1D',marginBottom:8}}>
+      <button onClick={add} style={{padding:'3px 9px',background:'transparent',border:'1px dashed #3F86A5',borderRadius:5,fontSize:13,cursor:'pointer',color:'#24586F',fontFamily:'inherit',marginBottom:8}}>+ Agregar marca</button>
+      <div style={{fontSize:13,fontWeight:700,color:sumaOk?'#1F3A1B':'#A4471B',marginBottom:8}}>
         Suma: {suma.toFixed(1)} / {total} {prod.unidad} {sumaOk?'✓':'— debe coincidir con el total'}
       </div>
       <div style={{display:'flex',gap:6}}>
-        <button onClick={save} disabled={saving||!ok} style={{padding:'5px 12px',background:'var(--pasto)',color:'white',border:'none',borderRadius:5,fontSize:11,cursor:ok?'pointer':'default',fontFamily:'inherit',opacity:ok?1:0.5}}>
+        <button onClick={save} disabled={saving||!ok} style={{padding:'5px 12px',background:'var(--pasto)',color:'white',border:'none',borderRadius:5,fontSize:13,cursor:ok?'pointer':'default',fontFamily:'inherit',opacity:ok?1:0.5}}>
           {saving?'Guardando...':'Guardar reparto'}
         </button>
-        <button onClick={onCancel} style={{padding:'5px 10px',background:'transparent',border:'1px solid var(--border)',borderRadius:5,fontSize:11,cursor:'pointer',fontFamily:'inherit'}}>Cancelar</button>
+        <button onClick={onCancel} style={{padding:'5px 10px',background:'transparent',border:'1px solid var(--border)',borderRadius:5,fontSize:13,cursor:'pointer',fontFamily:'inherit'}}>Cancelar</button>
       </div>
     </div>
   )
@@ -1139,22 +1139,22 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
   const CULTIVOS_OPT = ['Soja','Maíz','Trigo','Girasol','Sorgo','Campo natural','Barbecho']
   const TIPOS_OPT    = [['barbecho','Barbecho'],['presiembra','Presiembra'],['cultivo','Cultivo']]
   const tipoLabel = a.tipo_aplicacion==='barbecho'?'Barbecho':a.tipo_aplicacion==='presiembra'?'Presiembra':'Cultivo'
-  const tipoBg    = a.tipo_aplicacion==='barbecho'?'#FAF5EC':a.tipo_aplicacion==='presiembra'?'#EBF4E8':'#E4F0F4'
-  const tipoColor = a.tipo_aplicacion==='barbecho'?'#6B3E22':a.tipo_aplicacion==='presiembra'?'#2E4F26':'#2C5A6A'
-  const si = {padding:'4px 7px',border:'1px solid #7A9EAD',borderRadius:5,fontSize:11,fontFamily:'inherit',background:'white'}
+  const tipoBg    = a.tipo_aplicacion==='barbecho'?'#F9F7F0':a.tipo_aplicacion==='presiembra'?'#EBF4E8':'#E4F0F4'
+  const tipoColor = a.tipo_aplicacion==='barbecho'?'#6B3E22':a.tipo_aplicacion==='presiembra'?'#1F3A1B':'#24586F'
+  const si = {padding:'4px 7px',border:'1px solid #3F86A5',borderRadius:5,fontSize:13,fontFamily:'inherit',background:'white'}
 
   // Botones de guardado
-  const BtnOk  = ({ onClick }) => <button onClick={onClick} disabled={saving} style={{padding:'3px 7px',background:'var(--pasto)',color:'white',border:'none',borderRadius:4,fontSize:10,cursor:'pointer'}}>{saving?'...':'✓'}</button>
-  const BtnX   = () => <button onClick={cancelar} style={{padding:'3px 6px',background:'#F5F0E8',border:'1px solid #D8C9A8',borderRadius:4,fontSize:10,cursor:'pointer'}}>✕</button>
+  const BtnOk  = ({ onClick }) => <button onClick={onClick} disabled={saving} style={{padding:'3px 7px',background:'var(--pasto)',color:'white',border:'none',borderRadius:4,fontSize:12,cursor:'pointer'}}>{saving?'...':'✓'}</button>
+  const BtnX   = () => <button onClick={cancelar} style={{padding:'3px 6px',background:'#F6F4EC',border:'1px solid #DAD5C3',borderRadius:4,fontSize:12,cursor:'pointer'}}>✕</button>
   const EditBtn = ({ campo, label, valor }) => (
     <button onClick={()=>abrirEditor(campo, valor)}
-      style={{padding:'2px 7px',border:'1px solid #D8C9A8',borderRadius:20,fontSize:10,cursor:'pointer',background:'#F5F0E8',color:'var(--arcilla)',fontFamily:'inherit'}}>
+      style={{padding:'2px 7px',border:'1px solid #DAD5C3',borderRadius:20,fontSize:12,cursor:'pointer',background:'#F6F4EC',color:'var(--arcilla)',fontFamily:'inherit'}}>
       ✏ {label}
     </button>
   )
 
   return (
-    <div style={{background:'#FDFAF4',border:'1px solid #D8C9A8',borderRadius:12,padding:'14px 16px'}}>
+    <div style={{background:'#FFFFFF',border:'1px solid #DAD5C3',borderRadius:12,padding:'14px 16px'}}>
 
       {/* Header */}
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:8}}>
@@ -1171,7 +1171,7 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
               </span>
             ) : (
               <span onClick={canEdit?()=>abrirEditor('lote',a.lote):undefined}
-                style={{fontSize:14,fontWeight:700,color:'var(--tierra)',cursor:canEdit?'pointer':undefined,borderBottom:canEdit?'1px dashed #C8A96E':undefined}}>
+                style={{fontSize:14,fontWeight:700,color:'var(--tierra)',cursor:canEdit?'pointer':undefined,borderBottom:canEdit?'1px dashed #E3B23C':undefined}}>
                 {a.lote||'Sin lote'}
               </span>
             )}
@@ -1179,7 +1179,7 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
               <span style={{display:'inline-flex',gap:4,flexWrap:'wrap'}}>
                 {TIPOS_OPT.map(([v,l])=>(
                   <button key={v} onClick={()=>guardarCampo('tipo_aplicacion',v)}
-                    style={{padding:'2px 8px',borderRadius:20,fontSize:10,cursor:'pointer',border:'1px solid',fontFamily:'inherit',
+                    style={{padding:'2px 8px',borderRadius:20,fontSize:12,cursor:'pointer',border:'1px solid',fontFamily:'inherit',
                       background:a.tipo_aplicacion===v?tipoColor:'transparent',
                       color:a.tipo_aplicacion===v?'white':tipoColor,borderColor:tipoColor}}>
                     {l}
@@ -1189,7 +1189,7 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
               </span>
             ) : (
               <span onClick={canEdit?()=>abrirEditor('tipo',a.tipo_aplicacion):undefined}
-                style={{fontSize:10,background:tipoBg,color:tipoColor,borderRadius:20,padding:'2px 7px',fontWeight:600,
+                style={{fontSize:12,background:tipoBg,color:tipoColor,borderRadius:20,padding:'2px 7px',fontWeight:600,
                   cursor:canEdit?'pointer':undefined,borderBottom:canEdit?'1px dashed '+tipoColor:undefined}}>
                 {tipoLabel}
               </span>
@@ -1197,7 +1197,7 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
           </div>
 
           {/* Fecha + Superficie + Cultivos */}
-          <div style={{display:'flex',gap:10,flexWrap:'wrap',alignItems:'center',fontSize:11,color:'var(--text-muted)'}}>
+          <div style={{display:'flex',gap:10,flexWrap:'wrap',alignItems:'center',fontSize:13,color:'var(--text-muted)'}}>
             {editando==='fecha' ? (
               <span style={{display:'inline-flex',alignItems:'center',gap:4}}>
                 <input autoFocus type="date" value={val} onChange={e=>setVal(e.target.value)} style={{...si,width:130}}
@@ -1206,7 +1206,7 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
               </span>
             ) : (
               <span onClick={canEdit?()=>abrirEditor('fecha',a.fecha):undefined}
-                style={{fontWeight:500,cursor:canEdit?'pointer':undefined,borderBottom:canEdit?'1px dashed #C8A96E':undefined}}>
+                style={{fontWeight:500,cursor:canEdit?'pointer':undefined,borderBottom:canEdit?'1px dashed #E3B23C':undefined}}>
                 {fmtFecha(a.fecha)}
               </span>
             )}
@@ -1215,12 +1215,12 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
               <span style={{display:'inline-flex',alignItems:'center',gap:4}}>
                 <input autoFocus type="number" step="0.01" value={val} onChange={e=>setVal(e.target.value)} style={{...si,width:70}}
                   onKeyDown={e=>{if(e.key==='Enter')guardarCampo('superficie_ha',parseFloat(val)||null);if(e.key==='Escape')cancelar()}}/>
-                <span style={{fontSize:10}}>ha</span>
+                <span style={{fontSize:12}}>ha</span>
                 <BtnOk onClick={()=>guardarCampo('superficie_ha',parseFloat(val)||null)}/><BtnX/>
               </span>
             ) : (
               <span onClick={canEdit?()=>abrirEditor('superficie',a.superficie_ha):undefined}
-                style={{cursor:canEdit?'pointer':undefined,borderBottom:canEdit?'1px dashed #C8A96E':undefined}}>
+                style={{cursor:canEdit?'pointer':undefined,borderBottom:canEdit?'1px dashed #E3B23C':undefined}}>
                 {a.superficie_ha ? a.superficie_ha+' ha' : '— ha'}
               </span>
             )}
@@ -1232,7 +1232,7 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
           {editando==='cultivos' && (
             <div style={{marginTop:8,padding:'8px 10px',background:'#E4F0F4',borderRadius:8,display:'flex',gap:10,flexWrap:'wrap',alignItems:'flex-end'}}>
               <div>
-                <div style={{fontSize:9,color:'#2C5A6A',textTransform:'uppercase',marginBottom:3}}>Cultivo anterior</div>
+                <div style={{fontSize:12,color:'#24586F',textTransform: 'none',marginBottom:3}}>Cultivo anterior</div>
                 <select value={a.cultivo_anterior||''} style={si}
                   onChange={e=>supabase.from('ordenes_agroquimicos').update({cultivo_anterior:e.target.value||null}).eq('id',a.id).then(()=>onRefresh())}>
                   <option value="">—</option>
@@ -1240,14 +1240,14 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
                 </select>
               </div>
               <div>
-                <div style={{fontSize:9,color:'#2C5A6A',textTransform:'uppercase',marginBottom:3}}>Cultivo actual/a sembrar</div>
+                <div style={{fontSize:12,color:'#24586F',textTransform: 'none',marginBottom:3}}>Cultivo actual/a sembrar</div>
                 <select value={a.cultivo_actual||''} style={si}
                   onChange={e=>supabase.from('ordenes_agroquimicos').update({cultivo_actual:e.target.value||null}).eq('id',a.id).then(()=>onRefresh())}>
                   <option value="">—</option>
                   {CULTIVOS_OPT.map(c=><option key={c}>{c}</option>)}
                 </select>
               </div>
-              <button onClick={cancelar} style={{padding:'4px 10px',background:'var(--pasto)',color:'white',border:'none',borderRadius:5,fontSize:11,cursor:'pointer',fontFamily:'inherit'}}>✓ Listo</button>
+              <button onClick={cancelar} style={{padding:'4px 10px',background:'var(--pasto)',color:'white',border:'none',borderRadius:5,fontSize:13,cursor:'pointer',fontFamily:'inherit'}}>✓ Listo</button>
             </div>
           )}
         </div>
@@ -1255,23 +1255,23 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
         {/* Botones acción */}
         <div style={{display:'flex',gap:4,flexShrink:0,flexWrap:'wrap',justifyContent:'flex-end',marginLeft:8}}>
           <button onClick={()=>setPdfModal(true)}
-            style={{padding:'4px 8px',background:'#4A7C3F',color:'white',border:'none',borderRadius:6,fontSize:11,cursor:'pointer',fontFamily:'inherit'}}>
+            style={{padding:'4px 8px',background:'#2F6B2A',color:'white',border:'none',borderRadius:6,fontSize:13,cursor:'pointer',fontFamily:'inherit'}}>
             📄
           </button>
           {canEdit && <>
             {!a.descontado_almacen ? (
               <button onClick={abrirDescuento} title="Descontar del almacén (editás las cantidades reales)"
-                style={{padding:'4px 8px',background:'#7A9EAD',color:'white',border:'none',borderRadius:6,fontSize:11,cursor:'pointer',fontFamily:'inherit'}}>
+                style={{padding:'4px 8px',background:'#3F86A5',color:'white',border:'none',borderRadius:6,fontSize:13,cursor:'pointer',fontFamily:'inherit'}}>
                 ↓
               </button>
             ) : (
               <button onClick={()=>onRevertir(a)} title="Revertir descuento"
-                style={{padding:'4px 8px',background:'#EBF4E8',color:'#2E4F26',border:'1px solid #9DC87A',borderRadius:6,fontSize:11,cursor:'pointer',fontFamily:'inherit'}}>
+                style={{padding:'4px 8px',background:'#EBF4E8',color:'#1F3A1B',border:'1px solid #9DC87A',borderRadius:6,fontSize:13,cursor:'pointer',fontFamily:'inherit'}}>
                 ✓
               </button>
             )}
             <button onClick={()=>onDelete(a.id)}
-              style={{padding:'4px 8px',background:'#FAECE7',border:'1px solid #F0997B',borderRadius:6,fontSize:11,cursor:'pointer',color:'#993C1D',fontFamily:'inherit'}}>
+              style={{padding:'4px 8px',background:'#FAECE7',border:'1px solid #F0997B',borderRadius:6,fontSize:13,cursor:'pointer',color:'#A4471B',fontFamily:'inherit'}}>
               🗑
             </button>
           </>}
@@ -1293,8 +1293,8 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
 
       {/* Editor costo labor */}
       {editando==='costo' && (
-        <div style={{marginBottom:8,display:'inline-flex',alignItems:'center',gap:6,padding:'5px 10px',background:'#FFF9EE',borderRadius:7,border:'1px solid #C8A96E'}}>
-          <span style={{fontSize:11}}>Costo labor U$S/ha:</span>
+        <div style={{marginBottom:8,display:'inline-flex',alignItems:'center',gap:6,padding:'5px 10px',background:'#FDF8E6',borderRadius:7,border:'1px solid #E3B23C'}}>
+          <span style={{fontSize:13}}>Costo labor U$S/ha:</span>
           <input autoFocus type="number" step="0.01" value={val} onChange={e=>setVal(e.target.value)}
             style={{...si,width:80}} placeholder="0.00"
             onKeyDown={e=>{if(e.key==='Enter')guardarCampo('costo_ha_usd',parseFloat(val)||null);if(e.key==='Escape')cancelar()}}/>
@@ -1304,7 +1304,7 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
 
       {/* Editor observaciones */}
       {editando==='obs' && (
-        <div style={{marginBottom:8,display:'flex',alignItems:'center',gap:6,padding:'5px 10px',background:'#FFF9EE',borderRadius:7,border:'1px solid #C8A96E'}}>
+        <div style={{marginBottom:8,display:'flex',alignItems:'center',gap:6,padding:'5px 10px',background:'#FDF8E6',borderRadius:7,border:'1px solid #E3B23C'}}>
           <input autoFocus value={val} onChange={e=>setVal(e.target.value)}
             style={{...si,flex:1}} placeholder="Observaciones..."
             onKeyDown={e=>{if(e.key==='Enter')guardarCampo('observaciones',val);if(e.key==='Escape')cancelar()}}/>
@@ -1316,16 +1316,16 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
       {(prods.length > 0 || canEdit) && (
         <div style={{background:'#F0F6FA',borderRadius:8,padding:'8px 12px',marginBottom:8}}>
           <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:6}}>
-            <div style={{fontSize:9,fontWeight:600,color:'#2C5A6A',textTransform:'uppercase',letterSpacing:'0.05em'}}>Productos — orden de carga</div>
+            <div style={{fontSize:12,fontWeight:600,color:'#24586F',textTransform: 'none',letterSpacing: 0}}>Productos — orden de carga</div>
             {canEdit&&editando===null&&(
               <button onClick={()=>{setEditando('nuevo_producto');setNuevoProd({ producto_id:'', producto:'', marca:'', cantidad_ha:'', unidad:'L', eiq:'', orden_carga:'' })}}
-                style={{padding:'3px 10px',background:'white',border:'1px solid #7A9EAD',borderRadius:6,fontSize:11,cursor:'pointer',color:'#2C5A6A',fontFamily:'inherit'}}>
+                style={{padding:'3px 10px',background:'white',border:'1px solid #3F86A5',borderRadius:6,fontSize:13,cursor:'pointer',color:'#24586F',fontFamily:'inherit'}}>
                 + Agregar producto
               </button>
             )}
           </div>
           {prods.length===0&&editando!=='nuevo_producto'&&(
-            <div style={{fontSize:11,color:'var(--text-muted)',padding:'2px 0 6px'}}>Sin productos cargados todavía.</div>
+            <div style={{fontSize:13,color:'var(--text-muted)',padding:'2px 0 6px'}}>Sin productos cargados todavía.</div>
           )}
           {prods.map((p,i)=>{
             const precio = getPrecioUnitario(p.producto, p.marca, movsAlm, p.unidad)
@@ -1339,23 +1339,23 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
                     {canEdit&&editando===null&&(
                       <div style={{display:'flex',flexDirection:'column',gap:1,flexShrink:0}}>
                         <button onClick={()=>moverCarga(p,-1)} disabled={i===0} title="Subir en orden de carga"
-                          style={{width:18,height:12,border:'1px solid #B8D0D8',borderRadius:3,background:i===0?'#EEE':'#F5F5F5',cursor:i===0?'default':'pointer',fontSize:8,lineHeight:1,padding:0,color:'#2C5A6A'}}>▲</button>
+                          style={{width:18,height:12,border:'1px solid #B8D0D8',borderRadius:3,background:i===0?'#EEE':'#F5F5F5',cursor:i===0?'default':'pointer',fontSize:11,lineHeight:1,padding:0,color:'#24586F'}}>▲</button>
                         <button onClick={()=>moverCarga(p,1)} disabled={i===prods.length-1} title="Bajar en orden de carga"
-                          style={{width:18,height:12,border:'1px solid #B8D0D8',borderRadius:3,background:i===prods.length-1?'#EEE':'#F5F5F5',cursor:i===prods.length-1?'default':'pointer',fontSize:8,lineHeight:1,padding:0,color:'#2C5A6A'}}>▼</button>
+                          style={{width:18,height:12,border:'1px solid #B8D0D8',borderRadius:3,background:i===prods.length-1?'#EEE':'#F5F5F5',cursor:i===prods.length-1?'default':'pointer',fontSize:11,lineHeight:1,padding:0,color:'#24586F'}}>▼</button>
                       </div>
                     )}
-                    <span style={{width:20,height:20,borderRadius:'50%',background:'#2C5A6A',color:'white',display:'flex',alignItems:'center',justifyContent:'center',fontSize:10,fontWeight:700,flexShrink:0}}>{i+1}</span>
+                    <span style={{width:20,height:20,borderRadius:'50%',background:'#24586F',color:'white',display:'flex',alignItems:'center',justifyContent:'center',fontSize:12,fontWeight:700,flexShrink:0}}>{i+1}</span>
                     <div style={{flex:1,minWidth:0}}>
-                      <span style={{fontWeight:500,color:'var(--tierra)',fontSize:12}}>{p.producto}</span>
+                      <span style={{fontWeight:500,color:'var(--tierra)',fontSize:13}}>{p.producto}</span>
                       {Array.isArray(p.marcas)&&p.marcas.length>1
-                        ? <span style={{color:'var(--arcilla)',fontSize:11}}> · {p.marcas.map(b=>`${parseFloat(b.cantidad).toFixed(0)} ${b.marca}`).join(' + ')}</span>
-                        : p.marca&&<span style={{color:'var(--arcilla)',fontSize:11}}> · {p.marca}</span>}
+                        ? <span style={{color:'var(--arcilla)',fontSize:13}}> · {p.marcas.map(b=>`${parseFloat(b.cantidad).toFixed(0)} ${b.marca}`).join(' + ')}</span>
+                        : p.marca&&<span style={{color:'var(--arcilla)',fontSize:13}}> · {p.marca}</span>}
                     </div>
                     <div style={{display:'flex',alignItems:'center',gap:5,flexWrap:'wrap'}}>
-                      <span style={{fontSize:11,fontWeight:600}}>{p.cantidad_ha} {p.unidad}/ha</span>
-                      {p.cantidad_total&&<span style={{fontSize:10,color:'var(--text-muted)'}}>· {parseFloat(p.cantidad_total).toFixed(1)} total</span>}
-                      {precio&&<span style={{fontSize:10,background:'#EBF4E8',color:'#2E4F26',borderRadius:20,padding:'1px 6px',whiteSpace:'nowrap'}}>U$S {(precio*parseFloat(p.cantidad_ha||0)).toFixed(2)}/ha</span>}
-                      {eiq>0&&<span style={{fontSize:10,background:'#E4F0F4',color:'#2C5A6A',borderRadius:20,padding:'1px 6px'}}>EIQ {eiq}</span>}
+                      <span style={{fontSize:13,fontWeight:600}}>{p.cantidad_ha} {p.unidad}/ha</span>
+                      {p.cantidad_total&&<span style={{fontSize:12,color:'var(--text-muted)'}}>· {parseFloat(p.cantidad_total).toFixed(1)} total</span>}
+                      {precio&&<span style={{fontSize:12,background:'#EBF4E8',color:'#1F3A1B',borderRadius:20,padding:'1px 6px',whiteSpace:'nowrap'}}>U$S {(precio*parseFloat(p.cantidad_ha||0)).toFixed(2)}/ha</span>}
+                      {eiq>0&&<span style={{fontSize:12,background:'#E4F0F4',color:'#24586F',borderRadius:20,padding:'1px 6px'}}>EIQ {eiq}</span>}
                       {!a.descontado_almacen && (() => {
                         const norm = s => (s||'').toString().trim().toLowerCase().replace(/\s+/g,'')
                         const movsProd = movsAlm.filter(m => norm(m.producto) === norm(p.producto))
@@ -1370,45 +1370,45 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
                           return falta > 0.001 ? { marca:b.marca, falta } : null
                         }).filter(Boolean)
                         if (faltantes.length === 0)
-                          return <span style={{fontSize:10,background:'#EBF4E8',color:'#2E4F26',borderRadius:20,padding:'1px 6px',whiteSpace:'nowrap'}}>✓ stock</span>
+                          return <span style={{fontSize:12,background:'#EBF4E8',color:'#1F3A1B',borderRadius:20,padding:'1px 6px',whiteSpace:'nowrap'}}>✓ stock</span>
                         const txt = faltantes.map(f => multi ? `${f.falta.toFixed(1)} ${f.marca}` : `${f.falta.toFixed(1)}`).join(', ')
-                        return <span style={{fontSize:10,background:'#FAECE7',color:'#993C1D',borderRadius:20,padding:'1px 6px',fontWeight:600,whiteSpace:'nowrap'}}>⚠ comprar {txt} {p.unidad}</span>
+                        return <span style={{fontSize:12,background:'#FAECE7',color:'#A4471B',borderRadius:20,padding:'1px 6px',fontWeight:600,whiteSpace:'nowrap'}}>⚠ comprar {txt} {p.unidad}</span>
                       })()}
                       {canEdit&&editando===null&&(
                         <button onClick={()=>abrirEditor(p.id, p.cantidad_ha)}
-                          style={{padding:'1px 6px',border:'1px solid #B8D0D8',borderRadius:4,fontSize:9,cursor:'pointer',background:'white',color:'#2C5A6A',fontFamily:'inherit'}}>
+                          style={{padding:'1px 6px',border:'1px solid #B8D0D8',borderRadius:4,fontSize:12,cursor:'pointer',background:'white',color:'#24586F',fontFamily:'inherit'}}>
                           ✏
                         </button>
                       )}
                     </div>
                   </div>
                 ) : (
-                  <div style={{background:'white',borderRadius:7,padding:'8px 10px',border:'1px solid #7A9EAD'}}>
-                    <div style={{fontSize:10,fontWeight:600,color:'#2C5A6A',marginBottom:6}}>{p.producto}</div>
+                  <div style={{background:'white',borderRadius:7,padding:'8px 10px',border:'1px solid #3F86A5'}}>
+                    <div style={{fontSize:12,fontWeight:600,color:'#24586F',marginBottom:6}}>{p.producto}</div>
                     <div style={{display:'flex',gap:8,flexWrap:'wrap',alignItems:'flex-end'}}>
                       <div>
-                        <div style={{fontSize:9,color:'#2C5A6A',marginBottom:2}}>Marca</div>
+                        <div style={{fontSize:12,color:'#24586F',marginBottom:2}}>Marca</div>
                         <input defaultValue={p.marca||''}
                           style={{...si,width:100}} id={`marca_${p.id}`} placeholder="marca"/>
                       </div>
                       <div>
-                        <div style={{fontSize:9,color:'#2C5A6A',marginBottom:2}}>Dosis/ha</div>
+                        <div style={{fontSize:12,color:'#24586F',marginBottom:2}}>Dosis/ha</div>
                         <input autoFocus type="number" step="0.001" value={val} onChange={e=>setVal(e.target.value)}
                           style={{...si,width:75}} placeholder="0.000"
                           onKeyDown={e=>{if(e.key==='Escape')cancelar()}}/>
                       </div>
                       <div>
-                        <div style={{fontSize:9,color:'#2C5A6A',marginBottom:2}}>EIQ</div>
+                        <div style={{fontSize:12,color:'#24586F',marginBottom:2}}>EIQ</div>
                         <input type="number" step="0.1" defaultValue={p.eiq_unitario||p.eiq||''}
                           style={{...si,width:58}} id={`eiq_${p.id}`} placeholder="—"/>
                       </div>
                       <div>
-                        <div style={{fontSize:9,color:'#2C5A6A',marginBottom:2}}>Orden carga</div>
+                        <div style={{fontSize:12,color:'#24586F',marginBottom:2}}>Orden carga</div>
                         <input type="number" defaultValue={p.orden_carga||''}
                           style={{...si,width:48}} id={`ord_${p.id}`} placeholder={i+1}/>
                       </div>
                       {sup > 0 && val && (
-                        <div style={{fontSize:10,color:'var(--text-muted)',alignSelf:'flex-end',paddingBottom:4}}>
+                        <div style={{fontSize:12,color:'var(--text-muted)',alignSelf:'flex-end',paddingBottom:4}}>
                           → {(parseFloat(val)*sup).toFixed(1)} {p.unidad} total
                         </div>
                       )}
@@ -1430,22 +1430,22 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
                           await resincronizarMovimientos(a)
                           setSaving(false); setEditando(null); onRefresh()
                         }} disabled={saving}
-                          style={{padding:'4px 10px',background:'var(--pasto)',color:'white',border:'none',borderRadius:5,fontSize:11,cursor:'pointer',fontFamily:'inherit'}}>
+                          style={{padding:'4px 10px',background:'var(--pasto)',color:'white',border:'none',borderRadius:5,fontSize:13,cursor:'pointer',fontFamily:'inherit'}}>
                           {saving?'...':'✓ Guardar'}
                         </button>
                         <button onClick={cancelar}
-                          style={{padding:'4px 8px',background:'#F5F0E8',border:'1px solid #D8C9A8',borderRadius:5,fontSize:11,cursor:'pointer',fontFamily:'inherit'}}>
+                          style={{padding:'4px 8px',background:'#F6F4EC',border:'1px solid #DAD5C3',borderRadius:5,fontSize:13,cursor:'pointer',fontFamily:'inherit'}}>
                           Cancelar
                         </button>
                         <button onClick={async()=>{
                           // Dividir en dos marcas: muestra sub-editor
                           setEditando('dividir_'+p.id)
                         }}
-                          style={{padding:'4px 8px',background:'#E4F0F4',border:'1px solid #7A9EAD',borderRadius:5,fontSize:11,cursor:'pointer',color:'#2C5A6A',fontFamily:'inherit'}}>
+                          style={{padding:'4px 8px',background:'#E4F0F4',border:'1px solid #3F86A5',borderRadius:5,fontSize:13,cursor:'pointer',color:'#24586F',fontFamily:'inherit'}}>
                           ⊞ Marcas
                         </button>
                         <button onClick={()=>eliminarProducto(p)} disabled={saving}
-                          style={{padding:'4px 8px',background:'#FAECE7',border:'1px solid #F0997B',borderRadius:5,fontSize:11,cursor:'pointer',color:'#993C1D',fontFamily:'inherit'}}>
+                          style={{padding:'4px 8px',background:'#FAECE7',border:'1px solid #F0997B',borderRadius:5,fontSize:13,cursor:'pointer',color:'#A4471B',fontFamily:'inherit'}}>
                           🗑 Eliminar
                         </button>
                       </div>
@@ -1462,13 +1462,13 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
             )
           })}
           {editando==='nuevo_producto' && (
-            <div style={{background:'white',borderRadius:7,padding:'10px 12px',marginTop:6,border:'1px solid #7A9EAD'}}>
-              <div style={{fontSize:10,fontWeight:600,color:'#2C5A6A',marginBottom:8}}>Agregar producto a esta orden</div>
+            <div style={{background:'white',borderRadius:7,padding:'10px 12px',marginTop:6,border:'1px solid #3F86A5'}}>
+              <div style={{fontSize:12,fontWeight:600,color:'#24586F',marginBottom:8}}>Agregar producto a esta orden</div>
               <div style={{display:'flex',gap:6,flexWrap:'wrap',alignItems:'flex-end'}}>
                 <div style={{flex:'1 1 220px',minWidth:180}}>
-                  <div style={{fontSize:9,color:'#2C5A6A',marginBottom:2}}>Del catálogo</div>
+                  <div style={{fontSize:12,color:'#24586F',marginBottom:2}}>Del catálogo</div>
                   <select value={nuevoProd.producto_id} onChange={e=>setNP('producto_id',e.target.value)}
-                    style={{width:'100%',padding:'5px',border:'1px solid #B8D0D8',borderRadius:5,fontSize:12,fontFamily:'inherit',background:'#FDFAF4'}}>
+                    style={{width:'100%',padding:'5px',border:'1px solid #B8D0D8',borderRadius:5,fontSize:13,fontFamily:'inherit',background:'#FFFFFF'}}>
                     <option value="">— Seleccionar o escribir abajo —</option>
                     {(productosAlm||[]).map(pr=>(
                       <option key={pr.id} value={pr.id}>{pr.producto}{pr.marca?' · '+pr.marca:''}</option>
@@ -1478,53 +1478,53 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
               </div>
               <div style={{display:'flex',gap:6,flexWrap:'wrap',alignItems:'flex-end',marginTop:6}}>
                 <div style={{flex:2,minWidth:120}}>
-                  <div style={{fontSize:9,color:'#2C5A6A',marginBottom:2}}>Principio activo</div>
+                  <div style={{fontSize:12,color:'#24586F',marginBottom:2}}>Principio activo</div>
                   <input value={nuevoProd.producto} onChange={e=>setNP('producto',e.target.value)} placeholder="Ej: Glifosato"
-                    style={{width:'100%',padding:'5px 7px',border:'1px solid #B8D0D8',borderRadius:5,fontSize:12,fontFamily:'inherit'}}/>
+                    style={{width:'100%',padding:'5px 7px',border:'1px solid #B8D0D8',borderRadius:5,fontSize:13,fontFamily:'inherit'}}/>
                 </div>
                 <div style={{flex:1,minWidth:90}}>
-                  <div style={{fontSize:9,color:'#2C5A6A',marginBottom:2}}>Marca</div>
+                  <div style={{fontSize:12,color:'#24586F',marginBottom:2}}>Marca</div>
                   <input value={nuevoProd.marca} onChange={e=>setNP('marca',e.target.value)} placeholder="Marca"
-                    style={{width:'100%',padding:'5px 7px',border:'1px solid #B8D0D8',borderRadius:5,fontSize:12,fontFamily:'inherit'}}/>
+                    style={{width:'100%',padding:'5px 7px',border:'1px solid #B8D0D8',borderRadius:5,fontSize:13,fontFamily:'inherit'}}/>
                 </div>
                 <div>
-                  <div style={{fontSize:9,color:'#2C5A6A',marginBottom:2}}>Dosis/ha</div>
+                  <div style={{fontSize:12,color:'#24586F',marginBottom:2}}>Dosis/ha</div>
                   <input type="number" step="0.001" value={nuevoProd.cantidad_ha} onChange={e=>setNP('cantidad_ha',e.target.value)} placeholder="0.000"
-                    style={{width:80,padding:'5px 7px',border:'1px solid #B8D0D8',borderRadius:5,fontSize:12,fontFamily:'inherit'}}/>
+                    style={{width:80,padding:'5px 7px',border:'1px solid #B8D0D8',borderRadius:5,fontSize:13,fontFamily:'inherit'}}/>
                 </div>
                 <div>
-                  <div style={{fontSize:9,color:'#2C5A6A',marginBottom:2}}>Unidad</div>
+                  <div style={{fontSize:12,color:'#24586F',marginBottom:2}}>Unidad</div>
                   <select value={nuevoProd.unidad} onChange={e=>setNP('unidad',e.target.value)}
-                    style={{width:64,padding:'5px',border:'1px solid #B8D0D8',borderRadius:5,fontSize:12,fontFamily:'inherit'}}>
+                    style={{width:64,padding:'5px',border:'1px solid #B8D0D8',borderRadius:5,fontSize:13,fontFamily:'inherit'}}>
                     {UNIDADES.map(u=><option key={u}>{u}</option>)}
                   </select>
                 </div>
                 <div>
-                  <div style={{fontSize:9,color:'#2C5A6A',marginBottom:2}}>EIQ</div>
+                  <div style={{fontSize:12,color:'#24586F',marginBottom:2}}>EIQ</div>
                   <input type="number" step="0.1" value={nuevoProd.eiq} onChange={e=>setNP('eiq',e.target.value)} placeholder="—"
-                    style={{width:58,padding:'5px 6px',border:'1px solid #B8D0D8',borderRadius:5,fontSize:12,fontFamily:'inherit',background:'#E4F0F4'}}/>
+                    style={{width:58,padding:'5px 6px',border:'1px solid #B8D0D8',borderRadius:5,fontSize:13,fontFamily:'inherit',background:'#E4F0F4'}}/>
                 </div>
                 <div>
-                  <div style={{fontSize:9,color:'#2C5A6A',marginBottom:2}}>Orden</div>
+                  <div style={{fontSize:12,color:'#24586F',marginBottom:2}}>Orden</div>
                   <input type="number" value={nuevoProd.orden_carga} onChange={e=>setNP('orden_carga',e.target.value)} placeholder={String(prods.length?Math.max(...prods.map(p=>p.orden_carga||0))+1:1)}
-                    style={{width:48,padding:'5px 6px',border:'1px solid #B8D0D8',borderRadius:5,fontSize:12,fontFamily:'inherit'}}/>
+                    style={{width:48,padding:'5px 6px',border:'1px solid #B8D0D8',borderRadius:5,fontSize:13,fontFamily:'inherit'}}/>
                 </div>
                 {sup>0&&nuevoProd.cantidad_ha&&(
-                  <div style={{fontSize:10,color:'var(--text-muted)',alignSelf:'flex-end',paddingBottom:4}}>
+                  <div style={{fontSize:12,color:'var(--text-muted)',alignSelf:'flex-end',paddingBottom:4}}>
                     → {(parseFloat(nuevoProd.cantidad_ha)*sup).toFixed(1)} {nuevoProd.unidad} total
                   </div>
                 )}
               </div>
               {a.descontado_almacen&&(
-                <div style={{fontSize:10,color:'#993C1D',marginTop:6}}>⚠ Esta orden ya fue descontada del almacén — al agregar el producto también se descuenta del stock.</div>
+                <div style={{fontSize:12,color:'#A4471B',marginTop:6}}>⚠ Esta orden ya fue descontada del almacén — al agregar el producto también se descuenta del stock.</div>
               )}
               <div style={{display:'flex',gap:6,marginTop:8}}>
                 <button onClick={agregarProducto} disabled={saving}
-                  style={{padding:'5px 12px',background:'var(--pasto)',color:'white',border:'none',borderRadius:5,fontSize:11,cursor:'pointer',fontFamily:'inherit'}}>
+                  style={{padding:'5px 12px',background:'var(--pasto)',color:'white',border:'none',borderRadius:5,fontSize:13,cursor:'pointer',fontFamily:'inherit'}}>
                   {saving?'Guardando...':'✓ Agregar'}
                 </button>
                 <button onClick={cancelar}
-                  style={{padding:'5px 10px',background:'#F5F0E8',border:'1px solid #D8C9A8',borderRadius:5,fontSize:11,cursor:'pointer',fontFamily:'inherit'}}>
+                  style={{padding:'5px 10px',background:'#F6F4EC',border:'1px solid #DAD5C3',borderRadius:5,fontSize:13,cursor:'pointer',fontFamily:'inherit'}}>
                   Cancelar
                 </button>
               </div>
@@ -1535,25 +1535,25 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
 
       {/* Totales */}
       <div style={{display:'flex',gap:6,flexWrap:'wrap',alignItems:'center'}}>
-        {costoProds>0&&<div style={{background:'#EBF4E8',borderRadius:7,padding:'4px 9px',fontSize:11}}><span style={{color:'#2E4F26'}}>Prod: <strong>U$S {costoProds.toFixed(2)}/ha</strong></span></div>}
+        {costoProds>0&&<div style={{background:'#EBF4E8',borderRadius:7,padding:'4px 9px',fontSize:13}}><span style={{color:'#1F3A1B'}}>Prod: <strong>U$S {costoProds.toFixed(2)}/ha</strong></span></div>}
         {costoLabor>0 ? (
           <div onClick={canEdit&&editando===null?()=>abrirEditor('costo',a.costo_ha_usd):undefined}
             title={canEdit?"Click para editar":undefined}
-            style={{background:'#EFECE4',borderRadius:7,padding:'4px 9px',fontSize:11,cursor:canEdit&&editando===null?'pointer':undefined}}>
+            style={{background:'#EFECE4',borderRadius:7,padding:'4px 9px',fontSize:13,cursor:canEdit&&editando===null?'pointer':undefined}}>
             <span style={{color:'#6B3E22'}}>Labor: <strong>U$S {costoLabor.toFixed(2)}/ha</strong></span>
           </div>
         ) : canEdit&&editando===null ? (
           <button onClick={()=>abrirEditor('costo','')}
-            style={{background:'#EFECE4',borderRadius:7,padding:'4px 9px',fontSize:11,border:'1px dashed #D8C9A8',cursor:'pointer',fontFamily:'inherit',color:'var(--arcilla)'}}>
+            style={{background:'#EFECE4',borderRadius:7,padding:'4px 9px',fontSize:13,border:'1px dashed #DAD5C3',cursor:'pointer',fontFamily:'inherit',color:'var(--arcilla)'}}>
             + Costo labor
           </button>
         ) : null}
-        {costoTotalHa>0&&sup>0&&<div style={{background:'#F5EDD8',borderRadius:7,padding:'4px 9px',fontSize:11}}><span style={{color:'#6B3E22'}}>Total: <strong>U$S {costoTotalHa.toFixed(2)}/ha</strong>{sup>0&&<span style={{fontWeight:400}}> · U$S {(costoTotalHa*sup).toFixed(0)}</span>}</span></div>}
-        {eiqTotal>0&&<div style={{background:'#E4F0F4',borderRadius:7,padding:'4px 9px',fontSize:11}}><span style={{color:'#2C5A6A'}}>EIQ: <strong>{eiqTotal.toFixed(0)}</strong>{sup>0&&<span style={{fontWeight:400}}> ({(eiqTotal/sup).toFixed(1)}/ha)</span>}</span></div>}
-        {a.observaciones&&editando===null&&<div style={{fontSize:11,color:'var(--text-muted)',alignSelf:'center'}}>{a.observaciones}</div>}
+        {costoTotalHa>0&&sup>0&&<div style={{background:'#FBEFC6',borderRadius:7,padding:'4px 9px',fontSize:13}}><span style={{color:'#6B3E22'}}>Total: <strong>U$S {costoTotalHa.toFixed(2)}/ha</strong>{sup>0&&<span style={{fontWeight:400}}> · U$S {(costoTotalHa*sup).toFixed(0)}</span>}</span></div>}
+        {eiqTotal>0&&<div style={{background:'#E4F0F4',borderRadius:7,padding:'4px 9px',fontSize:13}}><span style={{color:'#24586F'}}>EIQ: <strong>{eiqTotal.toFixed(0)}</strong>{sup>0&&<span style={{fontWeight:400}}> ({(eiqTotal/sup).toFixed(1)}/ha)</span>}</span></div>}
+        {a.observaciones&&editando===null&&<div style={{fontSize:13,color:'var(--text-muted)',alignSelf:'center'}}>{a.observaciones}</div>}
         {(indicGuardada || anotsCard.length>0 || mapaLocal.zona) && (
           <div title={[indicGuardada, ...anotsCard.map((x,i)=>`${i+1}. ${x.texto}`)].filter(Boolean).join('\n')}
-            style={{background:'#FBE9E7',border:'1px solid #F3C4BF',borderRadius:7,padding:'4px 9px',fontSize:11,color:'#A32820',cursor:'pointer'}}
+            style={{background:'#FBE9E7',border:'1px solid #F3C4BF',borderRadius:7,padding:'4px 9px',fontSize:13,color:'#A32820',cursor:'pointer'}}
             onClick={()=>setPdfModal(true)}>
             ⚠ {mapaLocal.zona?`Zona ~${Math.round(areaHaLngLat(mapaLocal.zona))} ha`:''}{mapaLocal.zona&&(anotsCard.length||indicGuardada)?' · ':''}{anotsCard.length?`${anotsCard.length} precaución(es)`:''}{indicGuardada&&!anotsCard.length?'Indicaciones':''}
           </div>
@@ -1567,27 +1567,27 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
           <div style={{background:'white',borderRadius:14,padding:20,width:'min(96vw,640px)',maxHeight:'90vh',overflowY:'auto',boxShadow:'0 12px 48px rgba(0,0,0,0.25)'}}>
             <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:6}}>
               <div style={{fontWeight:700,fontSize:15,color:'var(--tierra)'}}>↓ Descontar del almacén — {a.lote}</div>
-              <button onClick={()=>setDescModal(false)} style={{padding:'4px 10px',background:'#FAECE7',border:'1px solid #F0997B',borderRadius:6,fontSize:12,cursor:'pointer',color:'#993C1D'}}>Cerrar</button>
+              <button onClick={()=>setDescModal(false)} style={{padding:'4px 10px',background:'#FAECE7',border:'1px solid #F0997B',borderRadius:6,fontSize:13,cursor:'pointer',color:'#A4471B'}}>Cerrar</button>
             </div>
-            <div style={{fontSize:11,color:'var(--text-muted)',marginBottom:12}}>Ajustá la cantidad <strong>real</strong> usada de cada producto antes de descontar. Se actualiza el stock y el costo de la aplicación.</div>
+            <div style={{fontSize:13,color:'var(--text-muted)',marginBottom:12}}>Ajustá la cantidad <strong>real</strong> usada de cada producto antes de descontar. Se actualiza el stock y el costo de la aplicación.</div>
             {prods.map(p=>{
               const rows = realRows[p.id] || marcasDe(p)
               const realTotal = rows.reduce((s,b)=>s+(parseFloat(b.cantidad)||0),0)
               const plan = parseFloat(p.cantidad_total)||0
               const dif = realTotal - plan
               return (
-                <div key={p.id} style={{padding:'8px 10px',marginBottom:8,background:'#F9F6EE',border:'1px solid #E8D5A3',borderRadius:8}}>
-                  <div style={{fontSize:12,fontWeight:600,color:'var(--tierra)',marginBottom:6}}>{p.producto}</div>
+                <div key={p.id} style={{padding:'8px 10px',marginBottom:8,background:'#F9F7F0',border:'1px solid #EAE5D5',borderRadius:8}}>
+                  <div style={{fontSize:13,fontWeight:600,color:'var(--tierra)',marginBottom:6}}>{p.producto}</div>
                   {rows.map((b,bi)=>(
                     <div key={bi} style={{display:'flex',alignItems:'center',gap:8,marginBottom:4}}>
-                      <span style={{flex:1,fontSize:12,color:'var(--arcilla)'}}>{b.marca||'—'}</span>
+                      <span style={{flex:1,fontSize:13,color:'var(--arcilla)'}}>{b.marca||'—'}</span>
                       <input type="number" step="0.1" value={b.cantidad}
                         onChange={e=>setRealQty(p.id,bi,e.target.value)}
-                        style={{width:90,padding:'4px 7px',border:'1px solid #B8D0D8',borderRadius:5,fontSize:12,fontFamily:'inherit',textAlign:'right'}}/>
-                      <span style={{fontSize:11,color:'var(--text-muted)',minWidth:28}}>{p.unidad}</span>
+                        style={{width:90,padding:'4px 7px',border:'1px solid #B8D0D8',borderRadius:5,fontSize:13,fontFamily:'inherit',textAlign:'right'}}/>
+                      <span style={{fontSize:13,color:'var(--text-muted)',minWidth:28}}>{p.unidad}</span>
                     </div>
                   ))}
-                  <div style={{fontSize:10,color:Math.abs(dif)<0.05?'var(--text-muted)':dif>0?'#993C1D':'#2E4F26',marginTop:2}}>
+                  <div style={{fontSize:12,color:Math.abs(dif)<0.05?'var(--text-muted)':dif>0?'#A4471B':'#1F3A1B',marginTop:2}}>
                     Real: <strong>{realTotal.toFixed(1)} {p.unidad}</strong> · Plan: {plan.toFixed(1)} {p.unidad}
                     {Math.abs(dif)>=0.05 && <> · {dif>0?'+':''}{dif.toFixed(1)} {p.unidad}</>}
                   </div>
@@ -1595,9 +1595,9 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
               )
             })}
             <div style={{display:'flex',gap:8,justifyContent:'flex-end',marginTop:6}}>
-              <button onClick={()=>setDescModal(false)} style={{padding:'8px 14px',background:'transparent',border:'1px solid var(--border)',borderRadius:8,fontSize:12,cursor:'pointer',fontFamily:'inherit'}}>Cancelar</button>
+              <button onClick={()=>setDescModal(false)} style={{padding:'8px 14px',background:'transparent',border:'1px solid var(--border)',borderRadius:8,fontSize:13,cursor:'pointer',fontFamily:'inherit'}}>Cancelar</button>
               <button onClick={confirmarDescuento} disabled={descSaving}
-                style={{padding:'8px 20px',background:'var(--pasto)',color:'white',border:'none',borderRadius:8,fontSize:13,cursor:descSaving?'default':'pointer',fontFamily:'inherit',fontWeight:600,opacity:descSaving?0.6:1}}>
+                style={{padding:'8px 20px',background:'var(--pasto)',color:'white',border:'none',borderRadius:8,fontSize:14,cursor:descSaving?'default':'pointer',fontFamily:'inherit',fontWeight:600,opacity:descSaving?0.6:1}}>
                 {descSaving?'Descontando...':'↓ Confirmar y descontar'}
               </button>
             </div>
@@ -1612,17 +1612,17 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
           <div style={{background:'white',borderRadius:14,padding:20,width:'min(96vw,720px)',maxHeight:'90vh',overflowY:'auto',boxShadow:'0 12px 48px rgba(0,0,0,0.25)'}}>
             <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:14}}>
               <div style={{fontWeight:700,fontSize:15,color:'var(--tierra)'}}>📄 Exportar PDF — {a.lote}</div>
-              <button onClick={()=>setPdfModal(false)} style={{padding:'4px 10px',background:'#FAECE7',border:'1px solid #F0997B',borderRadius:6,fontSize:12,cursor:'pointer',color:'#993C1D'}}>Cerrar</button>
+              <button onClick={()=>setPdfModal(false)} style={{padding:'4px 10px',background:'#FAECE7',border:'1px solid #F0997B',borderRadius:6,fontSize:13,cursor:'pointer',color:'#A4471B'}}>Cerrar</button>
             </div>
 
             {/* Tipo de PDF */}
             <div style={{display:'flex',gap:8,marginBottom:14}}>
               {[['completo','📋 Completo (con costos)'],['maquinista','🚜 Maquinista (sin costos)']].map(([v,l])=>(
                 <button key={v} onClick={()=>setTipoPDF(v)}
-                  style={{flex:1,padding:'8px 12px',borderRadius:8,border:'2px solid',fontSize:12,cursor:'pointer',fontFamily:'inherit',
+                  style={{flex:1,padding:'8px 12px',borderRadius:8,border:'2px solid',fontSize:13,cursor:'pointer',fontFamily:'inherit',
                     background:tipoPDF===v?'#EBF4E8':'white',
-                    borderColor:tipoPDF===v?'var(--pasto)':'#D8C9A8',
-                    color:tipoPDF===v?'#2E4F26':'var(--arcilla)',fontWeight:tipoPDF===v?600:400}}>
+                    borderColor:tipoPDF===v?'var(--pasto)':'#DAD5C3',
+                    color:tipoPDF===v?'#1F3A1B':'var(--arcilla)',fontWeight:tipoPDF===v?600:400}}>
                   {l}
                 </button>
               ))}
@@ -1630,7 +1630,7 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
 
             {/* Mapa */}
             <div style={{marginBottom:14}}>
-              <div style={{fontSize:11,fontWeight:600,color:'var(--tierra)',marginBottom:6,textTransform:'uppercase',letterSpacing:'0.05em'}}>Mapa del lote</div>
+              <div style={{fontSize:13,fontWeight:600,color:'var(--tierra)',marginBottom:6,textTransform: 'none',letterSpacing: 0}}>Mapa del lote</div>
               <MapaLote
                 ref={mapaRef}
                 lotesResaltados={lotesDeTexto(a.lote, a.catalogo_lotes||CATALOGO_ACTUAL)}
@@ -1642,54 +1642,54 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
                 width={Math.min(660, typeof window!=='undefined'?window.innerWidth-80:660)}
                 height={300}
               />
-              <div style={{fontSize:10,color:'var(--text-muted)',marginTop:4}}>Se guarda solo. Azul = zona a trabajar · Rojo = precauciones (numeradas en el PDF).</div>
+              <div style={{fontSize:12,color:'var(--text-muted)',marginTop:4}}>Se guarda solo. Azul = zona a trabajar · Rojo = precauciones (numeradas en el PDF).</div>
               {canEdit && zonaHaMapa > 0 && Math.abs(zonaHaMapa - (parseFloat(a.superficie_ha)||0)) >= 1 && (
                 <button onClick={()=>guardarCampo('superficie_ha', String(Math.round(zonaHaMapa)))}
-                  style={{marginTop:6,padding:'4px 10px',border:'1px solid #7FA9CC',borderRadius:5,fontSize:11,background:'#E3EEF7',color:'#1F5A87',cursor:'pointer',fontFamily:'inherit'}}>
+                  style={{marginTop:6,padding:'4px 10px',border:'1px solid #7FA9CC',borderRadius:5,fontSize:13,background:'#E3EEF7',color:'#1F5A87',cursor:'pointer',fontFamily:'inherit'}}>
                   Usar ~{Math.round(zonaHaMapa)} ha de la zona como superficie (hoy {a.superficie_ha||0} ha)
                 </button>
               )}
               <div style={{marginTop:10}}>
-                <div style={{fontSize:11,fontWeight:600,color:'#A32820',marginBottom:4,textTransform:'uppercase',letterSpacing:'0.05em'}}>Indicaciones para el maquinista</div>
+                <div style={{fontSize:13,fontWeight:600,color:'#A32820',marginBottom:4,textTransform: 'none',letterSpacing: 0}}>Indicaciones para el maquinista</div>
                 <textarea value={indic} onChange={e=>setIndic(e.target.value)} onBlur={guardarIndicaciones} disabled={!canEdit}
                   placeholder={'Ej:\n- Trabajar solo las 50 ha del sur\n- OJO: en la zona norte hay soja nacida, no entrar con el equipo'}
-                  style={{width:'100%',minHeight:70,padding:'7px 10px',border:'1px solid #E8968F',borderRadius:7,fontSize:12,fontFamily:'inherit',lineHeight:1.4,background:'#FFFBFA'}}/>
+                  style={{width:'100%',minHeight:70,padding:'7px 10px',border:'1px solid #E8968F',borderRadius:7,fontSize:13,fontFamily:'inherit',lineHeight:1.4,background:'#FFFBFA'}}/>
               </div>
             </div>
 
             {/* Calculadora tancadas (solo modo maquinista) */}
             {tipoPDF==='maquinista'&&(
-              <div style={{marginBottom:14,padding:'10px 14px',background:'#F5F0E8',borderRadius:8,border:'1px solid #D8C9A8'}}>
-                <div style={{fontSize:11,fontWeight:600,color:'var(--tierra)',marginBottom:8,textTransform:'uppercase',letterSpacing:'0.05em'}}>Calculadora de tancadas</div>
-                <div style={{fontSize:11,color:'var(--text-muted)',marginBottom:8}}>Superficie total: <strong>{a.superficie_ha} ha</strong></div>
+              <div style={{marginBottom:14,padding:'10px 14px',background:'#F6F4EC',borderRadius:8,border:'1px solid #DAD5C3'}}>
+                <div style={{fontSize:13,fontWeight:600,color:'var(--tierra)',marginBottom:8,textTransform: 'none',letterSpacing: 0}}>Calculadora de tancadas</div>
+                <div style={{fontSize:13,color:'var(--text-muted)',marginBottom:8}}>Superficie total: <strong>{a.superficie_ha} ha</strong></div>
                 {tancadas.map((t,i)=>(
                   <div key={i} style={{display:'flex',gap:8,alignItems:'center',marginBottom:6}}>
-                    <span style={{fontSize:11,minWidth:70,color:'var(--arcilla)'}}>Tancada {i+1}</span>
+                    <span style={{fontSize:13,minWidth:70,color:'var(--arcilla)'}}>Tancada {i+1}</span>
                     <input type="number" step="0.5" min="0" value={t.ha} placeholder="ha"
                       onChange={e=>setTancadas(ts=>ts.map((x,j)=>j===i?{...x,ha:e.target.value}:x))}
-                      style={{width:80,padding:'4px 8px',border:'1px solid #D8C9A8',borderRadius:5,fontSize:12,fontFamily:'inherit'}}/>
-                    <span style={{fontSize:11,color:'var(--text-muted)'}}>ha</span>
-                    {tancadas.length>1&&<button onClick={()=>setTancadas(ts=>ts.filter((_,j)=>j!==i))} style={{padding:'2px 6px',background:'#FAECE7',border:'1px solid #F0997B',borderRadius:4,fontSize:10,cursor:'pointer',color:'#993C1D'}}>✕</button>}
+                      style={{width:80,padding:'4px 8px',border:'1px solid #DAD5C3',borderRadius:5,fontSize:13,fontFamily:'inherit'}}/>
+                    <span style={{fontSize:13,color:'var(--text-muted)'}}>ha</span>
+                    {tancadas.length>1&&<button onClick={()=>setTancadas(ts=>ts.filter((_,j)=>j!==i))} style={{padding:'2px 6px',background:'#FAECE7',border:'1px solid #F0997B',borderRadius:4,fontSize:12,cursor:'pointer',color:'#A4471B'}}>✕</button>}
                   </div>
                 ))}
                 <button onClick={()=>setTancadas(ts=>[...ts,{ha:''}])}
-                  style={{padding:'4px 10px',background:'transparent',border:'1px dashed #D8C9A8',borderRadius:5,fontSize:11,cursor:'pointer',color:'var(--arcilla)',fontFamily:'inherit'}}>
+                  style={{padding:'4px 10px',background:'transparent',border:'1px dashed #DAD5C3',borderRadius:5,fontSize:13,cursor:'pointer',color:'var(--arcilla)',fontFamily:'inherit'}}>
                   + Agregar tancada
                 </button>
                 {tanValid.length>0 && autoRows.length>0 && (
                   <div style={{marginTop:10}}>
                     <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:6}}>
-                      <div style={{fontSize:11,fontWeight:600,color:'var(--tierra)'}}>Reparto por tancada {planEditado&&<span style={{color:'#993C1D',fontWeight:400}}>· editado</span>}</div>
+                      <div style={{fontSize:13,fontWeight:600,color:'var(--tierra)'}}>Reparto por tancada {planEditado&&<span style={{color:'#A4471B',fontWeight:400}}>· editado</span>}</div>
                       <button onClick={resetPlan} disabled={!planEditado}
-                        style={{padding:'3px 9px',background:planEditado?'#FFF9EE':'#F5F0E8',border:'1px solid #D8C9A8',borderRadius:6,fontSize:10,cursor:planEditado?'pointer':'default',color:'var(--arcilla)',fontFamily:'inherit'}}>↺ Recalcular automático</button>
+                        style={{padding:'3px 9px',background:planEditado?'#FDF8E6':'#F6F4EC',border:'1px solid #DAD5C3',borderRadius:6,fontSize:12,cursor:planEditado?'pointer':'default',color:'var(--arcilla)',fontFamily:'inherit'}}>↺ Recalcular automático</button>
                     </div>
                     <div style={{overflowX:'auto'}}>
-                      <table style={{width:'100%',borderCollapse:'collapse',fontSize:11}}>
+                      <table style={{width:'100%',borderCollapse:'collapse',fontSize:13}}>
                         <thead>
                           <tr style={{background:'#F0F6FA'}}>
-                            <th style={{padding:'4px 6px',textAlign:'left',fontSize:10,color:'#2C5A6A'}}>Producto · Marca</th>
-                            {tanValid.map((t,i)=><th key={i} style={{padding:'4px 6px',textAlign:'center',fontSize:10,color:'#2C5A6A'}}>T{i+1}<br/><span style={{fontWeight:400,color:'var(--text-muted)'}}>{parseFloat(t.ha).toFixed(0)} ha</span></th>)}
-                            <th style={{padding:'4px 6px',textAlign:'center',fontSize:10,color:'#2C5A6A'}}>Σ / objetivo</th>
+                            <th style={{padding:'4px 6px',textAlign:'left',fontSize:12,color:'#24586F'}}>Producto · Marca</th>
+                            {tanValid.map((t,i)=><th key={i} style={{padding:'4px 6px',textAlign:'center',fontSize:12,color:'#24586F'}}>T{i+1}<br/><span style={{fontWeight:400,color:'var(--text-muted)'}}>{parseFloat(t.ha).toFixed(0)} ha</span></th>)}
+                            <th style={{padding:'4px 6px',textAlign:'center',fontSize:12,color:'#24586F'}}>Σ / objetivo</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -1703,10 +1703,10 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
                                   <td key={ti} style={{padding:'2px 4px',textAlign:'center'}}>
                                     <input type="number" step="0.1" value={q}
                                       onChange={e=>setCelda(ri,ti,e.target.value)}
-                                      style={{width:58,padding:'3px 5px',border:'1px solid #D8C9A8',borderRadius:5,fontSize:11,fontFamily:'inherit',textAlign:'right'}}/>
+                                      style={{width:58,padding:'3px 5px',border:'1px solid #DAD5C3',borderRadius:5,fontSize:13,fontFamily:'inherit',textAlign:'right'}}/>
                                   </td>
                                 ))}
-                                <td style={{padding:'3px 6px',textAlign:'center',whiteSpace:'nowrap',color:ok?'#2E4F26':'#993C1D',fontWeight:600}}>
+                                <td style={{padding:'3px 6px',textAlign:'center',whiteSpace:'nowrap',color:ok?'#1F3A1B':'#A4471B',fontWeight:600}}>
                                   {suma.toFixed(1)} / {r.total.toFixed(1)} {ok?'✓':'⚠'}
                                 </td>
                               </tr>
@@ -1715,7 +1715,7 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
                         </tbody>
                       </table>
                     </div>
-                    <div style={{fontSize:10,color:'var(--text-muted)',marginTop:4}}>Editá las cantidades por tancada. El total de cada fila debe coincidir con el objetivo (lo que lleva esa marca en todo el lote).</div>
+                    <div style={{fontSize:12,color:'var(--text-muted)',marginTop:4}}>Editá las cantidades por tancada. El total de cada fila debe coincidir con el objetivo (lo que lleva esa marca en todo el lote).</div>
                   </div>
                 )}
               </div>
@@ -1735,7 +1735,7 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
                   onPDF(aPDF, prods, mapImg)
                 }
                 setPdfModal(false)
-              }} style={{padding:'8px 20px',background:'var(--pasto)',color:'white',border:'none',borderRadius:8,fontSize:13,cursor:'pointer',fontFamily:'inherit',fontWeight:600}}>
+              }} style={{padding:'8px 20px',background:'var(--pasto)',color:'white',border:'none',borderRadius:8,fontSize:14,cursor:'pointer',fontFamily:'inherit',fontWeight:600}}>
                 📄 Generar PDF
               </button>
             </div>
@@ -1747,7 +1747,7 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
 }
 
 // ── Aplicaciones principal ────────────────────────────────────────────────────
-export default function Aplicaciones() {
+export default function Aplicaciones({ accion }) {
   const { user, puedeEditar, isAdmin } = useAuth()
   const canEdit = isAdmin || puedeEditar('aplicaciones')
   const quien = user?.user_metadata?.nombre || user?.email || ''
@@ -1757,7 +1757,7 @@ export default function Aplicaciones() {
   const [productosAlm, setProductosAlm]   = useState([])
   const [movsAlm, setMovsAlm]             = useState([])
   const [loading, setLoading]             = useState(true)
-  const [showForm, setShowForm]           = useState(false)
+  const [showForm, setShowForm]           = useState(accion === 'nuevo')
   const [editOrden, setEditOrden]         = useState(null)
 
   useEffect(() => { fetchAll() }, [])
@@ -1857,7 +1857,7 @@ export default function Aplicaciones() {
       <div className="flex-between mb-2">
         <div>
           <h2>Aplicaciones</h2>
-          <p style={{fontSize:12,color:'var(--arcilla)',marginTop:2}}>{ordenes.length} órdenes de aplicación</p>
+          <p style={{fontSize:13,color:'var(--arcilla)',marginTop:2}}>{ordenes.length} órdenes de aplicación</p>
         </div>
         {canEdit && (
           <button className="btn btn-primary btn-sm" onClick={()=>{setShowForm(v=>!v);setEditOrden(null)}}>

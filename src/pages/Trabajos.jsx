@@ -8,10 +8,10 @@ cargarMaestro('campanha', CAMPANHAS)
 const PRIORIDADES = ['alta','media','baja']
 const ESTADOS = ['pendiente','en_progreso','hecho']
 
-const PRIO_COLOR = { alta:'#993C1D', media:'#6B3E22', baja:'#4A7C3F' }
-const PRIO_BG    = { alta:'#FAECE7', media:'#F5EDD8', baja:'#EBF4E8' }
-const PRIO_BD    = { alta:'#F0997B', media:'#C8A96E', baja:'#9DC87A' }
-const ESTADO_COLOR = { pendiente:'#A08060', en_progreso:'#2C5A6A', hecho:'#2E4F26' }
+const PRIO_COLOR = { alta:'#A4471B', media:'#6B3E22', baja:'#2F6B2A' }
+const PRIO_BG    = { alta:'#FAECE7', media:'#FBEFC6', baja:'#EBF4E8' }
+const PRIO_BD    = { alta:'#F0997B', media:'#E3B23C', baja:'#9DC87A' }
+const ESTADO_COLOR = { pendiente:'#5E5A48', en_progreso:'#24586F', hecho:'#1F3A1B' }
 const ESTADO_BG    = { pendiente:'#EFECE4', en_progreso:'#E4F0F4', hecho:'#EBF4E8' }
 const ESTADO_LABEL = { pendiente:'Pendiente', en_progreso:'En progreso', hecho:'✓ Hecho' }
 
@@ -64,11 +64,11 @@ function fmtNum(n) {
 const DIAS_SEMANA = ['L','M','M','J','V','S','D']
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']
 const TIPO_COLOR = {
-  rojo:     { bg:'#FAECE7', border:'#F0997B', text:'#993C1D' },
-  amarillo: { bg:'#F5EDD8', border:'#C8A96E', text:'#6B3E22' },
-  gris:     { bg:'#EFECE4', border:'#D8C9A8', text:'#7A6040' },
+  rojo:     { bg:'#FAECE7', border:'#F0997B', text:'#A4471B' },
+  amarillo: { bg:'#FBEFC6', border:'#E3B23C', text:'#6B3E22' },
+  gris:     { bg:'#EFECE4', border:'#DAD5C3', text:'#5E5A48' },
 }
-const VERDE = { bg:'#EBF4E8', border:'#9DC87A', text:'#2E4F26' }
+const VERDE = { bg:'#EBF4E8', border:'#9DC87A', text:'#1F3A1B' }
 const AUSENTE = { bg:'#EDE7F6', border:'#B39DDB', text:'#5B3E96' } // día marcado explícitamente como no trabajado
 
 // ── Texturas: rayas = medio día trabajado · puntos = no trabajado · sólido = día completo
@@ -84,7 +84,7 @@ function estiloTextura(estado, color) {
 function Leyenda({ bg, border, label, textura }) {
   const patron = textura==='rayas' ? rayas(border) : textura==='puntos' ? puntos(border) : 'none'
   return (
-    <span style={{display:'inline-flex',alignItems:'center',gap:4,fontSize:9,color:'var(--text-muted)'}}>
+    <span style={{display:'inline-flex',alignItems:'center',gap:4,fontSize:12,color:'var(--text-muted)'}}>
       <span style={{width:10,height:10,borderRadius:2,backgroundColor:bg,backgroundImage:patron,backgroundSize:textura==='puntos'?'5px 5px':'auto',border:`1px solid ${border}`,display:'inline-block'}}/>
       {label}
     </span>
@@ -134,19 +134,19 @@ function MiniCalendario({ seleccion, onToggle, registros, modo }) {
     setViewM(m); setViewY(y)
   }
 
-  const navBtn = {width:24,height:24,borderRadius:5,border:'1px solid #D8C9A8',background:'transparent',cursor:'pointer',fontFamily:'inherit',fontSize:14,color:'var(--arcilla)'}
-  const anilloSel = modo==='no_trabajado' ? AUSENTE.text : '#2E4F26'
+  const navBtn = {width:24,height:24,borderRadius:5,border:'1px solid #DAD5C3',background:'transparent',cursor:'pointer',fontFamily:'inherit',fontSize:14,color:'var(--arcilla)'}
+  const anilloSel = modo==='no_trabajado' ? AUSENTE.text : '#1F3A1B'
 
   return (
     <div style={{display:'flex',gap:16,flexWrap:'wrap',alignItems:'flex-start'}}>
       <div style={{minWidth:250,flex:'0 0 auto'}}>
         <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:8}}>
           <button type="button" onClick={()=>cambiarMes(-1)} style={navBtn}>‹</button>
-          <span style={{fontSize:12,fontWeight:600,color:'var(--tierra)',textTransform:'capitalize'}}>{MESES[viewM]} {viewY}</span>
+          <span style={{fontSize:13,fontWeight:600,color:'var(--tierra)',textTransform:'capitalize'}}>{MESES[viewM]} {viewY}</span>
           <button type="button" onClick={()=>cambiarMes(1)} style={navBtn}>›</button>
         </div>
         <div style={{display:'grid',gridTemplateColumns:'repeat(7,1fr)',gap:3,marginBottom:3}}>
-          {DIAS_SEMANA.map((d,i)=><div key={i} style={{fontSize:9,textAlign:'center',color:'#A08060',fontWeight:600}}>{d}</div>)}
+          {DIAS_SEMANA.map((d,i)=><div key={i} style={{fontSize:12,textAlign:'center',color:'#5E5A48',fontWeight:600}}>{d}</div>)}
         </div>
         <div style={{display:'grid',gridTemplateColumns:'repeat(7,1fr)',gap:3}}>
           {celdas.map((d,i)=>{
@@ -174,10 +174,10 @@ function MiniCalendario({ seleccion, onToggle, registros, modo }) {
                 title={feriado ? 'Feriado' : tipo==='rojo' ? 'Domingo' : tipo==='amarillo' ? 'Sábado' : ''}
                 style={{aspectRatio:'1',border:`1px solid ${selected?anilloSel:col.border}`,borderRadius:6,backgroundColor:col.bg,color:col.text,
                   ...textura,
-                  fontSize:11,fontWeight:selected?700:500,cursor:'pointer',fontFamily:'inherit',position:'relative',
+                  fontSize:13,fontWeight:selected?700:500,cursor:'pointer',fontFamily:'inherit',position:'relative',
                   boxShadow:selected?`0 0 0 2px ${anilloSel}55`:'none',padding:0}}>
                 {d}
-                {selected && <span style={{position:'absolute',top:1,right:2,fontSize:8}}>✓</span>}
+                {selected && <span style={{position:'absolute',top:1,right:2,fontSize:11}}>✓</span>}
               </button>
             )
           })}
@@ -191,28 +191,28 @@ function MiniCalendario({ seleccion, onToggle, registros, modo }) {
           <Leyenda bg={TIPO_COLOR.gris.bg} border={TIPO_COLOR.gris.border} label="Día hábil"/>
         </div>
         {seleccion.length > 0 && (
-          <div style={{fontSize:10,color:'var(--text-muted)',marginTop:6}}>{seleccion.length} día{seleccion.length>1?'s':''} seleccionado{seleccion.length>1?'s':''}</div>
+          <div style={{fontSize:12,color:'var(--text-muted)',marginTop:6}}>{seleccion.length} día{seleccion.length>1?'s':''} seleccionado{seleccion.length>1?'s':''}</div>
         )}
       </div>
       <div style={{display:'flex',flexDirection:'column',gap:8,minWidth:190,flex:'1 1 190px'}}>
         <div className="stat-card" style={{padding:'10px 12px'}}>
-          <div className="stat-label" style={{fontSize:10}}>Días no trabajados (debían trabajarse)</div>
-          <div className="stat-value" style={{color:'#993C1D',fontSize:18}}>{fmtNum(totalNoTrabajados)}</div>
-          <div className="stat-sub" style={{fontSize:10}}>
+          <div className="stat-label" style={{fontSize:12}}>Días no trabajados (debían trabajarse)</div>
+          <div className="stat-value" style={{color:'#A4471B',fontSize:18}}>{fmtNum(totalNoTrabajados)}</div>
+          <div className="stat-sub" style={{fontSize:12}}>
             {habilesFaltantes} hábil{habilesFaltantes===1?'':'es'}
             {habilesMedioDia>0 && ` + ${habilesMedioDia} medio día hábil${habilesMedioDia===1?'':'s'}`}
             {' '}+ {sabadosFaltantes} sábado{sabadosFaltantes===1?'':'s'} = {fmtNum(totalNoTrabajados)}
           </div>
         </div>
         <div className="stat-card" style={{padding:'10px 12px'}}>
-          <div className="stat-label" style={{fontSize:10}}>Domingos/feriados trabajados</div>
-          <div className="stat-value" style={{color:'#993C1D',fontSize:18}}>{fmtNum(domFerTrabajado*2)}</div>
-          <div className="stat-sub" style={{fontSize:10}}>{fmtNum(domFerTrabajado)} día{domFerTrabajado===1?'':'s'} trabajado{domFerTrabajado===1?'':'s'} (vale doble) = {fmtNum(domFerTrabajado*2)}</div>
+          <div className="stat-label" style={{fontSize:12}}>Domingos/feriados trabajados</div>
+          <div className="stat-value" style={{color:'#A4471B',fontSize:18}}>{fmtNum(domFerTrabajado*2)}</div>
+          <div className="stat-sub" style={{fontSize:12}}>{fmtNum(domFerTrabajado)} día{domFerTrabajado===1?'':'s'} trabajado{domFerTrabajado===1?'':'s'} (vale doble) = {fmtNum(domFerTrabajado*2)}</div>
         </div>
         <div className="stat-card" style={{padding:'10px 12px'}}>
-          <div className="stat-label" style={{fontSize:10}}>Días aún no registrados</div>
+          <div className="stat-label" style={{fontSize:12}}>Días aún no registrados</div>
           <div className="stat-value" style={{color:'#6B3E22',fontSize:18}}>{noRegistrados}</div>
-          <div className="stat-sub" style={{fontSize:10}}>hábiles/sábados sin cargar, antes de hoy</div>
+          <div className="stat-sub" style={{fontSize:12}}>hábiles/sábados sin cargar, antes de hoy</div>
         </div>
       </div>
     </div>
@@ -240,10 +240,10 @@ function FormTarea({ tarea, onSave, onCancel, categorias = ['Campo','Taller','In
     setSaving(false); onSave()
   }
 
-  const si = {padding:'7px 10px',border:'1px solid #D8C9A8',borderRadius:7,fontSize:13,fontFamily:'inherit',width:'100%',background:'#FDFAF4'}
+  const si = {padding:'7px 10px',border:'1px solid #DAD5C3',borderRadius:7,fontSize:14,fontFamily:'inherit',width:'100%',background:'#FFFFFF'}
 
   return (
-    <div className="card mb-3" style={{background:'#F9F6EE',borderColor:'var(--paja)'}}>
+    <div className="card mb-3" style={{background:'#F9F7F0',borderColor:'var(--paja)'}}>
       <h3 style={{marginBottom:14}}>{isEdit ? 'Editar tarea' : 'Nueva tarea'}</h3>
       <form onSubmit={save} style={{display:'flex',flexDirection:'column',gap:12}}>
         <div className="field"><label className="label">Título</label>
@@ -257,7 +257,7 @@ function FormTarea({ tarea, onSave, onCancel, categorias = ['Campo','Taller','In
             <div style={{display:'flex',gap:6}}>
               {PRIORIDADES.map(p=>(
                 <button key={p} type="button" onClick={()=>f('prioridad',p)}
-                  style={{flex:1,padding:'7px 4px',borderRadius:6,fontSize:12,cursor:'pointer',border:`1px solid ${PRIO_BD[p]}`,fontFamily:'inherit',
+                  style={{flex:1,padding:'7px 4px',borderRadius:6,fontSize:13,cursor:'pointer',border:`1px solid ${PRIO_BD[p]}`,fontFamily:'inherit',
                     background:form.prioridad===p?PRIO_BG[p]:'transparent',color:form.prioridad===p?PRIO_COLOR[p]:'var(--arcilla)',fontWeight:form.prioridad===p?600:400}}>
                   {p.charAt(0).toUpperCase()+p.slice(1)}
                 </button>
@@ -338,7 +338,7 @@ function FormRegistro({ tareas, registros, quienRegistra, onSave, onCancel }) {
     onSave()
   }
 
-  const si = {padding:'7px 10px',border:'1px solid #D8C9A8',borderRadius:7,fontSize:13,fontFamily:'inherit',width:'100%',background:'#FDFAF4'}
+  const si = {padding:'7px 10px',border:'1px solid #DAD5C3',borderRadius:7,fontSize:14,fontFamily:'inherit',width:'100%',background:'#FFFFFF'}
 
   return (
     <div className="card mb-3" style={{background:'#F5F9F0',borderColor:'var(--brote)'}}>
@@ -348,13 +348,13 @@ function FormRegistro({ tareas, registros, quienRegistra, onSave, onCancel }) {
           <label className="label">Tipo de registro</label>
           <div style={{display:'flex',gap:6}}>
             <button type="button" onClick={()=>setModo('trabajado')}
-              style={{flex:1,padding:'8px 6px',borderRadius:7,fontSize:13,cursor:'pointer',border:'1px solid',fontFamily:'inherit',
+              style={{flex:1,padding:'8px 6px',borderRadius:7,fontSize:14,cursor:'pointer',border:'1px solid',fontFamily:'inherit',
                 background:modo==='trabajado'?VERDE.bg:'transparent',color:modo==='trabajado'?VERDE.text:'var(--arcilla)',
                 borderColor:modo==='trabajado'?VERDE.border:'var(--border)',fontWeight:modo==='trabajado'?600:400}}>
               ✓ Trabajado
             </button>
             <button type="button" onClick={()=>setModo('no_trabajado')}
-              style={{flex:1,padding:'8px 6px',borderRadius:7,fontSize:13,cursor:'pointer',border:'1px solid',fontFamily:'inherit',
+              style={{flex:1,padding:'8px 6px',borderRadius:7,fontSize:14,cursor:'pointer',border:'1px solid',fontFamily:'inherit',
                 background:modo==='no_trabajado'?AUSENTE.bg:'transparent',color:modo==='no_trabajado'?AUSENTE.text:'var(--arcilla)',
                 borderColor:modo==='no_trabajado'?AUSENTE.border:'var(--border)',fontWeight:modo==='no_trabajado'?600:400}}>
               ✕ No trabajado
@@ -368,7 +368,7 @@ function FormRegistro({ tareas, registros, quienRegistra, onSave, onCancel }) {
         </div>
 
         {fechas.length > 0 && (hayRojo || haySabado || hayHabilMedioDia) && (
-          <div style={{fontSize:10,color:'#6B3E22',background:'#F5EDD8',border:'1px solid #C8A96E',borderRadius:6,padding:'6px 10px'}}>
+          <div style={{fontSize:12,color:'#6B3E22',background:'#FBEFC6',border:'1px solid #E3B23C',borderRadius:6,padding:'6px 10px'}}>
             {hayRojo && modo==='trabajado' && <div>⚠ Hay domingos/feriados en la selección — cuentan doble.</div>}
             {haySabado && modo==='trabajado' && <div>Sábado — se espera solo medio día; día completo paga 1 día entero.</div>}
             {hayHabilMedioDia && <div>⚠ Medio día un día hábil (lunes a viernes) cuenta como medio día no trabajado.</div>}
@@ -382,9 +382,9 @@ function FormRegistro({ tareas, registros, quienRegistra, onSave, onCancel }) {
                 <div style={{display:'flex',gap:6}}>
                   {[[0.5,'½ día'],[1,'1 día completo']].map(([val,lbl])=>(
                     <button key={val} type="button" onClick={()=>f('cantidad',val)}
-                      style={{flex:1,padding:'8px 6px',borderRadius:7,fontSize:13,cursor:'pointer',border:'1px solid',fontFamily:'inherit',
+                      style={{flex:1,padding:'8px 6px',borderRadius:7,fontSize:14,cursor:'pointer',border:'1px solid',fontFamily:'inherit',
                         background:form.cantidad===val?'var(--pasto)':'transparent',
-                        color:form.cantidad===val?'#F5F0E4':'var(--arcilla)',
+                        color:form.cantidad===val?'#F6F4EC':'var(--arcilla)',
                         borderColor:form.cantidad===val?'var(--pasto)':'var(--border)',
                         fontWeight:form.cantidad===val?600:400}}>
                       {lbl}
@@ -419,9 +419,9 @@ function FormRegistro({ tareas, registros, quienRegistra, onSave, onCancel }) {
           </select>
         </div>
 
-        {error && <div style={{fontSize:11,color:'#993C1D'}}>⚠ {error}</div>}
+        {error && <div style={{fontSize:13,color:'#A4471B'}}>⚠ {error}</div>}
         {quienRegistra && (
-          <div style={{fontSize:11,color:'var(--text-muted)'}}>Registrado como: <strong>{quienRegistra}</strong></div>
+          <div style={{fontSize:13,color:'var(--text-muted)'}}>Registrado como: <strong>{quienRegistra}</strong></div>
         )}
         <div style={{display:'flex',gap:8}}>
           <button className="btn btn-primary" type="submit" disabled={saving}>
@@ -508,7 +508,7 @@ export default function Trabajos() {
       <div className="flex-between mb-2">
         <div>
           <h2>Trabajos</h2>
-          <p style={{fontSize:12,color:'var(--arcilla)',marginTop:2}}>
+          <p style={{fontSize:13,color:'var(--arcilla)',marginTop:2}}>
             {tareas.filter(t=>t.estado!=='hecho').length} tareas pendientes · {totalDias} días registrados
           </p>
         </div>
@@ -527,14 +527,14 @@ export default function Trabajos() {
       </div>
 
       {/* Tabs */}
-      <div style={{display:'flex',gap:4,marginBottom:16,borderBottom:'1px solid #D8C9A8'}}>
+      <div style={{display:'flex',gap:4,marginBottom:16,borderBottom:'1px solid #DAD5C3'}}>
         {[['organizacion','Organización'],['registros','Días trabajados']].map(([id,lbl])=>(
           <button key={id} onClick={()=>setTab(id)}
-            style={{padding:'8px 16px',fontSize:12,cursor:'pointer',borderRadius:'8px 8px 0 0',border:'1px solid transparent',borderBottom:'none',
+            style={{padding:'8px 16px',fontSize:13,cursor:'pointer',borderRadius:'8px 8px 0 0',border:'1px solid transparent',borderBottom:'none',
               fontFamily:'inherit',marginBottom:-1,transition:'all .15s',
-              background:tab===id?'#FDFAF4':'transparent',
-              borderColor:tab===id?'#D8C9A8':'transparent',
-              color:tab===id?'#3B2E1E':'#A08060',fontWeight:tab===id?500:400}}>
+              background:tab===id?'#FFFFFF':'transparent',
+              borderColor:tab===id?'#DAD5C3':'transparent',
+              color:tab===id?'#26251C':'#5E5A48',fontWeight:tab===id?500:400}}>
             {lbl}
           </button>
         ))}
@@ -576,37 +576,37 @@ export default function Trabajos() {
                 {/* Header columna */}
                 <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:10,padding:'6px 10px',background:ESTADO_BG[estado],borderRadius:8,border:`1px solid ${PRIO_BD.media}`}}>
                   <span style={{fontSize:14,color:ESTADO_COLOR[estado]}}>{ESTADO_ICON[estado]}</span>
-                  <span style={{fontSize:12,fontWeight:600,color:ESTADO_COLOR[estado]}}>{ESTADO_LABEL[estado]}</span>
-                  <span style={{marginLeft:'auto',fontSize:11,color:'var(--text-muted)',background:'white',borderRadius:10,padding:'1px 7px'}}>{cols.length}</span>
+                  <span style={{fontSize:13,fontWeight:600,color:ESTADO_COLOR[estado]}}>{ESTADO_LABEL[estado]}</span>
+                  <span style={{marginLeft:'auto',fontSize:13,color:'var(--text-muted)',background:'white',borderRadius:10,padding:'1px 7px'}}>{cols.length}</span>
                 </div>
 
                 {/* Tarjetas */}
                 <div style={{display:'flex',flexDirection:'column',gap:8,minHeight:80}}>
                   {loading ? (
-                    <div style={{fontSize:12,color:'var(--arcilla)',textAlign:'center',padding:16}}>Cargando...</div>
+                    <div style={{fontSize:13,color:'var(--arcilla)',textAlign:'center',padding:16}}>Cargando...</div>
                   ) : cols.length === 0 ? (
-                    <div style={{fontSize:11,color:'var(--text-muted)',textAlign:'center',padding:16,borderRadius:8,border:'1px dashed #D8C9A8'}}>
+                    <div style={{fontSize:13,color:'var(--text-muted)',textAlign:'center',padding:16,borderRadius:8,border:'1px dashed #DAD5C3'}}>
                       Sin tareas
                     </div>
                   ) : cols.map(t=>(
-                    <div key={t.id} style={{background:'#FDFAF4',border:`1px solid ${PRIO_BD[t.prioridad]}`,borderRadius:10,padding:'12px 14px',borderLeft:`3px solid ${PRIO_COLOR[t.prioridad]}`}}>
+                    <div key={t.id} style={{background:'#FFFFFF',border:`1px solid ${PRIO_BD[t.prioridad]}`,borderRadius:10,padding:'12px 14px',borderLeft:`3px solid ${PRIO_COLOR[t.prioridad]}`}}>
                       {/* Badges */}
                       <div style={{display:'flex',gap:5,marginBottom:8,flexWrap:'wrap'}}>
-                        <span style={{fontSize:9,fontWeight:600,background:PRIO_BG[t.prioridad],color:PRIO_COLOR[t.prioridad],borderRadius:20,padding:'2px 7px',textTransform:'uppercase'}}>
+                        <span style={{fontSize:12,fontWeight:600,background:PRIO_BG[t.prioridad],color:PRIO_COLOR[t.prioridad],borderRadius:20,padding:'2px 7px',textTransform: 'none'}}>
                           {t.prioridad}
                         </span>
                         {t.categoria && (
-                          <span style={{fontSize:9,background:'#EFECE4',color:'#7A6040',borderRadius:20,padding:'2px 7px'}}>{t.categoria}</span>
+                          <span style={{fontSize:12,background:'#EFECE4',color:'#5E5A48',borderRadius:20,padding:'2px 7px'}}>{t.categoria}</span>
                         )}
                         {t.campanha && (
-                          <span style={{fontSize:9,background:'#E4F0F4',color:'#2C5A6A',borderRadius:20,padding:'2px 7px'}}>{t.campanha}</span>
+                          <span style={{fontSize:12,background:'#E4F0F4',color:'#24586F',borderRadius:20,padding:'2px 7px'}}>{t.campanha}</span>
                         )}
                       </div>
                       {/* Título */}
-                      <div style={{fontSize:13,fontWeight:500,color:'var(--tierra)',marginBottom:4,lineHeight:1.3}}>{t.titulo}</div>
+                      <div style={{fontSize:14,fontWeight:500,color:'var(--tierra)',marginBottom:4,lineHeight:1.3}}>{t.titulo}</div>
                       {/* Descripción */}
                       {t.descripcion && (
-                        <div style={{fontSize:11,color:'var(--text-muted)',marginBottom:8,lineHeight:1.4}}>{t.descripcion}</div>
+                        <div style={{fontSize:13,color:'var(--text-muted)',marginBottom:8,lineHeight:1.4}}>{t.descripcion}</div>
                       )}
                       {/* Acciones */}
                       {canEdit && (
@@ -614,28 +614,28 @@ export default function Trabajos() {
                           {/* Mover de estado */}
                           {estado !== 'en_progreso' && estado !== 'hecho' && (
                             <button onClick={()=>setEstado(t.id,'en_progreso')}
-                              style={{fontSize:10,padding:'3px 8px',borderRadius:5,cursor:'pointer',border:'1px solid #7A9EAD',background:'#E4F0F4',color:'#2C5A6A',fontFamily:'inherit'}}>
+                              style={{fontSize:12,padding:'3px 8px',borderRadius:5,cursor:'pointer',border:'1px solid #3F86A5',background:'#E4F0F4',color:'#24586F',fontFamily:'inherit'}}>
                               → En progreso
                             </button>
                           )}
                           {estado !== 'hecho' && (
                             <button onClick={()=>setEstado(t.id,'hecho')}
-                              style={{fontSize:10,padding:'3px 8px',borderRadius:5,cursor:'pointer',border:'1px solid #9DC87A',background:'#EBF4E8',color:'#2E4F26',fontFamily:'inherit'}}>
+                              style={{fontSize:12,padding:'3px 8px',borderRadius:5,cursor:'pointer',border:'1px solid #9DC87A',background:'#EBF4E8',color:'#1F3A1B',fontFamily:'inherit'}}>
                               ✓ Hecho
                             </button>
                           )}
                           {estado === 'hecho' && (
                             <button onClick={()=>setEstado(t.id,'pendiente')}
-                              style={{fontSize:10,padding:'3px 8px',borderRadius:5,cursor:'pointer',border:'1px solid #D8C9A8',background:'#EFECE4',color:'#7A6040',fontFamily:'inherit'}}>
+                              style={{fontSize:12,padding:'3px 8px',borderRadius:5,cursor:'pointer',border:'1px solid #DAD5C3',background:'#EFECE4',color:'#5E5A48',fontFamily:'inherit'}}>
                               ↺ Reabrir
                             </button>
                           )}
                           <button onClick={()=>{ setEditTarea(t); setShowFormTarea(false) }}
-                            style={{fontSize:10,padding:'3px 8px',borderRadius:5,cursor:'pointer',border:'1px solid var(--border)',background:'transparent',color:'var(--arcilla)',fontFamily:'inherit',marginLeft:'auto'}}>
+                            style={{fontSize:12,padding:'3px 8px',borderRadius:5,cursor:'pointer',border:'1px solid var(--border)',background:'transparent',color:'var(--arcilla)',fontFamily:'inherit',marginLeft:'auto'}}>
                             Editar
                           </button>
                           <button onClick={()=>deleteTarea(t.id)}
-                            style={{fontSize:10,padding:'3px 8px',borderRadius:5,cursor:'pointer',border:'1px solid #F0997B',background:'#FAECE7',color:'#993C1D',fontFamily:'inherit'}}>
+                            style={{fontSize:12,padding:'3px 8px',borderRadius:5,cursor:'pointer',border:'1px solid #F0997B',background:'#FAECE7',color:'#A4471B',fontFamily:'inherit'}}>
                             🗑
                           </button>
                         </div>
@@ -666,9 +666,9 @@ export default function Trabajos() {
           {/* Stats */}
           <div style={{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:10,marginBottom:16}}>
             {[
-              ['Total días',`${registros.reduce((a,r)=>a+(r.cantidad||0),0)} días`,`${registros.length} jornadas`,'#4A7C3F'],
-              ['Este mes',`${registros.filter(r=>r.fecha?.startsWith(new Date().toISOString().slice(0,7))).reduce((a,r)=>a+(r.cantidad||0),0)} días`,new Date().toLocaleDateString('es-AR',{month:'long',year:'numeric'}),'#7A9EAD'],
-              ['Filtrado',`${totalDias} días`,`${registrosFiltrados.length} jornadas`,'#A0714F'],
+              ['Total días',`${registros.reduce((a,r)=>a+(r.cantidad||0),0)} días`,`${registros.length} jornadas`,'#2F6B2A'],
+              ['Este mes',`${registros.filter(r=>r.fecha?.startsWith(new Date().toISOString().slice(0,7))).reduce((a,r)=>a+(r.cantidad||0),0)} días`,new Date().toLocaleDateString('es-AR',{month:'long',year:'numeric'}),'#3F86A5'],
+              ['Filtrado',`${totalDias} días`,`${registrosFiltrados.length} jornadas`,'#5E5A48'],
             ].map(([l,v,s,col])=>(
               <div key={l} className="stat-card">
                 <div className="stat-label">{l}</div>
@@ -682,21 +682,21 @@ export default function Trabajos() {
           {/* Filtros */}
           <div style={{display:'flex',gap:10,marginBottom:14,flexWrap:'wrap',alignItems:'flex-end'}}>
             <div style={{display:'flex',flexDirection:'column',gap:3}}>
-              <div style={{fontSize:10,fontWeight:600,color:'#A08060',textTransform:'uppercase',letterSpacing:'0.05em'}}>Campaña</div>
+              <div style={{fontSize:12,fontWeight:600,color:'#5E5A48',textTransform: 'none',letterSpacing: 0}}>Campaña</div>
               <div style={{display:'flex',gap:4}}>
                 {['todas',...CAMPANHAS].map(c=>(
                   <button key={c} onClick={()=>setFCampanha(c)}
-                    style={{padding:'5px 10px',borderRadius:6,fontSize:11,cursor:'pointer',border:'1px solid',fontFamily:'inherit',
-                      background:fCampanha===c?'#4A7C3F':'transparent',color:fCampanha===c?'#F5F0E4':'var(--arcilla)',borderColor:fCampanha===c?'#4A7C3F':'#D8C9A8'}}>
+                    style={{padding:'5px 10px',borderRadius:6,fontSize:13,cursor:'pointer',border:'1px solid',fontFamily:'inherit',
+                      background:fCampanha===c?'#2F6B2A':'transparent',color:fCampanha===c?'#F6F4EC':'var(--arcilla)',borderColor:fCampanha===c?'#2F6B2A':'#DAD5C3'}}>
                     {c==='todas'?'Todas':c}
                   </button>
                 ))}
               </div>
             </div>
             <div style={{display:'flex',flexDirection:'column',gap:3}}>
-              <div style={{fontSize:10,fontWeight:600,color:'#A08060',textTransform:'uppercase',letterSpacing:'0.05em'}}>Mes</div>
+              <div style={{fontSize:12,fontWeight:600,color:'#5E5A48',textTransform: 'none',letterSpacing: 0}}>Mes</div>
               <select value={fMes} onChange={e=>setFMes(e.target.value)}
-                style={{padding:'6px 10px',border:'1px solid #D8C9A8',borderRadius:6,fontSize:12,background:'#F5F0E4',fontFamily:'inherit'}}>
+                style={{padding:'6px 10px',border:'1px solid #DAD5C3',borderRadius:6,fontSize:13,background:'#F6F4EC',fontFamily:'inherit'}}>
                 <option value="todos">Todos los meses</option>
                 {mesesDisp.map(m=><option key={m} value={m}>{new Date(m+'-01T12:00:00').toLocaleDateString('es-AR',{month:'long',year:'numeric'})}</option>)}
               </select>
@@ -706,15 +706,15 @@ export default function Trabajos() {
           {/* Lista de registros */}
           <div className="card" style={{padding:0,overflowX:'auto'}}>
             {registrosFiltrados.length === 0 ? (
-              <div style={{padding:32,textAlign:'center',fontSize:13,color:'var(--arcilla)'}}>Sin registros con estos filtros</div>
+              <div style={{padding:32,textAlign:'center',fontSize:14,color:'var(--arcilla)'}}>Sin registros con estos filtros</div>
             ) : (
-              <table style={{width:'100%',borderCollapse:'collapse',fontSize:12}}>
+              <table style={{width:'100%',borderCollapse:'collapse',fontSize:13}}>
                 <thead>
-                  <tr style={{background:'#EDE0C8'}}>
-                    <th style={{padding:'8px 12px',textAlign:'left',fontSize:10,fontWeight:600,color:'#A08060',textTransform:'uppercase'}}>Fecha</th>
-                    <th style={{padding:'8px 12px',textAlign:'center',fontSize:10,fontWeight:600,color:'#A08060',textTransform:'uppercase'}}>Cantidad</th>
-                    <th style={{padding:'8px 12px',textAlign:'left',fontSize:10,fontWeight:600,color:'#A08060',textTransform:'uppercase'}}>Descripción / Tarea</th>
-                    <th style={{padding:'8px 12px',textAlign:'left',fontSize:10,fontWeight:600,color:'#A08060',textTransform:'uppercase'}}>Campaña</th>
+                  <tr style={{background:'#E9E4D4'}}>
+                    <th style={{padding:'8px 12px',textAlign:'left',fontSize:12,fontWeight:600,color:'#5E5A48',textTransform: 'none'}}>Fecha</th>
+                    <th style={{padding:'8px 12px',textAlign:'center',fontSize:12,fontWeight:600,color:'#5E5A48',textTransform: 'none'}}>Cantidad</th>
+                    <th style={{padding:'8px 12px',textAlign:'left',fontSize:12,fontWeight:600,color:'#5E5A48',textTransform: 'none'}}>Descripción / Tarea</th>
+                    <th style={{padding:'8px 12px',textAlign:'left',fontSize:12,fontWeight:600,color:'#5E5A48',textTransform: 'none'}}>Campaña</th>
                     {canEdit && <th></th>}
                   </tr>
                 </thead>
@@ -724,40 +724,40 @@ export default function Trabajos() {
                     const tipo = tipoDia(r.fecha)
                     const ausente = esNoTrabajado(r)
                     return (
-                      <tr key={r.id} style={{borderBottom:'1px solid #EDE0C8'}}>
+                      <tr key={r.id} style={{borderBottom:'1px solid #E9E4D4'}}>
                         <td style={{padding:'10px 12px',whiteSpace:'nowrap',color:'var(--text-muted)'}}>
                           {fmtFecha(r.fecha)}
-                          {tipo==='rojo' && !ausente && <span title="Domingo/feriado trabajado" style={{marginLeft:5,color:'#993C1D'}}>⚠</span>}
+                          {tipo==='rojo' && !ausente && <span title="Domingo/feriado trabajado" style={{marginLeft:5,color:'#A4471B'}}>⚠</span>}
                         </td>
                         <td style={{padding:'10px 12px',textAlign:'center'}}>
                           {ausente ? (
-                            <span style={{background:AUSENTE.bg,color:AUSENTE.text,borderRadius:20,padding:'3px 10px',fontSize:11,fontWeight:600,whiteSpace:'nowrap'}}>
+                            <span style={{background:AUSENTE.bg,color:AUSENTE.text,borderRadius:20,padding:'3px 10px',fontSize:13,fontWeight:600,whiteSpace:'nowrap'}}>
                               No trabajado
                             </span>
                           ) : (
-                            <span style={{background:r.cantidad===1?'#EBF4E8':'#F5EDD8',color:r.cantidad===1?'#2E4F26':'#6B3E22',borderRadius:20,padding:'3px 10px',fontSize:11,fontWeight:600,whiteSpace:'nowrap'}}>
+                            <span style={{background:r.cantidad===1?'#EBF4E8':'#FBEFC6',color:r.cantidad===1?'#1F3A1B':'#6B3E22',borderRadius:20,padding:'3px 10px',fontSize:13,fontWeight:600,whiteSpace:'nowrap'}}>
                               {fmtCantidad(r.cantidad)}
                             </span>
                           )}
                         </td>
                         <td style={{padding:'10px 12px',maxWidth:200}}>
                           {ausente ? (
-                            <div style={{fontSize:11,color:AUSENTE.text,lineHeight:1.3}}>{r.observaciones || '—'}</div>
+                            <div style={{fontSize:13,color:AUSENTE.text,lineHeight:1.3}}>{r.observaciones || '—'}</div>
                           ) : (
                             <>
-                              {tarea && <div style={{fontSize:11,fontWeight:600,color:'var(--tierra)',marginBottom:2}}>{tarea.titulo}</div>}
-                              {r.descripcion && <div style={{fontSize:11,color:'var(--text-muted)',lineHeight:1.3}}>{r.descripcion}</div>}
+                              {tarea && <div style={{fontSize:13,fontWeight:600,color:'var(--tierra)',marginBottom:2}}>{tarea.titulo}</div>}
+                              {r.descripcion && <div style={{fontSize:13,color:'var(--text-muted)',lineHeight:1.3}}>{r.descripcion}</div>}
                               {!tarea && !r.descripcion && <span style={{color:'var(--text-muted)'}}>—</span>}
                             </>
                           )}
                         </td>
                         <td style={{padding:'10px 12px'}}>
-                          <span style={{fontSize:10,background:'#EFECE4',color:'#7A6040',borderRadius:20,padding:'2px 7px'}}>{r.campanha||'—'}</span>
+                          <span style={{fontSize:12,background:'#EFECE4',color:'#5E5A48',borderRadius:20,padding:'2px 7px'}}>{r.campanha||'—'}</span>
                         </td>
                         {canEdit && (
                           <td style={{padding:'10px 12px'}}>
                             <button onClick={()=>deleteRegistro(r.id)}
-                              style={{background:'#FAECE7',border:'1px solid #F0997B',borderRadius:5,padding:'3px 8px',fontSize:11,cursor:'pointer',color:'#993C1D'}}>
+                              style={{background:'#FAECE7',border:'1px solid #F0997B',borderRadius:5,padding:'3px 8px',fontSize:13,cursor:'pointer',color:'#A4471B'}}>
                               🗑
                             </button>
                           </td>
@@ -767,9 +767,9 @@ export default function Trabajos() {
                   })}
                 </tbody>
                 <tfoot>
-                  <tr style={{background:'#F5F0E4',fontWeight:600}}>
-                    <td style={{padding:'10px 12px',fontSize:11,color:'var(--text-muted)'}}>{registrosFiltrados.length} jornadas</td>
-                    <td style={{padding:'10px 12px',textAlign:'center',color:'#2E4F26'}}>{totalDias} días</td>
+                  <tr style={{background:'#F6F4EC',fontWeight:600}}>
+                    <td style={{padding:'10px 12px',fontSize:13,color:'var(--text-muted)'}}>{registrosFiltrados.length} jornadas</td>
+                    <td style={{padding:'10px 12px',textAlign:'center',color:'#1F3A1B'}}>{totalDias} días</td>
                     <td colSpan={3}></td>
                   </tr>
                 </tfoot>

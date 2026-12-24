@@ -8,7 +8,7 @@ cargarMaestro('tipo_maquina', TIPOS_MAQ)
 const TIPOS_MANT = ['Aceite y filtros','Filtros','Frenos','Neumáticos','Revisión general','Reparación','Calibración','Otro']
 cargarMaestro('tipo_mantenimiento', TIPOS_MANT)
 const TIPO_ICON = { 'Tractor':'🚜','Pulverizadora':'💧','Cosechadora':'🌾','Sembradora':'🌱','Mixer':'⚙️','Acoplado':'🚛','Camioneta':'🚗','Otro':'🔧' }
-const MANT_COLOR = { 'Aceite y filtros':'#C8A96E','Filtros':'#A08060','Frenos':'#993C1D','Neumáticos':'#4A7C3F','Revisión general':'#2C5A6A','Reparación':'#7A4030','Calibración':'#6B3E22','Otro':'#888' }
+const MANT_COLOR = { 'Aceite y filtros':'#E3B23C','Filtros':'#5E5A48','Frenos':'#A4471B','Neumáticos':'#2F6B2A','Revisión general':'#24586F','Reparación':'#7A4030','Calibración':'#6B3E22','Otro':'#888' }
 // Tipos que usan km en lugar de horas
 const USA_KM = ['Camioneta','Auto','Vehículo']
 const getMedidor = (tipo) => USA_KM.includes(tipo) ? 'km' : 'hs'
@@ -45,7 +45,7 @@ function FormMaquina({ maq, onSave, onCancel }) {
     setSaving(false); onSave()
   }
 
-  const si = {padding:'7px 10px',border:'1px solid #D8C9A8',borderRadius:7,fontSize:13,fontFamily:'inherit',width:'100%',background:'#FDFAF4'}
+  const si = {padding:'7px 10px',border:'1px solid #DAD5C3',borderRadius:7,fontSize:14,fontFamily:'inherit',width:'100%',background:'#FFFFFF'}
 
   return (
     <div className="card mb-3" style={{background:'#F5F9F0',borderColor:'#9DC87A'}}>
@@ -59,9 +59,9 @@ function FormMaquina({ maq, onSave, onCancel }) {
             <div style={{display:'flex',gap:5,flexWrap:'wrap'}}>
               {TIPOS_MAQ.map(t=>(
                 <button key={t} type="button" onClick={()=>f('tipo',t)}
-                  style={{padding:'5px 8px',borderRadius:6,fontSize:11,cursor:'pointer',border:'1px solid',fontFamily:'inherit',
+                  style={{padding:'5px 8px',borderRadius:6,fontSize:13,cursor:'pointer',border:'1px solid',fontFamily:'inherit',
                     background:form.tipo===t?'var(--tierra)':'transparent',
-                    color:form.tipo===t?'#F5F0E4':'var(--arcilla)',
+                    color:form.tipo===t?'#F6F4EC':'var(--arcilla)',
                     borderColor:form.tipo===t?'var(--tierra)':'var(--border)'}}>
                   {TIPO_ICON[t]} {t}
                 </button>
@@ -83,10 +83,10 @@ function FormMaquina({ maq, onSave, onCancel }) {
             <div style={{display:'flex',gap:5}}>
               {[['hs','Horas'],['km','Kilómetros']].map(([val,lbl])=>(
                 <button key={val} type="button" onClick={()=>f('tipo_medidor',val)}
-                  style={{flex:1,padding:'7px',borderRadius:6,fontSize:12,cursor:'pointer',border:'1px solid',fontFamily:'inherit',
-                    background:form.tipo_medidor===val?'#2C5A6A':'transparent',
-                    color:form.tipo_medidor===val?'#F5F0E4':'var(--arcilla)',
-                    borderColor:form.tipo_medidor===val?'#2C5A6A':'var(--border)'}}>
+                  style={{flex:1,padding:'7px',borderRadius:6,fontSize:13,cursor:'pointer',border:'1px solid',fontFamily:'inherit',
+                    background:form.tipo_medidor===val?'#24586F':'transparent',
+                    color:form.tipo_medidor===val?'#F6F4EC':'var(--arcilla)',
+                    borderColor:form.tipo_medidor===val?'#24586F':'var(--border)'}}>
                   {lbl}
                 </button>
               ))}
@@ -146,11 +146,11 @@ function FormMantenimiento({ maquinaId, horasActuales, medidor, quienRegistra, o
     setSaving(false); onSave()
   }
 
-  const si = {padding:'7px 10px',border:'1px solid #D8C9A8',borderRadius:7,fontSize:13,fontFamily:'inherit',width:'100%',background:'#FDFAF4'}
+  const si = {padding:'7px 10px',border:'1px solid #DAD5C3',borderRadius:7,fontSize:14,fontFamily:'inherit',width:'100%',background:'#FFFFFF'}
 
   return (
-    <div style={{padding:'12px 14px',background:'#F0F6FA',border:'1px solid #7A9EAD',borderRadius:10,marginBottom:12}}>
-      <h4 style={{marginBottom:12,color:'#2C5A6A',fontSize:13}}>Registrar mantenimiento</h4>
+    <div style={{padding:'12px 14px',background:'#F0F6FA',border:'1px solid #3F86A5',borderRadius:10,marginBottom:12}}>
+      <h4 style={{marginBottom:12,color:'#24586F',fontSize:14}}>Registrar mantenimiento</h4>
       <form onSubmit={save} style={{display:'flex',flexDirection:'column',gap:10}}>
         <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:8}}>
           <div className="field"><label className="label">Fecha</label>
@@ -164,7 +164,7 @@ function FormMantenimiento({ maquinaId, horasActuales, medidor, quienRegistra, o
           <div style={{display:'flex',gap:5,flexWrap:'wrap'}}>
             {TIPOS_MANT.map(t=>(
               <button key={t} type="button" onClick={()=>f('tipo',t)}
-                style={{padding:'4px 8px',borderRadius:6,fontSize:11,cursor:'pointer',border:'1px solid',fontFamily:'inherit',
+                style={{padding:'4px 8px',borderRadius:6,fontSize:13,cursor:'pointer',border:'1px solid',fontFamily:'inherit',
                   background:form.tipo===t?(MANT_COLOR[t]||'#888'):'transparent',
                   color:form.tipo===t?'#fff':'var(--arcilla)',
                   borderColor:form.tipo===t?(MANT_COLOR[t]||'#888'):'var(--border)'}}>
@@ -218,29 +218,29 @@ function FichaMaquina({ maq, mantenimientos, canEdit, quien, onEdit, onDelete, o
   const alertas = Object.values(proximos).filter(p => p.hsRestantes < 50).sort((a,b)=>a.hsRestantes-b.hsRestantes)
 
   return (
-    <div style={{background:'#FDFAF4',border:'1px solid #D8C9A8',borderRadius:12,marginBottom:12,overflow:'hidden'}}>
+    <div style={{background:'#FFFFFF',border:'1px solid #DAD5C3',borderRadius:12,marginBottom:12,overflow:'hidden'}}>
       {/* Header máquina */}
       <div style={{display:'flex',alignItems:'center',gap:14,padding:'14px 16px',cursor:'pointer'}} onClick={()=>setExpanded(v=>!v)}>
         <div style={{fontSize:28,flexShrink:0}}>{TIPO_ICON[maq.tipo]||'🔧'}</div>
         <div style={{flex:1}}>
           <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:3}}>
             <span style={{fontSize:15,fontWeight:700,color:'var(--tierra)'}}>{maq.nombre}</span>
-            <span style={{fontSize:10,background:'#EFECE4',color:'#7A6040',borderRadius:20,padding:'1px 7px'}}>{maq.tipo}</span>
-            {maq.marca && <span style={{fontSize:11,color:'var(--arcilla)'}}>{maq.marca} {maq.modelo}</span>}
-            {maq.anio && <span style={{fontSize:11,color:'var(--text-muted)'}}>({maq.anio})</span>}
+            <span style={{fontSize:12,background:'#EFECE4',color:'#5E5A48',borderRadius:20,padding:'1px 7px'}}>{maq.tipo}</span>
+            {maq.marca && <span style={{fontSize:13,color:'var(--arcilla)'}}>{maq.marca} {maq.modelo}</span>}
+            {maq.anio && <span style={{fontSize:13,color:'var(--text-muted)'}}>({maq.anio})</span>}
           </div>
           <div style={{display:'flex',gap:12,flexWrap:'wrap'}}>
-            <span style={{fontSize:12,color:'#2C5A6A',fontWeight:500}}>{fmtNum(maq.horas_actuales,1)} {unidad}</span>
-            {ultimo && <span style={{fontSize:11,color:'var(--text-muted)'}}>Último mant.: {fmtFecha(ultimo.fecha)} ({diasUltimo}d)</span>}
-            {mants.length > 0 && <span style={{fontSize:11,color:'var(--text-muted)'}}>{mants.length} registros · U$S {fmtNum(costoTotal,0)}</span>}
+            <span style={{fontSize:13,color:'#24586F',fontWeight:500}}>{fmtNum(maq.horas_actuales,1)} {unidad}</span>
+            {ultimo && <span style={{fontSize:13,color:'var(--text-muted)'}}>Último mant.: {fmtFecha(ultimo.fecha)} ({diasUltimo}d)</span>}
+            {mants.length > 0 && <span style={{fontSize:13,color:'var(--text-muted)'}}>{mants.length} registros · U$S {fmtNum(costoTotal,0)}</span>}
           </div>
         </div>
         {/* Alertas */}
         <div style={{display:'flex',flexDirection:'column',gap:4,flexShrink:0}}>
           {alertas.slice(0,2).map(a=>(
-            <div key={a.tipo} style={{fontSize:10,background:a.hsRestantes<0?'#FAECE7':'#FAF5EC',
-              border:`1px solid ${a.hsRestantes<0?'#F0997B':'#C8A96E'}`,borderRadius:6,padding:'2px 8px',
-              color:a.hsRestantes<0?'#993C1D':'#6B3E22',fontWeight:600}}>
+            <div key={a.tipo} style={{fontSize:12,background:a.hsRestantes<0?'#FAECE7':'#F9F7F0',
+              border:`1px solid ${a.hsRestantes<0?'#F0997B':'#E3B23C'}`,borderRadius:6,padding:'2px 8px',
+              color:a.hsRestantes<0?'#A4471B':'#6B3E22',fontWeight:600}}>
               {a.hsRestantes<0?'⚠':' ⏰'} {a.tipo}: {a.hsRestantes<0?'vencido':'en '+Math.round(a.hsRestantes)+' hs'}
             </div>
           ))}
@@ -248,11 +248,11 @@ function FichaMaquina({ maq, mantenimientos, canEdit, quien, onEdit, onDelete, o
         {canEdit && (
           <div style={{display:'flex',gap:5,flexShrink:0}} onClick={e=>e.stopPropagation()}>
             <button onClick={()=>onEdit(maq)}
-              style={{padding:'4px 9px',background:'transparent',border:'1px solid var(--border)',borderRadius:6,fontSize:11,cursor:'pointer',color:'var(--arcilla)',fontFamily:'inherit'}}>
+              style={{padding:'4px 9px',background:'transparent',border:'1px solid var(--border)',borderRadius:6,fontSize:13,cursor:'pointer',color:'var(--arcilla)',fontFamily:'inherit'}}>
               Editar
             </button>
             <button onClick={()=>onDelete(maq.id)}
-              style={{padding:'4px 8px',background:'#FAECE7',border:'1px solid #F0997B',borderRadius:6,fontSize:11,cursor:'pointer',color:'#993C1D'}}>
+              style={{padding:'4px 8px',background:'#FAECE7',border:'1px solid #F0997B',borderRadius:6,fontSize:13,cursor:'pointer',color:'#A4471B'}}>
               🗑
             </button>
           </div>
@@ -262,13 +262,13 @@ function FichaMaquina({ maq, mantenimientos, canEdit, quien, onEdit, onDelete, o
 
       {/* Detalle expandido */}
       {expanded && (
-        <div style={{borderTop:'1px solid #E8D5A3',padding:'14px 16px'}}>
+        <div style={{borderTop:'1px solid #EAE5D5',padding:'14px 16px'}}>
           {/* Info adicional */}
           {(maq.numero_serie||maq.patente||maq.notas) && (
             <div style={{display:'flex',gap:16,marginBottom:14,flexWrap:'wrap'}}>
-              {maq.numero_serie && <span style={{fontSize:11,color:'var(--text-muted)'}}>N° serie: {maq.numero_serie}</span>}
-              {maq.patente && <span style={{fontSize:11,color:'var(--text-muted)'}}>Patente: {maq.patente}</span>}
-              {maq.notas && <span style={{fontSize:11,color:'var(--arcilla)',fontStyle:'italic'}}>{maq.notas}</span>}
+              {maq.numero_serie && <span style={{fontSize:13,color:'var(--text-muted)'}}>N° serie: {maq.numero_serie}</span>}
+              {maq.patente && <span style={{fontSize:13,color:'var(--text-muted)'}}>Patente: {maq.patente}</span>}
+              {maq.notas && <span style={{fontSize:13,color:'var(--arcilla)',fontStyle:'italic'}}>{maq.notas}</span>}
             </div>
           )}
 
@@ -281,35 +281,35 @@ function FichaMaquina({ maq, mantenimientos, canEdit, quien, onEdit, onDelete, o
             />
           ) : canEdit && (
             <button onClick={()=>setShowForm(true)}
-              style={{display:'block',marginBottom:14,padding:'6px 14px',background:'#2C5A6A',color:'white',border:'none',borderRadius:7,fontSize:12,cursor:'pointer',fontFamily:'inherit'}}>
+              style={{display:'block',marginBottom:14,padding:'6px 14px',background:'#24586F',color:'white',border:'none',borderRadius:7,fontSize:13,cursor:'pointer',fontFamily:'inherit'}}>
               + Registrar mantenimiento
             </button>
           )}
 
           {/* Historial */}
           {mants.length === 0 ? (
-            <div style={{padding:16,textAlign:'center',fontSize:12,color:'var(--arcilla)'}}>Sin mantenimientos registrados</div>
+            <div style={{padding:16,textAlign:'center',fontSize:13,color:'var(--arcilla)'}}>Sin mantenimientos registrados</div>
           ) : (
             <div style={{display:'flex',flexDirection:'column',gap:6}}>
-              <div style={{fontSize:10,fontWeight:600,color:'#A08060',textTransform:'uppercase',letterSpacing:'0.05em',marginBottom:4}}>Historial de mantenimiento</div>
+              <div style={{fontSize:12,fontWeight:600,color:'#5E5A48',textTransform: 'none',letterSpacing: 0,marginBottom:4}}>Historial de mantenimiento</div>
               {mants.map(m=>(
                 <div key={m.id} style={{display:'flex',alignItems:'flex-start',gap:10,padding:'8px 12px',
-                  background:'white',border:'1px solid #E8D5A3',borderRadius:8,borderLeft:`3px solid ${MANT_COLOR[m.tipo]||'#888'}`}}>
+                  background:'white',border:'1px solid #EAE5D5',borderRadius:8,borderLeft:`3px solid ${MANT_COLOR[m.tipo]||'#888'}`}}>
                   <div style={{flexShrink:0,textAlign:'center',minWidth:40}}>
-                    <div style={{fontSize:11,fontWeight:600,color:'var(--tierra)'}}>{fmtFecha(m.fecha)}</div>
-                    <span style={{fontSize:10,color:'var(--text-muted)'}}>{m.horas_maquina&&<>{fmtNum(m.horas_maquina,0)} {unidad}</>}</span>
+                    <div style={{fontSize:13,fontWeight:600,color:'var(--tierra)'}}>{fmtFecha(m.fecha)}</div>
+                    <span style={{fontSize:12,color:'var(--text-muted)'}}>{m.horas_maquina&&<>{fmtNum(m.horas_maquina,0)} {unidad}</>}</span>
                   </div>
                   <div style={{flex:1}}>
                     <div style={{display:'flex',alignItems:'center',gap:7,marginBottom:2}}>
-                      <span style={{fontSize:11,fontWeight:600,color:MANT_COLOR[m.tipo]||'#888'}}>{m.tipo}</span>
-                      {m.proveedor && <span style={{fontSize:10,color:'var(--text-muted)'}}>· {m.proveedor}</span>}
-              {m.proximo_km_hs && <span style={{fontSize:10,background:'#E4F0F4',color:'#2C5A6A',borderRadius:20,padding:'1px 6px'}}>Próx. {fmtNum(m.horas_maquina+m.proximo_km_hs,0)} {unidad}</span>}
+                      <span style={{fontSize:13,fontWeight:600,color:MANT_COLOR[m.tipo]||'#888'}}>{m.tipo}</span>
+                      {m.proveedor && <span style={{fontSize:12,color:'var(--text-muted)'}}>· {m.proveedor}</span>}
+              {m.proximo_km_hs && <span style={{fontSize:12,background:'#E4F0F4',color:'#24586F',borderRadius:20,padding:'1px 6px'}}>Próx. {fmtNum(m.horas_maquina+m.proximo_km_hs,0)} {unidad}</span>}
                     </div>
-                    {m.descripcion && <div style={{fontSize:11,color:'var(--arcilla)'}}>{m.descripcion}</div>}
+                    {m.descripcion && <div style={{fontSize:13,color:'var(--arcilla)'}}>{m.descripcion}</div>}
                   </div>
                   {m.costo_usd && (
                     <div style={{flexShrink:0,textAlign:'right'}}>
-                      <div style={{fontSize:12,fontWeight:600,color:'#2E4F26'}}>U$S {fmtNum(m.costo_usd,0)}</div>
+                      <div style={{fontSize:13,fontWeight:600,color:'#1F3A1B'}}>U$S {fmtNum(m.costo_usd,0)}</div>
                     </div>
                   )}
                 </div>
@@ -370,9 +370,9 @@ export default function Maquinaria() {
       <div className="flex-between mb-2">
         <div>
           <h2>Maquinaria</h2>
-          <p style={{fontSize:12,color:'var(--arcilla)',marginTop:2}}>
+          <p style={{fontSize:13,color:'var(--arcilla)',marginTop:2}}>
             {maquinas.length} máquinas · {mantenimientos.length} mantenimientos registrados
-            {alertasTotal > 0 && <span style={{color:'#993C1D',fontWeight:600}}> · ⚠ {alertasTotal} servicio{alertasTotal>1?'s':''} próximo{alertasTotal>1?'s':''}</span>}
+            {alertasTotal > 0 && <span style={{color:'#A4471B',fontWeight:600}}> · ⚠ {alertasTotal} servicio{alertasTotal>1?'s':''} próximo{alertasTotal>1?'s':''}</span>}
           </p>
         </div>
         {canEdit && (
@@ -394,13 +394,13 @@ export default function Maquinaria() {
           <div className="stat-label">Costo mantenimiento</div>
           <div className="stat-value" style={{fontSize:16}}>U$S {fmtNum(costoTotal,0)}</div>
           <div className="stat-sub">{mantenimientos.length} servicios</div>
-          <div className="stat-bar"><div className="stat-fill" style={{width:'70%',background:'#C8A96E'}}/></div>
+          <div className="stat-bar"><div className="stat-fill" style={{width:'70%',background:'#E3B23C'}}/></div>
         </div>
         <div className="stat-card">
           <div className="stat-label">Alertas próximas</div>
-          <div className="stat-value" style={{color:alertasTotal>0?'#993C1D':'#4A7C3F'}}>{alertasTotal}</div>
+          <div className="stat-value" style={{color:alertasTotal>0?'#A4471B':'#2F6B2A'}}>{alertasTotal}</div>
           <div className="stat-sub">{alertasTotal>0?'servicios por vencer':'al día'}</div>
-          <div className="stat-bar"><div className="stat-fill" style={{width:alertasTotal>0?'80%':'10%',background:alertasTotal>0?'#F0997B':'#4A7C3F'}}/></div>
+          <div className="stat-bar"><div className="stat-fill" style={{width:alertasTotal>0?'80%':'10%',background:alertasTotal>0?'#F0997B':'#2F6B2A'}}/></div>
         </div>
       </div>
 
@@ -419,9 +419,9 @@ export default function Maquinaria() {
         <div style={{display:'flex',gap:5,marginBottom:14,flexWrap:'wrap'}}>
           {['todos',...tiposDisp].map(t=>(
             <button key={t} onClick={()=>setFTipo(t)}
-              style={{padding:'5px 10px',borderRadius:6,fontSize:11,cursor:'pointer',border:'1px solid',fontFamily:'inherit',
+              style={{padding:'5px 10px',borderRadius:6,fontSize:13,cursor:'pointer',border:'1px solid',fontFamily:'inherit',
                 background:fTipo===t?'var(--tierra)':'transparent',
-                color:fTipo===t?'#F5F0E4':'var(--arcilla)',
+                color:fTipo===t?'#F6F4EC':'var(--arcilla)',
                 borderColor:fTipo===t?'var(--tierra)':'var(--border)'}}>
               {t === 'todos' ? 'Todas' : TIPO_ICON[t]+' '+t}
             </button>
@@ -432,7 +432,7 @@ export default function Maquinaria() {
       {/* Lista */}
       {loading ? <div style={{padding:32,textAlign:'center',color:'var(--arcilla)'}}>Cargando...</div>
       : maqFiltradas.length === 0 ? (
-        <div style={{padding:40,textAlign:'center',color:'var(--arcilla)',fontSize:13}}>
+        <div style={{padding:40,textAlign:'center',color:'var(--arcilla)',fontSize:14}}>
           {maquinas.length === 0 ? 'Sin máquinas registradas. Agregá la primera con el botón +.' : 'Sin máquinas con estos filtros.'}
         </div>
       ) : (
