@@ -8,6 +8,8 @@ const fmt = (n, d = 0) => n == null || !isFinite(n) ? '—' : (Math.abs(n) < 0.5
 const CAMPOS_GRANO = [
   ['rinde_estimado', 'Rinde esperado (t/ha)', false],
   ['precio_pendiente', 'Precio de lo no vendido (USD/t)', false],
+  ['semilla_propia_t', 'Semilla propia (t)', false],
+  ['semilla_propia_usd_t', 'Precio de la semilla propia (USD/t)', false],
   ['flete_usd_t', 'Flete (USD/t)', true],
   ['secado_usd_t', 'Secado (USD/t)', true],
   ['secado_extra_usd_t', 'Secado extraordinario (USD/t)', true],
@@ -73,7 +75,7 @@ function renglones(r, abiertos) {
   return out
 }
 
-export default function MargenPorHa({ camp, ciclos, matriz, categorias, generales, canEdit }) {
+export default function MargenPorHa({ camp, ciclos, matriz, categorias, generales, canEdit, onGuardado }) {
   const [d, setD] = useState(null)
   const [error, setError] = useState('')
   const [sel, setSel] = useState('Total')
@@ -140,7 +142,7 @@ export default function MargenPorHa({ camp, ciclos, matriz, categorias, generale
       if (e) { setError('No se guardó: ' + e.message); setGuardando(false); return }
     }
     setForm({})
-    await cargar()
+    await Promise.all([cargar(), onGuardado?.()])
     setGuardando(false)
   }
 

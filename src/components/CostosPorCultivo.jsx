@@ -18,7 +18,8 @@ const DESTINOS = {
   almacen: 'Almacén (cuenta al aplicarse)',
   fuera: 'Fuera del costo de producción',
 }
-const DIRECTOS = Object.keys(CATEGORIAS).filter(k => CATEGORIAS[k] === 'ciclo')
+// 'Semilla propia' no sale de una factura: son toneladas guardadas de la cosecha anterior, a precio de grano (Supuestos)
+const DIRECTOS = Object.keys(CATEGORIAS).filter(k => CATEGORIAS[k] === 'ciclo').flatMap(k => k === 'Semilla' ? [k, 'Semilla propia'] : [k])
 const AGRO = ['Herbicida', 'Insecticida', 'Fungicida', 'Coadyuvante', 'Biológico', 'Otros agroquímicos']
 const ESTADO = {
   revisar: { txt: 'A revisar', cls: 'chip-amber' },
@@ -113,15 +114,16 @@ export default function CostosPorCultivo({ canEdit }) {
 
   async function cargar() {
     try {
-      const [costos, ciclos, asig, reparto, ordenes, movs] = await Promise.all([
+      const [costos, ciclos, asig, reparto, ordenes, movs, supuestos] = await Promise.all([
         traerTodo(() => supabase.from('costos').select('id,fecha,campanha,concepto,producto_servicio,proveedor,factura_nombre,factura_numero,cantidad,unidad,precio_total_sin_iva,comentarios').eq('centro_costos', 'Producción').order('fecha').order('id')),
         traerTodo(() => supabase.from('ciclos').select('*').order('campanha', { ascending: false }).order('orden').order('id')),
         traerTodo(() => supabase.from('costos_asignacion').select('*').order('costo_id')),
         traerTodo(() => supabase.from('asignacion_ciclos').select('*').order('id')),
         traerTodo(() => supabase.from('ordenes_agroquimicos').select('id,fecha,lote,superficie_ha,tipo_aplicacion,cultivo_actual,catalogo_lotes,descontado_almacen').order('fecha').order('id')),
         traerTodo(() => supabase.from('almacen_movimientos').select('id,aplicacion_id,producto,marca,cantidad,unidad,precio_total').eq('tipo', 'salida_aplicacion').order('id')),
+        traerTodo(() => supabase.from('margen_supuestos').select('campanha,grano,semilla_propia_t,semilla_propia_usd_t').order('campanha').order('grano')),
       ])
-      setD({ costos, ciclos, asig, reparto, ordenes, movs })
+      setD({ costos, ciclos, asig, reparto, ordenes, movs, supuestos })
       setError('')
     } catch (e) {
       setError('No se pudieron cargar los datos: ' + (e.message || e))
@@ -167,6 +169,12 @@ export default function CostosPorCultivo({ canEdit }) {
   const sumar = (cat, ciclo, usd) => { matriz[cat] = matriz[cat] || {}; matriz[cat][ciclo] = (matriz[cat][ciclo] || 0) + usd }
   costosCamp.forEach(c => { if (c.a?.destino === 'ciclo') c.rep.forEach(r => sumar(c.a.categoria || 'Sin categoría', r.ciclo_id, c.usd * num(r.pct) / 100)) })
   ordenesCamp.forEach(o => o.rep.forEach(r => o.movs.forEach(x => sumar(tipoAgro(x.producto), r.ciclo_id, num(x.precio_total) * num(r.pct) / 100))))
+  ciclos.forEach(c => {
+    const s = d.supuestos.find(x => x.campanha === camp && x.grano === c.cultivo)
+    const usd = num(s?.semilla_propia_t) * num(s?.semilla_propia_usd_t)
+    const haCultivo = ciclos.filter(x => x.cultivo === c.cultivo).reduce((a, x) => a + num(x.ha), 0)
+    if (usd && haCultivo) sumar('Semilla propia', c.id, usd * num(c.ha) / haCultivo)
+  })
   const generales = costosCamp.filter(c => c.a?.destino === 'general')
   const totGeneral = generales.reduce((s, c) => s + c.usd, 0)
   const haProd = ciclos.reduce((s, c) => s + num(c.ha) * num(c.factor_general), 0)
@@ -283,7 +291,7 @@ export default function CostosPorCultivo({ canEdit }) {
       </div>
       {error && <div className="c-panel" style={{ color: '#A32D2D' }}>{error}</div>}
 
-      {vista === 'margen' && <MargenPorHa camp={camp} ciclos={ciclos} matriz={matriz} categorias={[...directos.filter(k => k !== 'Cosecha'), ...agro, ...directos.filter(k => k === 'Cosecha')]} generales={generales} canEdit={canEdit} />}
+      {vista === 'margen' && <MargenPorHa camp={camp} ciclos={ciclos} matriz={matriz} categorias={[...directos.filter(k => k !== 'Cosecha'), ...agro, ...directos.filter(k => k === 'Cosecha')]} generales={generales} canEdit={canEdit} onGuardado={cargar} />}
 
       {(vista === 'resumen' || vista === 'margen') && <>
         {(movsSinPrecio > 0 || ordSinCiclo > 0 || cuenta('sin') > 0 || cuenta('revisar') > 0) && (
