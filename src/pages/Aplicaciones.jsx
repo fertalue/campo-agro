@@ -4,6 +4,7 @@ import MapaLote, { lotesDeTexto, areaHaLngLat } from '../components/MapaLote'
 import { CATALOGO_ACTUAL, listaLotes, idsEnTexto } from '../data/lotes'
 import { useAuth } from '../hooks/useAuth'
 import { cargarMaestro } from '../lib/maestros'
+import { precioSalida } from '../lib/precioAlmacen'
 
 const CULTIVOS    = ['Soja','Maíz','Trigo','Girasol','Sorgo']
 cargarMaestro('grano', CULTIVOS)
@@ -768,6 +769,11 @@ function DividirProducto({ prod, sup, ordenId, ordenFecha, descontado, quien, on
     }
     if (descontado) {
       const hoy = ordenFecha || new Date().toISOString().split('T')[0]
+      // El precio ya calculado se conserva al dividir
+      const { data: previos } = await supabase.from('almacen_movimientos').select('precio_unitario')
+        .eq('aplicacion_id', ordenId).ilike('producto', prod.producto)
+      const pu = parseFloat((previos||[]).find(m => parseFloat(m.precio_unitario) > 0)?.precio_unitario) || null
+      const conPrecio = c => ({ precio_unitario: pu, precio_total: pu ? pu * parseFloat(c) : null })
       // Borrar TODOS los movimientos de este producto en esta orden (cualquier marca)
       await supabase.from('almacen_movimientos')
         .delete()
@@ -775,11 +781,11 @@ function DividirProducto({ prod, sup, ordenId, ordenFecha, descontado, quien, on
         .ilike('producto', prod.producto)
       if (parseFloat(cant1) > 0) await supabase.from('almacen_movimientos').insert({
         fecha: hoy, tipo: 'salida_aplicacion', producto: prod.producto, marca: marca1,
-        cantidad: parseFloat(cant1), unidad: prod.unidad, aplicacion_id: ordenId, quien_registro: quien, observaciones: 'División de marcas'
+        ...conPrecio(cant1), cantidad: parseFloat(cant1), unidad: prod.unidad, aplicacion_id: ordenId, quien_registro: quien, observaciones: 'División de marcas'
       })
       if (parseFloat(cant2) > 0 && marca2) await supabase.from('almacen_movimientos').insert({
         fecha: hoy, tipo: 'salida_aplicacion', producto: prod.producto, marca: marca2,
-        cantidad: parseFloat(cant2), unidad: prod.unidad, aplicacion_id: ordenId, quien_registro: quien, observaciones: 'División de marcas'
+        ...conPrecio(cant2), cantidad: parseFloat(cant2), unidad: prod.unidad, aplicacion_id: ordenId, quien_registro: quien, observaciones: 'División de marcas'
       })
     }
     setSaving(false); onSave()
@@ -994,12 +1000,7 @@ function OrdenCard({ a, prods, movsAlm, productosAlm, canEdit, quien, onRefresh,
     const inserts = (pp||[])
       .filter(p => p.cantidad_total && parseFloat(p.cantidad_total) > 0)
       .flatMap(p => {
-        const key = (p.producto||'').toLowerCase()
-        const movsProd = movsAlm.filter(m => (m.producto||'').toLowerCase()===key && (m.tipo==='compra'||m.tipo==='stock_inicial'))
-        const ppu = movsProd.length
-          ? movsProd.reduce((s,m)=>s+(m.precio_unitario||0)*m.cantidad,0) / movsProd.reduce((s,m)=>s+m.cantidad,0)
-          : null
-        const ppuU = ppu != null ? convertirPrecio(ppu, movsProd[0]?.unidad, p.unidad) : null
+        const { precio: ppuU } = precioSalida({ producto: p.producto, cantidad: p.cantidad_total, unidad: p.unidad, fecha: orden.fecha, movs: movsAlm, aplicacionId: orden.id })
         return marcasDe(p).filter(b => b.cantidad > 0).map(b => ({
           fecha:           orden.fecha,
           tipo:            'salida_aplicacion',
@@ -1797,27 +1798,18 @@ export default function Aplicaciones() {
   async function descontarAlmacen(orden) {
     const prods = prodsPorOrden[orden.id] || []
     if (prods.length === 0) { alert('Esta orden no tiene productos cargados'); return }
-    if (!confirm(`¿Descontar del almacén los productos de esta aplicación (${orden.lote}, ${orden.fecha})?`)) return
+    // Precio de cada producto: sale primero lo comprado primero
+    const usados = prods.filter(p => parseFloat(p.cantidad_total) > 0)
+    const precios = new Map(usados.map(p => [p, precioSalida({ producto: p.producto, cantidad: p.cantidad_total, unidad: p.unidad, fecha: orden.fecha, movs: movsAlm, aplicacionId: orden.id })]))
+    const lista = f => [...new Set(usados.filter(p => f(precios.get(p))).map(p => p.producto))].join(', ')
+    const sinPrecio = lista(r => r.precio == null), estimados = lista(r => r.estimado)
+    const avisos = (sinPrecio ? `\n\n⚠ SIN PRECIO en el almacén (van a sumar 0 al costo): ${sinPrecio}` : '')
+      + (estimados ? `\n\nCon precio estimado, porque falta el precio de alguna compra: ${estimados}` : '')
+    if (!confirm(`¿Descontar del almacén los productos de esta aplicación (${orden.lote}, ${orden.fecha})?${avisos}`)) return
 
-    // Calcular precio promedio ponderado de cada producto desde almacén
-    const movsPorProducto = {}
-    movsAlm.forEach(m => {
-      if (!m.producto) return
-      const key = m.producto.toLowerCase()
-      if (!movsPorProducto[key]) movsPorProducto[key] = []
-      movsPorProducto[key].push(m)
-    })
-
-    const inserts = prods
-      .filter(p => p.cantidad_total && p.cantidad_total > 0)
+    const inserts = usados
       .flatMap(p => {
-        const key = p.producto?.toLowerCase()
-        const movsProd = (movsPorProducto[key] || []).filter(m => m.tipo === 'compra' || m.tipo === 'stock_inicial')
-        const ppu = movsProd.length > 0
-          ? movsProd.reduce((a,m) => a + (m.precio_unitario||0)*m.cantidad, 0) /
-            movsProd.reduce((a,m) => a + m.cantidad, 0)
-          : null
-        const ppuU = ppu != null ? convertirPrecio(ppu, movsProd[0]?.unidad, p.unidad) : null
+        const ppuU = precios.get(p).precio
         return marcasDe(p).filter(b => b.cantidad > 0).map(b => ({
           fecha: orden.fecha,
           tipo: 'salida_aplicacion',
